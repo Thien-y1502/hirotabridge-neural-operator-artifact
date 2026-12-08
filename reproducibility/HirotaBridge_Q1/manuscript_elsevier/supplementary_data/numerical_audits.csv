@@ -1,0 +1,10 @@
+audit,value
+etdrk4_fitted_order,3.995
+finest_bright_soliton_relative_error,2.81e-11
+finest_integrable_mass_drift,3.33e-15
+independent_dop853_discrepancy,8.8e-11
+hard_anchor_snapshots,4400
+hard_anchor_refined_samples,1
+unresolved_or_censored_samples,0
+automated_tests_passed,14
+

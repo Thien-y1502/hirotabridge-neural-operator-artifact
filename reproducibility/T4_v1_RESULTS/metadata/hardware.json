@@ -1,0 +1,8 @@
+{
+  "cuda_available": true,
+  "cuda_version": "12.8",
+  "device": "cuda",
+  "gpu_name": "Tesla T4",
+  "gpu_total_memory": 15637086208,
+  "time": "2026-09-28T09:49:40.708025+00:00"
+}

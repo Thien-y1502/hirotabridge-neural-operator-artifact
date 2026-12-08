@@ -1,0 +1,97 @@
+{
+  "package_id": "HRT-P043-HirotaBridge-PI-Audit",
+  "created_date": "2026-11-04",
+  "decision": "HOLD_FOR_STATISTICAL_CLAIM_FREEZE_AND_SUBMISSION",
+  "scope": "PI review dossier; all reported experimental metrics remain source-reported until raw artifacts are audited.",
+  "source_manuscript_included": false,
+  "full_text_extraction_included": false,
+  "rendered_source_pages_included": false,
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "49B45697DAB5F4302EC468663F949DF2079DD048D5AD8C596E461B9EF7C10597",
+      "size_bytes": 4298
+    },
+    {
+      "path": "01_EXECUTIVE_REVIEW.md",
+      "sha256": "A6996A7E0EFC6F6E739BA9AEA54F37CC965D8F34A157A21E5799DEC5BD10D673",
+      "size_bytes": 6011
+    },
+    {
+      "path": "02_THEORY_AUDIT.md",
+      "sha256": "CE64438077A45B9B76BF22B00E207A0C76E87401B8E0B8E8CDA0D76EC98D666C",
+      "size_bytes": 5767
+    },
+    {
+      "path": "03_RESULTS_AND_STATISTICS.md",
+      "sha256": "F5DA1005F4F0871EA7C84A4A4A36652FB4BBC6DCE87CC69ABFD1A14275790F1E",
+      "size_bytes": 5712
+    },
+    {
+      "path": "04_LITERATURE_AUDIT.md",
+      "sha256": "BA63E83B946942EC3F845AA2B62E0B7A8D0D12F04A4763D6C6A8347F6B0F8A4A",
+      "size_bytes": 14929
+    },
+    {
+      "path": "05_RED_TEAM_REVIEW.md",
+      "sha256": "7AF0D733465D6596DAC0C3F11EDE2F68ADFF5B2BC5DF913DA87E89361E6A319F",
+      "size_bytes": 6987
+    },
+    {
+      "path": "06_REPRODUCIBILITY_GAPS.md",
+      "sha256": "96ED516640FF0424B6D0BE8FFA40B27DDC299E3BE0D8665F88F688936CB4FA1F",
+      "size_bytes": 4000
+    },
+    {
+      "path": "07_BOUNDED_PAPER_ROUTE.md",
+      "sha256": "2B01D4C3FF27E4932C547F4962BFDCC3F3F9AFEAA2439ACF2935FC7E08BEAAD0",
+      "size_bytes": 4213
+    },
+    {
+      "path": "08_ARTIFACT_RECOVERY_AND_UPDATED_LITERATURE.md",
+      "sha256": "A11D1C5772808BD4C899867A5DE3705BC37B47CAC4DDFB8AEADFC35E5C1A09DB",
+      "size_bytes": 8457
+    },
+    {
+      "path": "audit_table6.py",
+      "sha256": "BC08EC7DB7FC11B56C36F9296E8A5D30A213D4BD4B3FAD728FFD6B9BE3D93C33",
+      "size_bytes": 3474
+    },
+    {
+      "path": "table6_transcription.json",
+      "sha256": "BB20E281E587EAB5BFFEC12E33DFF87397F0549906A272C38FD8FA9A709271B5",
+      "size_bytes": 3141
+    },
+    {
+      "path": "table6_arithmetic_audit.json",
+      "sha256": "5E2873669A4366A75870CDEF2A0B585B9F9106F6FFD29A1BBB3BFF78D6C86C2C",
+      "size_bytes": 2351
+    },
+    {
+      "path": "claim_ledger.json",
+      "sha256": "5411FE8CF839A96BBFAE07601F6F944D67FD4FCCCB48261EAE05573A54A0FA58",
+      "size_bytes": 3686
+    },
+    {
+      "path": "gate_state.json",
+      "sha256": "C05EB5EBB75C7726BE85CC75778BBBB5FAD7CCD286CD732157A2334025C0F016",
+      "size_bytes": 2235
+    },
+    {
+      "path": "source_manifest.json",
+      "sha256": "6CBA9FDACD3ED309EA227491A74627203D0029B7660D461EE029095F4DC717E3",
+      "size_bytes": 1659
+    },
+    {
+      "path": "literature_search_log.json",
+      "sha256": "1D41E129E13809F7CFC761D590C796702505D042598D6F117AEF31875498B091",
+      "size_bytes": 7462
+    },
+    {
+      "path": "build_release.py",
+      "sha256": "5C9D39E4B8B5C1ABBCDA503F0BCEEEB6B0E165D3D686F0F43F072C2247D76DA6",
+      "size_bytes": 3306
+    }
+  ],
+  "manifest_self_hash": "OMITTED_TO_AVOID_RECURSIVE_HASHING"
+}

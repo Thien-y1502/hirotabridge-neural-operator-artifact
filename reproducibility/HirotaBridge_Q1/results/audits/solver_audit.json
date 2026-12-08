@@ -1,0 +1,13 @@
+{
+  "step_order_first_three": 3.994689422599478,
+  "expected_step_order": 4.0,
+  "step_order_pass": true,
+  "finest_integrable_error": 2.8147620425135363e-11,
+  "finest_integrable_mass_drift": 3.330669073875469e-15,
+  "attenuation_balance": {
+    "max_relative_balance_error": 1.4852590190302538e-14,
+    "final_observed_mass": 1.7042875779323972,
+    "final_expected_mass": 1.7042875779324225
+  },
+  "attenuation_balance_pass": true
+}

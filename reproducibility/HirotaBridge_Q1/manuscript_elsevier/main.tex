@@ -1,0 +1,129 @@
+\documentclass[a4paper,fleqn]{cas-dc}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs,tabularx,threeparttable,array,multirow}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage{enumitem}
+
+\hypersetup{
+  pdftitle={Solver-Anchored Tau Neural Operators with First-Order Defect Consistency for Near-Integrable Ultrashort-Pulse Propagation},
+  pdfauthor={Nguyen Minh Tuan; Bui Phi Hung},
+  pdfsubject={Near-integrable ultrashort-pulse propagation with solver-anchored neural operators},
+  pdfkeywords={Hirota equation, neural operator, integrable systems, bilinear method, perturbation theory, ultrashort optical pulses}
+}
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\Mass}{Mass}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\qhat}{\widehat q}
+\newcommand{\etal}{et~al.}
+
+% CAS 2.4 emits an empty ORCID footnote when no verified identifier is supplied.
+% The conditional preserves standard output once an ORCID is added.
+\ExplSyntaxOn
+\RenewDocumentCommand \printorcid { }
+  {
+    \seq_if_empty:NF \g_stm_orcid_seq
+      {
+        \group_begin:
+          \tex_let:D \thefootnote \relax \footnotetext
+            {
+              \raggedright
+              \textsc{orcid}(s):\c_space_token
+              \seq_use:Nn \g_stm_orcid_seq { ;~ }
+            }
+        \group_end:
+      }
+  }
+\ExplSyntaxOff
+
+\begin{document}
+\let\WriteBookmarks\relax
+\def\floatpagepagefraction{0.85}
+\def\textpagefraction{0.08}
+\def\topfraction{0.92}
+\def\bottomfraction{0.85}
+\def\dbltopfraction{0.92}
+\def\dblfloatpagefraction{0.85}
+
+\shorttitle{Solver-Anchored Tau Neural Operators}
+\shortauthors{Tuan and Hung}
+
+\title[mode=title]{\texorpdfstring{%
+Solver-Anchored Tau Neural Operators with First-Order\\
+Defect Consistency for Near-Integrable\\
+Ultrashort-Pulse Propagation%
+}{Solver-Anchored Tau Neural Operators with First-Order Defect Consistency for Near-Integrable Ultrashort-Pulse Propagation}}
+
+\author[1]{Nguyen Minh Tuan}
+\cormark[1]
+\ead{minhtuan@ptit.edu.vn}
+
+\author[1]{Bui Phi Hung}
+\ead{n23dcat028@student.ptithcm.edu.vn}
+
+\affiliation[1]{organization={Faculty of Information Technology, Posts and Telecommunications Institute of Technology},
+  city={Ho Chi Minh City},
+  country={Vietnam}}
+
+\cortext[1]{Corresponding author}
+
+\begin{abstract}
+Repeated prediction of ultrashort-pulse propagation under weak attenuation, Raman response, and fourth-order dispersion requires a surrogate that respects the exactly integrable limit without concealing the numerical cost of a strong perturbative solver. A solver-anchored tau neural operator is developed for a normalized near-integrable Hirota family. The construction combines an audited integrable spectral anchor, an exact periodic descriptor of a gauge-fixed log-tau coordinate, source-consistent tangent branches, and a support gate that contracts learned corrections toward the anchor outside calibrated training support. A finite-interval perturbation theorem establishes a first-order defect expansion with a quadratic remainder, while an architecture-level bound separates anchor discretization, tangent approximation, and perturbation-truncation errors. Additional results provide a conditional residual-to-field estimate and the exact mass law for the selected defect family. Experiments use 800 training trajectories, 160 validation trajectories, six disjoint 200-trajectory test regimes, five principal training seeds, and eleven propagation snapshots. Reference calculations are checked through symbolic identities, step and grid refinement, a bright-soliton test, mass drift, and an independent DOP853 implementation. At the extrapolation endpoint, the proposed operator attains relative complex-field errors of 0.0558 in distribution and 0.1828 under out-of-range defects, compared with 0.0655 and 0.2182 for the integrable anchor. A centered-sensitivity solver remains more accurate in every regime, reaching 0.00884 and 0.0578, respectively; consequently, the empirical contribution is framed as an amortized speed--accuracy tradeoff rather than unconditional accuracy superiority. Batched accelerator inference decreases from 75.4 to 1.35 ms per sample between batch sizes 1 and 64, whereas reliability scores retain useful error ranking on the two hardest shifts. The combined analysis identifies the conditions under which near-integrable structure can support credible operator learning and the conditions under which numerical sensitivities should remain preferred.
+\end{abstract}
+
+\begin{highlights}
+\item A gauge-fixed periodic tau descriptor supplies exact Fourier-compatible features.
+\item Source-consistent tangent branches enforce the initial defect jet.
+\item A finite-interval bound separates anchor, tangent, and defect errors.
+\item Six trajectory-level stress tests expose correction failure regimes.
+\item Accuracy and runtime are compared with centered numerical sensitivities.
+\end{highlights}
+
+\begin{keywords}
+Hirota equation \sep neural operator \sep integrable systems \sep bilinear method \sep perturbation theory \sep ultrashort optical pulses \sep out-of-distribution reliability
+\end{keywords}
+
+\maketitle
+
+\input{sections/01_introduction}
+\input{sections/02_related_work}
+\input{sections/03_problem}
+\input{sections/04_method}
+\input{sections/05_theory}
+\input{sections/06_experiments}
+\input{sections/07_results}
+\input{sections/08_discussion}
+\input{sections/09_conclusion}
+
+\section*{Declaration of competing interest}
+The authors declare that no known financial or personal relationships could have influenced the work reported in this article.
+
+\section*{Data and code availability}
+The clean source code, configuration files, tests, Colab notebook, derived tables, figures, and checksum manifests accompany the submission as supplementary artifacts. Raw trajectories can be regenerated deterministically from the recorded configuration and split seeds.
+
+\appendix
+\input{sections/A_proofs}
+\input{sections/B_reproducibility}
+
+\bibliographystyle{cas-model2-names}
+\bibliography{references}
+
+\end{document}

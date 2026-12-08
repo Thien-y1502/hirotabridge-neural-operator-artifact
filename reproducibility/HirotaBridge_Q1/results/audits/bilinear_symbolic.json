@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "checks": {
+    "Dz": "0",
+    "Dt2": "0",
+    "Dt3": "0",
+    "Dff2": "0"
+  },
+  "sympy_version": "1.14.0"
+}

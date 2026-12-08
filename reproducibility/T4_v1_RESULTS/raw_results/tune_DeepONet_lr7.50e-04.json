@@ -1,0 +1,105 @@
+{
+  "best_epoch": 14,
+  "best_val": 0.2459978312253952,
+  "elapsed_seconds": 2.7895841960003054,
+  "epochs_completed": 15,
+  "history": [
+    {
+      "epoch": 0,
+      "lr": 0.00075,
+      "train_loss": 0.1805049077822612,
+      "validation_rel_l2": 0.3393422067165375
+    },
+    {
+      "epoch": 1,
+      "lr": 0.00075,
+      "train_loss": 0.1545099111703726,
+      "validation_rel_l2": 0.31732290983200073
+    },
+    {
+      "epoch": 2,
+      "lr": 0.00075,
+      "train_loss": 0.14422625245956275,
+      "validation_rel_l2": 0.3172909617424011
+    },
+    {
+      "epoch": 3,
+      "lr": 0.00075,
+      "train_loss": 0.14117505229436433,
+      "validation_rel_l2": 0.3099178671836853
+    },
+    {
+      "epoch": 4,
+      "lr": 0.00075,
+      "train_loss": 0.13723810360981867,
+      "validation_rel_l2": 0.30529293417930603
+    },
+    {
+      "epoch": 5,
+      "lr": 0.00075,
+      "train_loss": 0.14248523861169815,
+      "validation_rel_l2": 0.30285319685935974
+    },
+    {
+      "epoch": 6,
+      "lr": 0.00075,
+      "train_loss": 0.13738250445861083,
+      "validation_rel_l2": 0.2995247542858124
+    },
+    {
+      "epoch": 7,
+      "lr": 0.00075,
+      "train_loss": 0.1325891499335949,
+      "validation_rel_l2": 0.29206812381744385
+    },
+    {
+      "epoch": 8,
+      "lr": 0.00075,
+      "train_loss": 0.11901805492547843,
+      "validation_rel_l2": 0.2722868025302887
+    },
+    {
+      "epoch": 9,
+      "lr": 0.00075,
+      "train_loss": 0.10810516660030071,
+      "validation_rel_l2": 0.26944777369499207
+    },
+    {
+      "epoch": 10,
+      "lr": 0.00075,
+      "train_loss": 0.10927184785787876,
+      "validation_rel_l2": 0.2661904990673065
+    },
+    {
+      "epoch": 11,
+      "lr": 0.00075,
+      "train_loss": 0.10360537354762737,
+      "validation_rel_l2": 0.25873154401779175
+    },
+    {
+      "epoch": 12,
+      "lr": 0.00075,
+      "train_loss": 0.09530278696463658,
+      "validation_rel_l2": 0.25528284907341003
+    },
+    {
+      "epoch": 13,
+      "lr": 0.00075,
+      "train_loss": 0.09406873383201085,
+      "validation_rel_l2": 0.25091132521629333
+    },
+    {
+      "epoch": 14,
+      "lr": 0.00075,
+      "train_loss": 0.08886292290229064,
+      "validation_rel_l2": 0.2459978312253952
+    }
+  ],
+  "lr": 0.00075,
+  "name": "DeepONet",
+  "parameter_elements": 347712,
+  "peak_gpu_memory_mb": 25.6435546875,
+  "real_degrees_of_freedom": 347712,
+  "run_tag": "tune_DeepONet_lr7.50e-04",
+  "seed": 777
+}

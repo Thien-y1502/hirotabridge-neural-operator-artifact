@@ -1,0 +1,52 @@
+{
+  "device": "cuda",
+  "models": {
+    "DeepONet": {
+      "loss": 0.00853042583912611,
+      "parameter_elements": 347712,
+      "real_degrees_of_freedom": 347712
+    },
+    "DerivativeFNO": {
+      "loss": 0.03997655212879181,
+      "parameter_elements": 192760,
+      "real_degrees_of_freedom": 371960
+    },
+    "FNO": {
+      "loss": 0.08234434574842453,
+      "parameter_elements": 191986,
+      "real_degrees_of_freedom": 371186
+    },
+    "HB_NoGate": {
+      "loss": 0.001306661986745894,
+      "parameter_elements": 192622,
+      "real_degrees_of_freedom": 371822
+    },
+    "HB_NoSourceJet": {
+      "loss": 0.09607050567865372,
+      "parameter_elements": 192622,
+      "real_degrees_of_freedom": 371822
+    },
+    "HB_NoTangent": {
+      "loss": 0.0003389329940546304,
+      "parameter_elements": 192622,
+      "real_degrees_of_freedom": 371822
+    },
+    "HB_NoTau": {
+      "loss": 0.00288417749106884,
+      "parameter_elements": 192502,
+      "real_degrees_of_freedom": 371702
+    },
+    "HirotaBridge": {
+      "loss": 0.0010360551532357931,
+      "parameter_elements": 192622,
+      "real_degrees_of_freedom": 371822
+    },
+    "ResidualFNO": {
+      "loss": 0.0729958787560463,
+      "parameter_elements": 191986,
+      "real_degrees_of_freedom": 371186
+    }
+  },
+  "status": "ok",
+  "time": "2026-09-27T17:41:57.519590+00:00"
+}

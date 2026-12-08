@@ -1,0 +1,39 @@
+{
+  "project_id": "HRT-P043",
+  "manifest_date": "2026-11-04",
+  "sources": [
+    {
+      "path": "../../HirotaBridge.pdf",
+      "role": "Primary manuscript under audit",
+      "sha256": "F26E1A31E9642ED8EA53B8C407F6813C8BC63952EF85EA4B3DD109B24C4D0814",
+      "size_bytes": 981073,
+      "pages": 25,
+      "title_page_matches_overlay": true,
+      "reviewed": "Text and selected page renders; Table 6 transcribed; not a source-code or result reproduction"
+    },
+    {
+      "path": "../../Dinh_huong_va_quy_trinh_chot_v1.1.md",
+      "role": "Project-specific frozen scope and audit requirements",
+      "sha256": "D389748A3FFA9CA3BFFF82580D12D5B5E326DC26EA4ED4BBEF940F933969FAB0",
+      "reviewed": "Full document"
+    },
+    {
+      "path": "../../research_handoff_2026-10-31_phase1/07_RESULTS_OR_STATUS.md",
+      "role": "Earlier handoff status; distinguishes source-reported evidence from executed work",
+      "sha256": "NOT_RECORDED_IN_THIS_AUDIT",
+      "reviewed": "Relevant result/status sections"
+    }
+  ],
+  "absent_expected_assets": [
+    "audit_checks.py",
+    "literature_ledger.json",
+    "source_manifest.json (historical version mentioned by overlay)",
+    "HirotaBridge model/training/inference code and immutable commit",
+    "raw per-seed per-trajectory predictions and IDs",
+    "bootstrap implementation/output",
+    "solver convergence logs",
+    "T4 timing logs and environment manifest",
+    "checkpoint/config/split hashes"
+  ],
+  "privacy_and_copyright": "The ZIP excludes the source PDF, extracted full text and rendered paper pages. It includes only derived summaries, an arithmetic audit script, metadata and citations."
+}

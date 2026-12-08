@@ -1,0 +1,28 @@
+{
+  "stem": "fig4",
+  "preset": "elsevier_cassc",
+  "style_version": "V2_LaTeX_Serif_Ortho",
+  "generated_utc": "2026-12-08T20:05:15.381047+00:00",
+  "dpi_png": 600,
+  "outputs": {
+    "pdf": {
+      "file": "fig4.pdf",
+      "sha256": "15cf5ba73acf56745bdc250c9440514ee794f03d2fac7eb393a4a824e26da968"
+    },
+    "svg": {
+      "file": "fig4.svg",
+      "sha256": "470618616703f8592ad3342d479d6980032fa975525ee632f584afb0345f288a"
+    },
+    "png": {
+      "file": "fig4.png",
+      "sha256": "676372f74b37770d196122420dcd4953e8ebc28eb9a0e14acd3ce45fcc38e31a"
+    }
+  },
+  "source_csvs": [
+    {
+      "path": "plot_data.csv",
+      "sha256": "83dc9e1fe949552e11fffcdcd898690129014c4f057a9e7bf80098d731602252"
+    }
+  ],
+  "notes": "Space-propagation intensity and error maps"
+}

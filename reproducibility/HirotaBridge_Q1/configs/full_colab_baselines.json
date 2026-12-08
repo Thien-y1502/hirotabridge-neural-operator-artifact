@@ -1,0 +1,25 @@
+{
+  "training": {
+    "train_z_max": 1.0,
+    "width": 40,
+    "modes": 28,
+    "depth": 4,
+    "batch_size": 64,
+    "epochs": 80,
+    "learning_rate": 0.0015,
+    "weight_decay": 0.00001,
+    "integrable_loss_weight": 0.5,
+    "tangent_loss_weight": 0.2,
+    "mass_loss_weight": 0.02,
+    "deeponet_sensors": 256,
+    "trajectory_snapshot_sampling": true,
+    "minimum_epochs": 35,
+    "early_stopping_patience": 15,
+    "anchor_steps": 64,
+    "seeds": [0, 1, 2, 3, 4]
+  },
+  "models": [
+    "deeponet",
+    "direct_fno_matched"
+  ]
+}

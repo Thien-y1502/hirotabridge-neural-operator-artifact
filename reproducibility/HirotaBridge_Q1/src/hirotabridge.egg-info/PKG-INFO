@@ -1,0 +1,15 @@
+Metadata-Version: 2.4
+Name: hirotabridge
+Version: 0.1.0
+Summary: Auditable experiments for integrability-defect-aware Hirota neural operators
+Requires-Python: >=3.10
+Requires-Dist: numpy>=1.26
+Requires-Dist: scipy>=1.11
+Requires-Dist: pandas>=2.1
+Requires-Dist: matplotlib>=3.8
+Requires-Dist: sympy>=1.13
+Provides-Extra: train
+Requires-Dist: torch>=2.3; extra == "train"
+Requires-Dist: tqdm>=4.66; extra == "train"
+Provides-Extra: test
+Requires-Dist: pytest>=8.0; extra == "test"

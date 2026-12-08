@@ -1,0 +1,137 @@
+\section{Consistency and error analysis}\label{sec:theory}
+
+This section states the results that define the mathematical claim boundary. Complete derivations appear in Appendix~\ref{app:proofs}. Norms refer to a Banach solution space $X$ unless a complex $L^2$ norm is written explicitly.
+
+\begin{proposition}[Canonical-gauge bilinear equivalence]\label{prop:bilinear-equivalence}
+Suppose $q$ is sufficiently smooth on $[0,Z]\times I$, and let $(g,f)$ be defined by Eq.~\eqref{eq:canonical-lift}. Then $f>0$, the gauge-fixed lift is unique, and Eqs.~\eqref{eq:bilinear-main}--\eqref{eq:bilinear-constraint} hold if and only if the unperturbed form of Eq.~\eqref{eq:perturbed-hirota} holds.
+\end{proposition}
+
+The result follows from four normalized identities,
+\begin{equation}\label{eq:normalized-bilinear-identities}
+\begin{aligned}
+\frac{D_z(g\!\cdot\!f)}{f^2}&=q_z,\\
+\frac{D_t^2(g\!\cdot\!f)}{f^2}&=q_{tt}+2s_{tt}q,\\
+\frac{D_t^3(g\!\cdot\!f)}{f^2}&=q_{ttt}+6s_{tt}q_t,\\
+\frac{D_t^2(f\!\cdot\!f)}{2f^2}&=s_{tt},
+\end{aligned}
+\end{equation}
+which are verified symbolically without substituting the target PDE. Proposition~\ref{prop:bilinear-equivalence} does not assert uniqueness among all ungauged or solution-class-dependent bilinear systems.
+
+\begin{proposition}[Exact periodic descriptor]\label{prop:periodic-descriptor}
+For periodic intensity $|q|^2$ with finite mean, Eqs.~\eqref{eq:periodic-poisson}--\eqref{eq:tau-reconstruction} define the unique zero-mean periodic pair $(\sigma,\sigma_t)$ and reconstruct the canonical log-tau coordinate exactly. Translation of the physical field translates $\sigma$ and $\sigma_t$, while $\mu$ remains invariant.
+\end{proposition}
+
+The descriptor therefore resolves a structural mismatch that arises when a nonperiodic $s$ is supplied directly to Fourier layers. Bounded componentwise encodings alter numerical scale but do not alter the underlying reconstruction statement.
+
+\begin{theorem}[Finite-interval first-order defect expansion]\label{thm:defect-expansion}
+Let $q_{\bm{\delta}}$ solve Eq.~\eqref{eq:abstract-flow} in a convex bounded set $U\subset X$ over $0\le z\le Z$. Assume
+\begin{equation}\label{eq:derivative-assumptions}
+\begin{aligned}
+\norm{D\mathcal{H}}&\le L, &
+\norm{D^2\mathcal{H}}&\le M_2,\\
+\left(\sum_k\norm{\mathcal{P}_k}^2\right)^{1/2}&\le P_0,
+\end{aligned}
+\end{equation}
+and
+\begin{equation}\label{eq:defect-derivative-assumption}
+\left(\sum_k\norm{D\mathcal{P}_k}^2\right)^{1/2}\le M_P
+\end{equation}
+throughout $U$. For $\norm{\bm{\delta}}_2\le d_0$, let $q_H$ denote the unperturbed solution and let $\eta_k$ solve the tangent equation with unnormalized forcing $\mathcal{P}_k(q_H)$. Then
+\begin{equation}\label{eq:defect-expansion}
+q_{\bm{\delta}}(z)=q_H(z)+\sum_k\delta_k\eta_k(z)+R_{\bm{\delta}}(z),
+\end{equation}
+where
+\begin{equation}\label{eq:quadratic-remainder}
+\sup_{0\le z\le Z}\norm{R_{\bm{\delta}}(z)}
+\le C_Z\norm{\bm{\delta}}_2^2.
+\end{equation}
+One admissible constant is
+\begin{equation}\label{eq:explicit-CZ}
+\begin{aligned}
+C_Z={}&e^{LZ}Z
+\left(\frac{M_2}{2}A_Z^2+M_PA_Z\right),\\
+A_Z={}&P_0Z\exp\{(L+d_0M_P)Z\}.
+\end{aligned}
+\end{equation}
+\end{theorem}
+
+The local geometry in Eq.~\eqref{eq:model-decomposition} is formalized by Theorem~\ref{thm:defect-expansion}. The highest-order generator $\mathcal{P}_3(q)=\mathrm{i}q_{tttt}$ is unbounded on base $L^2$, so the assumptions require a sufficiently regular domain; smooth periodic tapering is therefore part of the admissible numerical setting rather than an incidental preprocessing choice.
+
+\begin{corollary}[Solver-anchored error decomposition]\label{cor:anchor-bound}
+Assume the hypotheses of Theorem~\ref{thm:defect-expansion}, and suppose
+\begin{equation}\label{eq:anchor-and-tangent-errors}
+\norm{\Phi_z^{[m]}(q_0)-\Phi_z(q_0)}\le\epsilon_A(m),
+\qquad
+\norm{\widehat{\eta}_k-\eta_k}\le\epsilon_{T,k}.
+\end{equation}
+For a prediction without support attenuation, the bound
+\begin{equation}\label{eq:anchor-error-bound}
+\norm{\qhat_{\bm{\eps}}-q_{\bm{\eps}}}
+\le\epsilon_A(m)
++\sum_k|\eps_k|\epsilon_{T,k}
++C_Z'\norm{\bm{\eps}}_2^2
+\end{equation}
+holds on the stated interval, where $C_Z'$ absorbs the fixed defect scales. If an audited order-$p$ estimate is available, $\epsilon_A(m)$ can be replaced by $C_A(Z/m)^p$.
+\end{corollary}
+
+\begin{corollary}[Initial tangent consistency]\label{cor:jet}
+If the true tangent is twice differentiable in $z$ and $\mathcal{C}_{\theta,k}$ is locally bounded, Eq.~\eqref{eq:source-consistent-branch} satisfies
+\begin{equation}\label{eq:jet-error}
+\begin{aligned}
+\widehat{\eta}_k(0)&=\eta_k(0),\\
+\partial_z\widehat{\eta}_k(0)&=\partial_z\eta_k(0),\\
+\norm{\widehat{\eta}_k(z)-\eta_k(z)}&=O(z^2).
+\end{aligned}
+\end{equation}
+\end{corollary}
+
+\begin{proposition}[Support contraction toward the anchor]\label{prop:support}
+For $0<\gamma(x)\le1$, the gated correction satisfies
+\begin{equation}\label{eq:gate-contraction}
+\begin{aligned}
+&\norm{\qhat_{\bm{\eps}}-\Phi_z^{[m]}(q_0)}\\
+&\quad=\gamma(x)
+\norm{\textstyle\sum_k\eps_k\widehat{\eta}_k(z)}\\
+&\quad\le
+\norm{\textstyle\sum_k\eps_k\widehat{\eta}_k(z)}.
+\end{aligned}
+\end{equation}
+\end{proposition}
+
+Proposition~\ref{prop:support} gives a deterministic contraction toward the audited numerical anchor, not toward the exact perturbed solution. A no-harm or formal safety statement would require an independent estimator of perturbed-field error.
+
+\begin{theorem}[Conditional residual-to-field estimate]\label{thm:residual-bound}
+Let $u=\qhat$ and $v=q$ satisfy periodic or sufficiently decaying boundary conditions, with
+\begin{equation}\label{eq:uniform-bounds}
+\begin{aligned}
+\norm{u}_{\infty},\norm{v}_{\infty}&\le M,\\
+\norm{u_t}_{\infty},\norm{v_t}_{\infty}&\le M_t.
+\end{aligned}
+\end{equation}
+Suppose $u$ satisfies the unperturbed Hirota evolution with additive evolution residual $r_H$, while $v$ satisfies that equation exactly. Then
+\begin{equation}\label{eq:residual-bound}
+\begin{aligned}
+\norm{u(z)-v(z)}_2
+\le{}& e^{Kz}\Bigl[
+\norm{u(0)-v(0)}_2\\
+&+\int_0^z e^{-K\xi}
+\norm{r_H(\xi)}_2\,\dd\xi\Bigr],
+\end{aligned}
+\end{equation}
+where
+\begin{equation}\label{eq:residual-K}
+K=6|\alpha|M^2+18|\beta|MM_t.
+\end{equation}
+\end{theorem}
+
+The unknown exact field contributes to $M$ and $M_t$, so Theorem~\ref{thm:residual-bound} does not convert the empirical residual score into a computable certificate. The residual can nevertheless serve as a validation-calibrated risk feature, provided that ranking performance is measured independently.
+
+\begin{proposition}[Exact mass balance]\label{prop:mass-law}
+For Eq.~\eqref{eq:perturbed-hirota} with real coefficients and periodic or decaying boundaries,
+\begin{equation}\label{eq:mass-law}
+\Mass(z)=\int|q(z,t)|^2\,\dd t
+=\Mass(0)e^{-2az}.
+\end{equation}
+\end{proposition}
+
+The integrable, Raman, and fourth-order-dispersion contributions vanish after taking the real $L^2$ pairing and applying boundary cancellation; only attenuation changes mass. This identity supports both solver auditing and the loss in Eq.~\eqref{eq:mass-loss}.

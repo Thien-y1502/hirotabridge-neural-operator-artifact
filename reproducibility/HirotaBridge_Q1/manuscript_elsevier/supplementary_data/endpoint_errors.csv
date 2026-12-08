@@ -1,0 +1,5 @@
+method,validation,id,defect_ood,equation_ood,family_ood,compound_ood,pulse_ood
+proposed_solver_anchored_tau_operator,0.046708,0.055800,0.182840,0.072876,0.068675,0.203769,0.193625
+integrable_anchor,0.057741,0.065450,0.218244,0.073928,0.071520,0.202160,0.193128
+centered_sensitivity,0.006975,0.008843,0.057750,0.008863,0.024793,0.113737,0.111109
+

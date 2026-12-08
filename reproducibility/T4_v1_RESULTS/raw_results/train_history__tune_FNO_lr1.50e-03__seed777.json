@@ -1,0 +1,105 @@
+{
+  "best_epoch": 12,
+  "best_val": 0.040561743080616,
+  "elapsed_seconds": 4.576491109000017,
+  "epochs_completed": 15,
+  "history": [
+    {
+      "epoch": 0,
+      "lr": 0.0015,
+      "train_loss": 0.11992869153618813,
+      "validation_rel_l2": 0.17541244626045227
+    },
+    {
+      "epoch": 1,
+      "lr": 0.0015,
+      "train_loss": 0.037716358326948606,
+      "validation_rel_l2": 0.12200475484132767
+    },
+    {
+      "epoch": 2,
+      "lr": 0.0015,
+      "train_loss": 0.01885308833936086,
+      "validation_rel_l2": 0.09682900458574295
+    },
+    {
+      "epoch": 3,
+      "lr": 0.0015,
+      "train_loss": 0.015601063433748025,
+      "validation_rel_l2": 0.08631996065378189
+    },
+    {
+      "epoch": 4,
+      "lr": 0.0015,
+      "train_loss": 0.009495180207662858,
+      "validation_rel_l2": 0.07389350235462189
+    },
+    {
+      "epoch": 5,
+      "lr": 0.0015,
+      "train_loss": 0.008268323512031482,
+      "validation_rel_l2": 0.1087002158164978
+    },
+    {
+      "epoch": 6,
+      "lr": 0.0015,
+      "train_loss": 0.011397732350115593,
+      "validation_rel_l2": 0.06666037440299988
+    },
+    {
+      "epoch": 7,
+      "lr": 0.0015,
+      "train_loss": 0.006131936401988451,
+      "validation_rel_l2": 0.05806773155927658
+    },
+    {
+      "epoch": 8,
+      "lr": 0.0015,
+      "train_loss": 0.005490522437657301,
+      "validation_rel_l2": 0.05574873834848404
+    },
+    {
+      "epoch": 9,
+      "lr": 0.0015,
+      "train_loss": 0.0050834882288024975,
+      "validation_rel_l2": 0.05617717653512955
+    },
+    {
+      "epoch": 10,
+      "lr": 0.0015,
+      "train_loss": 0.0035055195912718773,
+      "validation_rel_l2": 0.04874633625149727
+    },
+    {
+      "epoch": 11,
+      "lr": 0.0015,
+      "train_loss": 0.003141199928135253,
+      "validation_rel_l2": 0.05604592710733414
+    },
+    {
+      "epoch": 12,
+      "lr": 0.0015,
+      "train_loss": 0.0027143209993552705,
+      "validation_rel_l2": 0.040561743080616
+    },
+    {
+      "epoch": 13,
+      "lr": 0.0015,
+      "train_loss": 0.002700309967622161,
+      "validation_rel_l2": 0.04561921954154968
+    },
+    {
+      "epoch": 14,
+      "lr": 0.0015,
+      "train_loss": 0.002941859680084655,
+      "validation_rel_l2": 0.04318623244762421
+    }
+  ],
+  "lr": 0.0015,
+  "name": "FNO",
+  "parameter_elements": 191986,
+  "peak_gpu_memory_mb": 90.6474609375,
+  "real_degrees_of_freedom": 371186,
+  "run_tag": "tune_FNO_lr1.50e-03",
+  "seed": 777
+}

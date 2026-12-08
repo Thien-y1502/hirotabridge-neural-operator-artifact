@@ -1,0 +1,9 @@
+{
+  "model_name": "hirota_bridge",
+  "seed": 0,
+  "parameter_count": 50074,
+  "best_validation_loss": 0.006866501295007765,
+  "best_epoch": 42,
+  "training_seconds": 69.56878490000008,
+  "checkpoint": "results\\pilot_v2\\checkpoints\\hirota_bridge_seed0.pt"
+}

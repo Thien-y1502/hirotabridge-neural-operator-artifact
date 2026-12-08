@@ -1,0 +1,91 @@
+\section{Near-integrable propagation problem}\label{sec:problem}
+
+\subsection{Dimensionless evolution family}
+
+Let $q:[0,Z]\times\mathbb{T}_L\rightarrow\C$ denote the complex pulse envelope, where $z$ is propagation distance and $t$ is retarded time on a periodic computational window of length $L$. The frozen dimensionless family is written in evolution form as
+\begin{equation}\label{eq:perturbed-hirota}
+\begin{aligned}
+q_z={}&\mathrm{i}\alpha\bigl(q_{tt}+2|q|^2q\bigr)
+-\beta\bigl(q_{ttt}+6|q|^2q_t\bigr)\\
+&-a q-rq\,\partial_t|q|^2
++\mathrm{i}d_4q_{tttt},
+\qquad q(0,t)=q_0(t).
+\end{aligned}
+\end{equation}
+The real coefficients $\alpha$ and $\beta$ define the integrable Hirota flow, while $a$, $r$, and $d_4$ represent attenuation, Raman response, and fourth-order dispersion under the selected normalization. Equation~\eqref{eq:perturbed-hirota} follows the generalized nonlinear Schr\"odinger structure used for ultrashort-pulse modeling \cite{Wai1986,Dudley2006}; dimensional conversion depends on a chosen fiber scaling and remains outside the present claims.
+
+Define
+\begin{equation}\label{eq:abstract-flow}
+q_z=\mathcal{H}(q)+\sum_{k=1}^{3}\delta_k\mathcal{P}_k(q),
+\qquad \bm{\delta}=(a,r,d_4)^{\mathsf T},
+\end{equation}
+where $\mathcal{H}$ contains the first line of Eq.~\eqref{eq:perturbed-hirota} and
+\begin{equation}\label{eq:defect-generators}
+\mathcal{P}_1(q)=-q,\quad
+\mathcal{P}_2(q)=-q\,\partial_t|q|^2,\quad
+\mathcal{P}_3(q)=\mathrm{i}q_{tttt}.
+\end{equation}
+Normalized coordinates $\eps_k=\delta_k/c_k$ use the fixed scales
+\begin{equation}\label{eq:defect-scales}
+(c_1,c_2,c_3)=(0.05,,0.02,,0.002).
+\end{equation}
+These scales define data ranges and tangent normalization; no change of physical units is implied.
+
+\subsection{Hirota bilinear representation and gauge}
+
+For sufficiently smooth functions $u$ and $v$, the Hirota derivative is defined by \cite{Hirota1973}
+\begin{equation}\label{eq:hirota-derivative}
+D_t^n(u\!\cdot\!v)
+=\left.(\partial_t-\partial_{t'})^n
+u(t)v(t')\right|_{t'=t},
+\end{equation}
+with an analogous definition for $D_z$. The unperturbed equation, obtained by setting $\bm{\delta}=0$, admits the normalized bilinear system
+\begin{subequations}\label{eq:bilinear-system}
+\begin{align}
+\bigl(\mathrm{i}D_z+\alpha D_t^2
++\mathrm{i}\beta D_t^3\bigr)(g\!\cdot\!f)&=0,
+\label{eq:bilinear-main}\\
+D_t^2(f\!\cdot\!f)&=2gg^*.
+\label{eq:bilinear-constraint}
+\end{align}
+\end{subequations}
+Rather than treating $f$ as an unconstrained latent field, the left endpoint $t_0$ fixes a canonical gauge through
+\begin{equation}\label{eq:canonical-lift}
+\begin{aligned}
+s(z,t)&=\int_{t_0}^{t}(t-\xi)|q(z,\xi)|^2\,\dd\xi,\\
+f(z,t)&=\exp s(z,t),\qquad g(z,t)=q(z,t)f(z,t).
+\end{aligned}
+\end{equation}
+The conditions $s(z,t_0)=s_t(z,t_0)=0$ remove the affine gauge freedom, while $s_{tt}=|q|^2$ enforces Eq.~\eqref{eq:bilinear-constraint}. Direct exponentiation of $s$ is unnecessary for learning and can overflow on long windows, so only bounded functions of exact log-tau descriptors are supplied to the network.
+
+\subsection{Periodic tau descriptor}
+
+The physical field is periodic on the numerical window, whereas $s$ from Eq.~\eqref{eq:canonical-lift} generally contains a quadratic mean-curvature component. Let
+\begin{equation}\label{eq:periodic-poisson}
+\mu=\frac{1}{L}\int_{\mathbb{T}_L}|q|^2\,\dd t,
+\qquad \sigma_{tt}=|q|^2-\mu,
+\qquad \int_{\mathbb{T}_L}\sigma\,\dd t=0.
+\end{equation}
+For Fourier wavenumber $k\neq0$, the unique zero-mean solution satisfies
+\begin{equation}\label{eq:sigma-fourier}
+\widehat{\sigma}(0)=0,
+\qquad \widehat{\sigma}(k)=-\frac{\widehat{|q|^2}(k)}{k^2}.
+\end{equation}
+The canonical coordinate is reconstructed exactly through
+\begin{equation}\label{eq:tau-reconstruction}
+\begin{aligned}
+s(t)={}&\sigma(t)+\frac{\mu}{2}(t-t_0)^2
+-\sigma_t(t_0)(t-t_0)-\sigma(t_0).
+\end{aligned}
+\end{equation}
+Consequently, $(\mu,\sigma,\sigma_t)$ contains the canonical curvature information in a periodic, translation-equivariant representation. Numerical conditioning uses the bounded features $\tanh(\mu)$, $\tanh(\sigma/4)$, and $\tanh(\sigma_t/2)$. Those maps are features rather than additional bilinear identities.
+
+\subsection{Prediction target}
+
+The learned map receives $(q_0,\alpha,\beta,\bm{\delta},z)$ and returns an approximation of $q(z,\cdot)$ for $0\le z\le2$. Training distances lie in $0\le z\le1$, so the interval $1<z\le2$ measures propagation extrapolation. Relative complex-field error is defined per trajectory and distance by
+\begin{equation}\label{eq:relative-error}
+e_{L^2}(z)=
+\frac{\norm{\qhat(z,\cdot)-q(z,\cdot)}_{2}}
+{\max\{\norm{q(z,\cdot)}_{2},\epsilon_{\mathrm{mach}}\}}.
+\end{equation}
+Amplitude-only metrics are not substituted because phase accuracy is essential for coherent pulse propagation.

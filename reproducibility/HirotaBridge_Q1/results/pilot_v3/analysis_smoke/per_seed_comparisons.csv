@@ -1,0 +1,16 @@
+seed,candidate_mean,baseline_mean,mean_difference,win_fraction,candidate,baseline,split
+0,0.20115336147136983,0.21351259306538847,-0.012359231594018642,0.75,bridge_source_periodic,tau_fno_periodic,test_id
+0,0.23283130524214354,0.2302046759286895,0.002626629313454038,0.5,bridge_source_periodic,tau_fno_periodic,test_ood_defect
+0,0.25265652511734515,0.2771698498399928,-0.024513324722647667,0.625,bridge_source_periodic,tau_fno_periodic,test_ood_family
+0,1.0841197764966637,0.9575284565798938,0.12659131991676986,0.40625,bridge_source_periodic,tau_fno_periodic,test_ood_parameter
+0,0.15653188123057282,0.1766718137077987,-0.020139932477225852,0.6666666666666666,bridge_source_periodic,tau_fno_periodic,validation
+0,0.20115336147136983,0.041886752311451086,0.15926660915991875,0.0,bridge_source_periodic,integrable_solver,test_id
+0,0.23283130524214354,0.12762918124173137,0.10520212400041218,0.0625,bridge_source_periodic,integrable_solver,test_ood_defect
+0,0.25265652511734515,0.04106257053726909,0.21159395458007604,0.0,bridge_source_periodic,integrable_solver,test_ood_family
+0,1.0841197764966637,0.11652371437444946,0.9675960621222143,0.0,bridge_source_periodic,integrable_solver,test_ood_parameter
+0,0.15653188123057282,0.03542474533103771,0.1211071358995351,0.0,bridge_source_periodic,integrable_solver,validation
+0,0.20115336147136983,0.0030802025261821185,0.1980731589451877,0.0,bridge_source_periodic,first_order_sensitivity,test_id
+0,0.23283130524214354,0.017799966177056818,0.21503133906508673,0.0,bridge_source_periodic,first_order_sensitivity,test_ood_defect
+0,0.25265652511734515,0.016048720917979264,0.23660780419936586,0.0,bridge_source_periodic,first_order_sensitivity,test_ood_family
+0,1.0841197764966637,0.05349446216577193,1.0306253143308917,0.0,bridge_source_periodic,first_order_sensitivity,test_ood_parameter
+0,0.15653188123057282,0.0022948199347643107,0.15423706129580853,0.0,bridge_source_periodic,first_order_sensitivity,validation

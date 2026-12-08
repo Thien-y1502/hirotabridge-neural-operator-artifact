@@ -1,0 +1,9 @@
+{
+  "model_name": "tau_fno_matched",
+  "seed": 0,
+  "parameter_count": 54018,
+  "best_validation_loss": 0.0060190392735724645,
+  "best_epoch": 40,
+  "training_seconds": 38.21232460000101,
+  "checkpoint": "results\\pilot_v2\\checkpoints\\tau_fno_matched_seed0.pt"
+}

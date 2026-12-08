@@ -1,0 +1,46 @@
+{
+  "data": {
+    "n_grid": 256,
+    "t_min": -15.0,
+    "t_max": 15.0,
+    "z_max": 2.0,
+    "dz": 0.005,
+    "n_snapshots": 11,
+    "batch_size": 32,
+    "tangent_epsilon": 0.05,
+    "splits": {
+      "train": 800,
+      "validation": 160,
+      "test_id": 200,
+      "test_ood_family": 200,
+      "test_ood_parameter": 200,
+      "test_ood_defect": 200,
+      "test_ood_pulse_parameter": 200,
+      "test_ood_equation_parameter": 200
+    }
+  },
+  "training": {
+    "train_z_max": 1.0,
+    "width": 40,
+    "modes": 28,
+    "depth": 4,
+    "batch_size": 64,
+    "epochs": 80,
+    "learning_rate": 0.0015,
+    "weight_decay": 0.00001,
+    "integrable_loss_weight": 0.5,
+    "tangent_loss_weight": 0.2,
+    "mass_loss_weight": 0.02,
+    "deeponet_sensors": 256,
+    "trajectory_snapshot_sampling": true,
+    "minimum_epochs": 35,
+    "early_stopping_patience": 15,
+    "anchor_steps": 64,
+    "seeds": [0, 1, 2, 3, 4]
+  },
+  "models": [
+    "direct_fno",
+    "tau_fno_periodic",
+    "bridge_solver_source_periodic"
+  ]
+}

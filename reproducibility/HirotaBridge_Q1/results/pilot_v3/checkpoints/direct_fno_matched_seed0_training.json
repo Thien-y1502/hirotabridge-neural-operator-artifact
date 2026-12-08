@@ -1,0 +1,9 @@
+{
+  "model_name": "direct_fno_matched",
+  "seed": 0,
+  "parameter_count": 53954,
+  "best_validation_loss": 0.011724801462454101,
+  "best_epoch": 42,
+  "training_seconds": 39.09233109999991,
+  "checkpoint": "results\\pilot_v3\\checkpoints\\direct_fno_matched_seed0.pt"
+}

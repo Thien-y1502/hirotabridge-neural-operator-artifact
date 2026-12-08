@@ -1,0 +1,66 @@
+[
+  {
+    "count": 800,
+    "name": "train",
+    "path": "/content/drive/MyDrive/ResearchRuns/HirotaBridge/HirotaBridge_PhysicaD_T4_v1/data/train.pt",
+    "regime": "ID",
+    "seed": 11001,
+    "sha256": "972394685fdafd404f3d111df266b65214c30e256971f64c3ca40df3a2931303"
+  },
+  {
+    "count": 160,
+    "name": "validation",
+    "path": "/content/drive/MyDrive/ResearchRuns/HirotaBridge/HirotaBridge_PhysicaD_T4_v1/data/validation.pt",
+    "regime": "ID",
+    "seed": 12001,
+    "sha256": "4c991dab5c2e5ec47706164c3a2843220112c419efe79d5fd388089e2c4aea7a"
+  },
+  {
+    "count": 200,
+    "name": "confirm_ID",
+    "path": "/content/drive/MyDrive/ResearchRuns/HirotaBridge/HirotaBridge_PhysicaD_T4_v1/data/confirm_ID.pt",
+    "regime": "ID",
+    "seed": 21001,
+    "sha256": "a6e7df92944d51cc1e1e25cfd627f0437a5eec4751acd1c3dc497106f12f375b"
+  },
+  {
+    "count": 200,
+    "name": "confirm_FAMILY",
+    "path": "/content/drive/MyDrive/ResearchRuns/HirotaBridge/HirotaBridge_PhysicaD_T4_v1/data/confirm_FAMILY.pt",
+    "regime": "FAMILY",
+    "seed": 22001,
+    "sha256": "43423a7ed8f50008d50273e1959ef6ff2a18b38a58b2ec2f5e2c25fb2966689f"
+  },
+  {
+    "count": 200,
+    "name": "confirm_PULSE",
+    "path": "/content/drive/MyDrive/ResearchRuns/HirotaBridge/HirotaBridge_PhysicaD_T4_v1/data/confirm_PULSE.pt",
+    "regime": "PULSE",
+    "seed": 23001,
+    "sha256": "03857f0ab3828f1e9acab7d6aa0ae2ef3eae307d6a1750467809722426ae3969"
+  },
+  {
+    "count": 200,
+    "name": "confirm_EQUATION",
+    "path": "/content/drive/MyDrive/ResearchRuns/HirotaBridge/HirotaBridge_PhysicaD_T4_v1/data/confirm_EQUATION.pt",
+    "regime": "EQUATION",
+    "seed": 24001,
+    "sha256": "313d9e8629bc956219086a8e3be93ea87262b258b44b4a3cf5dfcdf8f3190c2d"
+  },
+  {
+    "count": 200,
+    "name": "confirm_DEFECT",
+    "path": "/content/drive/MyDrive/ResearchRuns/HirotaBridge/HirotaBridge_PhysicaD_T4_v1/data/confirm_DEFECT.pt",
+    "regime": "DEFECT",
+    "seed": 25001,
+    "sha256": "49d55a9128a4feecdb4b938aa7c20c35155d1b66cc56bad64c9fa9f349855cd1"
+  },
+  {
+    "count": 200,
+    "name": "confirm_COMPOUND",
+    "path": "/content/drive/MyDrive/ResearchRuns/HirotaBridge/HirotaBridge_PhysicaD_T4_v1/data/confirm_COMPOUND.pt",
+    "regime": "COMPOUND",
+    "seed": 26001,
+    "sha256": "fb6365a563d1dfc2fb8cf9deae5957e5d41278e8120638ec9722820e4f6a4865"
+  }
+]

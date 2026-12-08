@@ -1,0 +1,21 @@
+{
+  "slopes_smallest_three_defects": {
+    "smooth_periodic:fourth_order_dispersion": {
+      "odd_response_slope": 0.9999977242704956,
+      "even_response_slope": 1.9715356990189397
+    },
+    "smooth_periodic:raman": {
+      "odd_response_slope": 0.9999970487236518,
+      "even_response_slope": 1.9999951097106945
+    },
+    "untapered_negative_control:fourth_order_dispersion": {
+      "odd_response_slope": 0.999720392293976,
+      "even_response_slope": 0.587239281758962
+    },
+    "untapered_negative_control:raman": {
+      "odd_response_slope": 0.9999970487242289,
+      "even_response_slope": 1.99999510960495
+    }
+  },
+  "pass": true
+}

@@ -1,0 +1,12 @@
+{
+  "source_config": "configs\\pilot_v2.json",
+  "splits": {
+    "train": 96,
+    "validation": 24,
+    "test_id": 32,
+    "test_ood_family": 32,
+    "test_ood_parameter": 32,
+    "test_ood_defect": 32
+  },
+  "split_policy": "disjoint seeds and entire trajectories"
+}

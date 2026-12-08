@@ -1,0 +1,9 @@
+{
+  "model_name": "bridge_linear",
+  "seed": 0,
+  "parameter_count": 30008,
+  "best_validation_loss": 0.006495456482904653,
+  "best_epoch": 42,
+  "training_seconds": 36.95043219999934,
+  "checkpoint": "results\\pilot_v2\\checkpoints\\bridge_linear_seed0.pt"
+}

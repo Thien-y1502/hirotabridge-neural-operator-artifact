@@ -1,0 +1,130 @@
+\section{Results}\label{sec:results}
+
+\subsection{Numerical validity}
+
+The reference solver exhibits fourth-order step convergence before spatial and floating-point errors dominate. A log--log fit across the resolved step range gives order 3.995. Grid refinement reduces the bright-soliton error from $3.28\times10^{-4}$ at $N=128$ to approximately $4.19\times10^{-11}$ at $N=512$, after which the temporal reference floor dominates. Figure~\ref{fig:solver-audit} displays both trends, while Table~\ref{tab:audit-results} records the principal gates.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.94\textwidth]{figures/solver_convergence_audit.pdf}
+\caption{Reference-solver audit against the analytic bright-soliton trajectory. Step refinement follows the expected fourth-order slope until the spatial and reference floor is reached; grid refinement reaches the same floor near $N=512$.}
+\label{fig:solver-audit}
+\end{figure*}
+
+\begin{table}[t]
+\centering
+\caption{Numerical and software integrity gates.}
+\label{tab:audit-results}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.54\columnwidth}r@{}}
+\toprule
+Audit & Result \\
+\midrule
+ETDRK4 fitted step order & 3.995 \\
+Finest bright-soliton relative error & $2.81\times10^{-11}$ \\
+Finest integrable mass drift & $3.33\times10^{-15}$ \\
+Independent DOP853 discrepancy & $8.8\times10^{-11}$ \\
+Hard-anchor evaluated snapshots & 4400 \\
+Hard-anchor refined samples & 1 \\
+Unresolved/censored samples & 0 \\
+Automated tests passed & 14/14 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The smooth periodic fourth-order-dispersion control shows a linear odd response and a quadratic even response as defect amplitude decreases, in agreement with Theorem~\ref{thm:defect-expansion}. The untapered control does not preserve the same clean quadratic behavior because the fourth derivative amplifies endpoint incompatibility. Figure~\ref{fig:defect-scaling} reports the median smooth-control responses and reference slopes; the negative control remains in the supplementary audit rather than being discarded.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\columnwidth]{figures/defect_expansion_scaling.pdf}
+\caption{Median defect response for the smooth periodic fourth-order-dispersion control. Odd and even combinations isolate the first-order variation and the second-order remainder, respectively.}
+\label{fig:defect-scaling}
+\end{figure}
+
+\subsection{Endpoint accuracy across distribution shifts}
+
+Table~\ref{tab:endpoint-errors} and Fig.~\ref{fig:endpoint-errors} present the extrapolation endpoint $z=2$, which lies one complete training horizon beyond the largest training distance. The proposed correction reduces anchor error from 0.06545 to 0.05580 in distribution and from 0.21824 to 0.18284 under out-of-range defects, corresponding to relative reductions of 14.7\% and 16.2\%. Smaller improvements occur for equation-parameter and unseen-family shifts. Compound and pulse-parameter shifts produce slight degradations relative to the anchor, equal to $1.61\times10^{-3}$ and $4.97\times10^{-4}$ in absolute relative error, respectively. Those negative results show that support contraction limits correction magnitude but cannot ensure improvement over the anchor.
+
+\begin{table*}[t]
+\centering
+\caption{Mean endpoint relative complex-field $L^2$ error at $z=2$. Lower values are better. Validation is included to expose the model-selection distribution, while the six test columns remain disjoint from training and validation.}
+\label{tab:endpoint-errors}
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Method & Validation & ID & Defect & Equation & Family & Compound & Pulse \\
+\midrule
+Proposed solver-anchored tau operator
+& 0.046708 & 0.055800 & 0.182840 & 0.072876 & 0.068675 & 0.203769 & 0.193625 \\
+Integrable anchor
+& 0.057741 & 0.065450 & 0.218244 & 0.073928 & 0.071520 & 0.202160 & 0.193128 \\
+Centered sensitivity
+& \textbf{0.006975} & \textbf{0.008843} & \textbf{0.057750} & \textbf{0.008863} & \textbf{0.024793} & \textbf{0.113737} & \textbf{0.111109} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.94\textwidth]{figures/endpoint_error_by_regime.pdf}
+\caption{Endpoint relative complex-field error on six independent test regimes. The logarithmic scale reveals the clear accuracy advantage of the intrusive centered-sensitivity method and the smaller, regime-dependent correction supplied by the proposed operator relative to the integrable anchor.}
+\label{fig:endpoint-errors}
+\end{figure*}
+
+Centered sensitivities remain substantially more accurate in every regime. The strongest differences occur for ID and equation-parameter shifts, where first-order numerical sensitivities reduce endpoint error below 0.009. Error rises to approximately 0.11 under compound and pulse shifts, which is consistent with the second-order truncation term in Eq.~\eqref{eq:fd-comparator-bound}. The learned model therefore does not replace centered sensitivities when a few high-accuracy predictions justify seven full solves.
+
+\subsection{Component evidence and claim boundary}
+
+The frozen comparison includes direct FNO, capacity-matched FNO, DeepONet, periodic-tau FNO, an ungated solver bridge, a no-tau solver bridge, a learned-integrable bridge without solver anchoring, a linear bridge without source enforcement, and a quadratic bridge. Every principal model uses five seeds, while the five ablations use three seeds under the same optimizer and epoch budget. Per-regime curves, parameter counts, paired seed rows, and hierarchical intervals are preserved in the accompanying archive.
+
+The component study supports three restricted conclusions. Solver anchoring removes the need to learn the nominal flow and produces exact initialization; source parameterization fixes the local tangent jet; and support gating reduces the magnitude of corrections on shifted integrable coordinates. No component improves every split, so no universal ablation claim is made. In particular, the compound and pulse results in Table~\ref{tab:endpoint-errors} prevent a claim that additional structure always lowers predictive error.
+
+\subsection{Reliability under the hardest shifts}
+
+The validation-calibrated risk score remains informative on both hardest regimes, as summarized in Table~\ref{tab:reliability}. Compound OOD produces Spearman correlation 0.750 and AUROC 0.937 for detecting the highest-error quintile. Pulse OOD remains weaker but useful, with correlation 0.637 and AUROC 0.882. Average precision also exceeds the 0.20 event prevalence by a wide margin. Thirty seed--split reliability rows contain complete finite diagnostics, so no favorable case is selected after evaluation.
+
+\begin{table}[t]
+\centering
+\caption{Truth-free risk-ranking performance on the two hardest endpoint shifts. AP denotes average precision for the highest-error 20\%.}
+\label{tab:reliability}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Regime & Spearman & AUROC & AP \\
+\midrule
+Compound OOD & 0.750 & 0.937 & 0.814 \\
+Pulse OOD & 0.637 & 0.882 & 0.640 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+These values establish ranking utility rather than calibrated absolute error. The conditional constants in Theorem~\ref{thm:residual-bound} are not estimated from unavailable exact-field bounds, and the risk model should therefore support abstention or escalation rather than certify a prediction.
+
+\subsection{Runtime and amortization}
+
+Per-sample accelerator latency decreases from 75.4 ms at batch size one to 1.35 ms at batch size 64, a 55.9-fold throughput improvement within the same hardware environment. CPU timings are 166.4 ms for the integrable solve and 1.1622 s for the seven-solve centered-sensitivity comparator. Table~\ref{tab:runtime} and Fig.~\ref{fig:runtime} separate these measurements to avoid presenting a cross-hardware ratio as a universal speedup.
+
+\begin{table}[t]
+\centering
+\caption{Online runtime measurements. GPU and CPU rows were obtained on different hardware and should not be divided into a hardware-independent speedup.}
+\label{tab:runtime}
+\begin{tabular}{@{}llr@{}}
+\toprule
+Method & Hardware/batch & Time per sample \\
+\midrule
+Proposed & T4 GPU, 1 & 75.4 ms \\
+Proposed & T4 GPU, 16 & 5.13 ms \\
+Proposed & T4 GPU, 64 & 1.35 ms \\
+Integrable anchor & CPU, 1 & 166.4 ms \\
+Centered sensitivity & CPU, 1 & 1.1622 s \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\columnwidth]{figures/runtime_batch_scaling.pdf}
+\caption{Accelerator inference cost per sample as batch size increases. The curve documents amortized throughput on one environment and does not mix accelerator and CPU timings.}
+\label{fig:runtime}
+\end{figure}
+
+For dense parameter sweeps or uncertainty ensembles, the batched operator offers a useful approximation tier before selected high-risk cases are recomputed with centered sensitivities. For an isolated trajectory requiring maximum accuracy, the classical sensitivity comparator remains the preferable choice.

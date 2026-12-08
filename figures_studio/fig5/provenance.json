@@ -1,0 +1,28 @@
+{
+  "stem": "fig5",
+  "preset": "elsevier_cassc",
+  "style_version": "V2_LaTeX_Serif_Ortho",
+  "generated_utc": "2026-12-08T20:05:18.637179+00:00",
+  "dpi_png": 600,
+  "outputs": {
+    "pdf": {
+      "file": "fig5.pdf",
+      "sha256": "cef795e896ebd58aae120eb103fb5367f45d58e66c5cc1e925c716ef0943cc0d"
+    },
+    "svg": {
+      "file": "fig5.svg",
+      "sha256": "e19df36f8832ebda772a462949da230981dd61b3401f9133b371d019eae8f1c6"
+    },
+    "png": {
+      "file": "fig5.png",
+      "sha256": "7a1559d4574b98567cb0d69c2e0d533daa755bc6c884b07adcc3915db08847e4"
+    }
+  },
+  "source_csvs": [
+    {
+      "path": "plot_data.csv",
+      "sha256": "39d920d5e4ad0eece8bb009676ae5468da30eab262088ee274e01d4c8d8b8317"
+    }
+  ],
+  "notes": "Mechanism ablations and multi-diagnostic profile"
+}

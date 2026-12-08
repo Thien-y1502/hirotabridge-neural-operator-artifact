@@ -1,0 +1,26 @@
+{
+  "title": "Solver-Anchored Neural Operators for Near-Integrable Hirota and KdV Dynamics (HirotaBridge): Reproducibility Code, Benchmark Data, and Vector Figures (v1.0.0)",
+  "description": "Reproducibility code, R2-reconciled T4_v1 baselines, 5-seed N=256 GPU confirmation (T4_v2 Hirota-NLS and KdV_v2 Perturbed KdV), and V2 vector figures for HirotaBridge.",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "MIT",
+  "version": "1.0.0",
+  "keywords": [
+    "Hirota equation",
+    "Korteweg-de Vries equation",
+    "neural operator",
+    "integrable systems",
+    "support-aware learning",
+    "reproducibility"
+  ],
+  "creators": [
+    {
+      "name": "Nguyen, Minh Tuan",
+      "affiliation": "Posts and Telecommunications Institute of Technology (PTIT)"
+    },
+    {
+      "name": "Bui, Phi Hung",
+      "affiliation": "Posts and Telecommunications Institute of Technology (PTIT)"
+    }
+  ]
+}

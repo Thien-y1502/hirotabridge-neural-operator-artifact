@@ -1,0 +1,120 @@
+{
+  "split_shapes": {
+    "train": [
+      96,
+      7,
+      128
+    ],
+    "validation": [
+      24,
+      7,
+      128
+    ],
+    "test_id": [
+      32,
+      7,
+      128
+    ],
+    "test_ood_family": [
+      32,
+      7,
+      128
+    ],
+    "test_ood_parameter": [
+      32,
+      7,
+      128
+    ],
+    "test_ood_defect": [
+      32,
+      7,
+      128
+    ]
+  },
+  "pairwise_exact_pulse_hash_overlap": {
+    "train:validation": 0,
+    "train:test_id": 0,
+    "train:test_ood_family": 0,
+    "train:test_ood_parameter": 0,
+    "train:test_ood_defect": 0,
+    "validation:test_id": 0,
+    "validation:test_ood_family": 0,
+    "validation:test_ood_parameter": 0,
+    "validation:test_ood_defect": 0,
+    "test_id:test_ood_family": 0,
+    "test_id:test_ood_parameter": 0,
+    "test_id:test_ood_defect": 0,
+    "test_ood_family:test_ood_parameter": 0,
+    "test_ood_family:test_ood_defect": 0,
+    "test_ood_parameter:test_ood_defect": 0
+  },
+  "no_exact_overlap_pass": true,
+  "max_mass_balance_error_by_split": {
+    "train": 8.42658664623741e-06,
+    "validation": 2.432640258120955e-07,
+    "test_id": 2.5498249669908546e-05,
+    "test_ood_family": 3.2081272820505546e-06,
+    "test_ood_parameter": 0.015766676515340805,
+    "test_ood_defect": 7.215889127110131e-06
+  },
+  "reference_refinement_by_split": {
+    "train": {
+      "n_trajectories": 4,
+      "coarse_grid": 128,
+      "fine_grid": 256,
+      "coarse_dz": 0.01,
+      "fine_dz": 0.005,
+      "mean_relative_l2": 8.013444142019814e-06,
+      "max_relative_l2": 0.0001188943276059471
+    },
+    "validation": {
+      "n_trajectories": 4,
+      "coarse_grid": 128,
+      "fine_grid": 256,
+      "coarse_dz": 0.01,
+      "fine_dz": 0.005,
+      "mean_relative_l2": 3.726131476375108e-05,
+      "max_relative_l2": 0.0002648297589071215
+    },
+    "test_id": {
+      "n_trajectories": 4,
+      "coarse_grid": 128,
+      "fine_grid": 256,
+      "coarse_dz": 0.01,
+      "fine_dz": 0.005,
+      "mean_relative_l2": 1.992545934428267e-05,
+      "max_relative_l2": 7.573848235311708e-05
+    },
+    "test_ood_family": {
+      "n_trajectories": 4,
+      "coarse_grid": 128,
+      "fine_grid": 256,
+      "coarse_dz": 0.01,
+      "fine_dz": 0.005,
+      "mean_relative_l2": 0.0006142282130114566,
+      "max_relative_l2": 0.0029079556106955994
+    },
+    "test_ood_parameter": {
+      "n_trajectories": 4,
+      "coarse_grid": 128,
+      "fine_grid": 256,
+      "coarse_dz": 0.01,
+      "fine_dz": 0.005,
+      "mean_relative_l2": 0.052075471372623146,
+      "max_relative_l2": 0.5372563478966857
+    },
+    "test_ood_defect": {
+      "n_trajectories": 4,
+      "coarse_grid": 128,
+      "fine_grid": 256,
+      "coarse_dz": 0.01,
+      "fine_dz": 0.005,
+      "mean_relative_l2": 1.0294542150126552e-05,
+      "max_relative_l2": 9.353039780077138e-05
+    }
+  },
+  "mass_balance_tolerance": 0.0002,
+  "mass_balance_pass": false,
+  "reference_refinement_tolerance": 0.002,
+  "reference_refinement_pass": false
+}

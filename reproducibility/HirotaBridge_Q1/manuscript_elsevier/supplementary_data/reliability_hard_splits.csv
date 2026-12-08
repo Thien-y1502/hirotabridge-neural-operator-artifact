@@ -1,0 +1,4 @@
+regime,spearman,auroc_highest_error_20pct,average_precision_highest_error_20pct
+compound_ood,0.750,0.937,0.814
+pulse_ood,0.637,0.882,0.640
+

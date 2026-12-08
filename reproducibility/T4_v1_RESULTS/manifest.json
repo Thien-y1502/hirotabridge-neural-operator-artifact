@@ -1,0 +1,1136 @@
+{
+  "completed_runs": {
+    "centered/COMPOUND": {
+      "payload": {
+        "path": "/content/drive/MyDrive/ResearchRuns/HirotaBridge/HirotaBridge_PhysicaD_T4_v1/data/centered_COMPOUND.pt",
+        "sha256": "e0580fe487bf688055200d577a0d24e7838e551bda2d815b2cd0e61096af8bc0"
+      },
+      "scientific_hash": "ff1e07878d3d189fdb6680312c2e2119d91ed4bc642ccacedf71a59e23d63246",
+      "time": "2026-09-28T09:52:30.543023+00:00"
+    },
+    "centered/DEFECT": {
+      "payload": {
+        "path": "/content/drive/MyDrive/ResearchRuns/HirotaBridge/HirotaBridge_PhysicaD_T4_v1/data/centered_DEFECT.pt",
+        "sha256": "7bfb4b65da8b48f930c5fcd4cf898a5609293ee4f6e76ad8d531b5f765f746fe"
+      },
+      "scientific_hash": "ff1e07878d3d189fdb6680312c2e2119d91ed4bc642ccacedf71a59e23d63246",
+      "time": "2026-09-28T09:52:04.946317+00:00"
+    },
+    "centered/EQUATION": {
+      "payload": {
+        "path": "/content/drive/MyDrive/ResearchRuns/HirotaBridge/HirotaBridge_PhysicaD_T4_v1/data/centered_EQUATION.pt",
+        "sha256": "953c7f1ef4ce9cbc7f28f70ea4edf440dac33a0938c8a6aac8974e20da9ce9e0"
+      },
+      "scientific_hash": "ff1e07878d3d189fdb6680312c2e2119d91ed4bc642ccacedf71a59e23d63246",
+      "time": "2026-09-28T09:51:39.987884+00:00"
+    },
+    "centered/FAMILY": {
+      "payload": {
+        "path": "/content/drive/MyDrive/ResearchRuns/HirotaBridge/HirotaBridge_PhysicaD_T4_v1/data/centered_FAMILY.pt",
+        "sha256": "02cf781e3a2a13564dc93c8ec455c79b8a919444ba90bdc3dfa95cde40ffa9a9"
+      },
+      "scientific_hash": "ff1e07878d3d189fdb6680312c2e2119d91ed4bc642ccacedf71a59e23d63246",
+      "time": "2026-09-28T09:50:50.750447+00:00"
+    },
+    "centered/ID": {
+      "payload": {
+        "path": "/content/drive/MyDrive/ResearchRuns/HirotaBridge/HirotaBridge_PhysicaD_T4_v1/data/centered_ID.pt",
+        "sha256": "f4b264a1ab4256a6402011ae288e3acb90eff653e3698ba9bb2ce2c5a1f810d7"
+      },
+      "scientific_hash": "ff1e07878d3d189fdb6680312c2e2119d91ed4bc642ccacedf71a59e23d63246",
+      "time": "2026-09-27T18:25:43.169034+00:00"
+    },
+    "centered/PULSE": {
+      "payload": {
+        "path": "/content/drive/MyDrive/ResearchRuns/HirotaBridge/HirotaBridge_PhysicaD_T4_v1/data/centered_PULSE.pt",
+        "sha256": "464cbe58adcd0a1e1c65eabba964693b2c0fe7a7a13aa7da2e93bfd316051c69"
+      },
+      "scientific_hash": "ff1e07878d3d189fdb6680312c2e2119d91ed4bc642ccacedf71a59e23d63246",
+      "time": "2026-09-28T09:51:15.196072+00:00"
+    },
+    "data/confirm_COMPOUND": {
+      "payload": {
+        "count": 200,
+        "path": "/content/drive/MyDrive/ResearchRuns/HirotaBridge/HirotaBridge_PhysicaD_T4_v1/data/confirm_COMPOUND.pt",
+        "regime": "COMPOUND",
+        "seed": 26001,
+        "sha256": "fb6365a563d1dfc2fb8cf9deae5957e5d41278e8120638ec9722820e4f6a4865"
+      },
+      "scientific_hash": null,
+      "time": "2026-09-27T18:11:47.948531+00:00"
+    },
+    "data/confirm_DEFECT": {
+      "payload": {
+        "count": 200,
+        "path": "/content/drive/MyDrive/ResearchRuns/HirotaBridge/HirotaBridge_PhysicaD_T4_v1/data/confirm_DEFECT.pt",
+        "regime": "DEFECT",
+        "seed": 25001,
+        "sha256": "49d55a9128a4feecdb4b938aa7c20c35155d1b66cc56bad64c9fa9f349855cd1"
+      },
+      "scientific_hash": null,
+      "time": "2026-09-27T18:11:37.826285+00:00"
+    },
+    "data/confirm_EQUATION": {
+      "payload": {
+        "count": 200,
+        "path": "/content/drive/MyDrive/ResearchRuns/HirotaBridge/HirotaBridge_PhysicaD_T4_v1/data/confirm_EQUATION.pt",
+        "regime": "EQUATION",
+        "seed": 24001,
+        "sha256": "313d9e8629bc956219086a8e3be93ea87262b258b44b4a3cf5dfcdf8f3190c2d"
+      },
+      "scientific_hash": null,
+      "time": "2026-09-27T18:11:32.359550+00:00"
+    },
+    "data/confirm_FAMILY": {
+      "payload": {
+        "count": 200,
+        "path": "/content/drive/MyDrive/ResearchRuns/HirotaBridge/HirotaBridge_PhysicaD_T4_v1/data/confirm_FAMILY.pt",
+        "regime": "FAMILY",
+        "seed": 22001,
+        "sha256": "43423a7ed8f50008d50273e1959ef6ff2a18b38a58b2ec2f5e2c25fb2966689f"
+      },
+      "scientific_hash": null,
+      "time": "2026-09-27T17:52:42.352704+00:00"
+    },
+    "data/confirm_ID": {
+      "payload": {
+        "count": 200,
+        "path": "/content/drive/MyDrive/ResearchRuns/HirotaBridge/HirotaBridge_PhysicaD_T4_v1/data/confirm_ID.pt",
+        "regime": "ID",
+        "seed": 21001,
+        "sha256": "a6e7df92944d51cc1e1e25cfd627f0437a5eec4751acd1c3dc497106f12f375b"
+      },
+      "scientific_hash": null,
+      "time": "2026-09-27T17:52:37.043913+00:00"
+    },
+    "data/confirm_PULSE": {
+      "payload": {
+        "count": 200,
+        "path": "/content/drive/MyDrive/ResearchRuns/HirotaBridge/HirotaBridge_PhysicaD_T4_v1/data/confirm_PULSE.pt",
+        "regime": "PULSE",
+        "seed": 23001,
+        "sha256": "03857f0ab3828f1e9acab7d6aa0ae2ef3eae307d6a1750467809722426ae3969"
+      },
+      "scientific_hash": null,
+      "time": "2026-09-27T18:11:25.880300+00:00"
+    },
+    "data/train": {
+      "payload": {
+        "count": 800,
+        "path": "/content/drive/MyDrive/ResearchRuns/HirotaBridge/HirotaBridge_PhysicaD_T4_v1/data/train.pt",
+        "regime": "ID",
+        "seed": 11001,
+        "sha256": "972394685fdafd404f3d111df266b65214c30e256971f64c3ca40df3a2931303"
+      },
+      "scientific_hash": null,
+      "time": "2026-09-27T17:52:26.343617+00:00"
+    },
+    "data/validation": {
+      "payload": {
+        "count": 160,
+        "path": "/content/drive/MyDrive/ResearchRuns/HirotaBridge/HirotaBridge_PhysicaD_T4_v1/data/validation.pt",
+        "regime": "ID",
+        "seed": 12001,
+        "sha256": "4c991dab5c2e5ec47706164c3a2843220112c419efe79d5fd388089e2c4aea7a"
+      },
+      "scientific_hash": null,
+      "time": "2026-09-27T17:52:30.516777+00:00"
+    },
+    "final_evaluation": {
+      "payload": {
+        "path": "/content/drive/MyDrive/ResearchRuns/HirotaBridge/HirotaBridge_PhysicaD_T4_v1/processed_results/confirmation_raw.csv",
+        "rows": 46800
+      },
+      "scientific_hash": "ff1e07878d3d189fdb6680312c2e2119d91ed4bc642ccacedf71a59e23d63246",
+      "time": "2026-09-28T09:54:33.268395+00:00"
+    },
+    "numerical_audit": {
+      "payload": {
+        "max_mass_drift": 5.474636782309972e-05,
+        "max_step_difference": 0.0005190399824641645,
+        "max_tau_poisson_residual": 2.5675159882289246e-16,
+        "path": "/content/drive/MyDrive/ResearchRuns/HirotaBridge/HirotaBridge_PhysicaD_T4_v1/integrity/numerical_audit.json"
+      },
+      "scientific_hash": null,
+      "time": "2026-09-27T17:52:07.622859+00:00"
+    },
+    "smoke_test": {
+      "payload": {
+        "device": "cuda",
+        "models": {
+          "DeepONet": {
+            "loss": 0.00853042583912611,
+            "parameter_elements": 347712,
+            "real_degrees_of_freedom": 347712
+          },
+          "DerivativeFNO": {
+            "loss": 0.03997655212879181,
+            "parameter_elements": 192760,
+            "real_degrees_of_freedom": 371960
+          },
+          "FNO": {
+            "loss": 0.08234434574842453,
+            "parameter_elements": 191986,
+            "real_degrees_of_freedom": 371186
+          },
+          "HB_NoGate": {
+            "loss": 0.001306661986745894,
+            "parameter_elements": 192622,
+            "real_degrees_of_freedom": 371822
+          },
+          "HB_NoSourceJet": {
+            "loss": 0.09607050567865372,
+            "parameter_elements": 192622,
+            "real_degrees_of_freedom": 371822
+          },
+          "HB_NoTangent": {
+            "loss": 0.0003389329940546304,
+            "parameter_elements": 192622,
+            "real_degrees_of_freedom": 371822
+          },
+          "HB_NoTau": {
+            "loss": 0.00288417749106884,
+            "parameter_elements": 192502,
+            "real_degrees_of_freedom": 371702
+          },
+          "HirotaBridge": {
+            "loss": 0.0010360551532357931,
+            "parameter_elements": 192622,
+            "real_degrees_of_freedom": 371822
+          },
+          "ResidualFNO": {
+            "loss": 0.0729958787560463,
+            "parameter_elements": 191986,
+            "real_degrees_of_freedom": 371186
+          }
+        },
+        "status": "ok",
+        "time": "2026-09-27T17:41:57.519590+00:00"
+      },
+      "scientific_hash": null,
+      "time": "2026-09-27T17:41:57.531658+00:00"
+    },
+    "support_bounds": {
+      "payload": {
+        "path": "/content/drive/MyDrive/ResearchRuns/HirotaBridge/HirotaBridge_PhysicaD_T4_v1/config/support_bounds.pt"
+      },
+      "scientific_hash": "ff1e07878d3d189fdb6680312c2e2119d91ed4bc642ccacedf71a59e23d63246",
+      "time": "2026-09-27T18:11:48.106513+00:00"
+    },
+    "tangent/train": {
+      "payload": {
+        "path": "/content/drive/MyDrive/ResearchRuns/HirotaBridge/HirotaBridge_PhysicaD_T4_v1/data/train_tangent.pt",
+        "sha256": "05668ae136abb64c1ec992560115f14301128607bb70e89e4f71fe216f447bc1"
+      },
+      "scientific_hash": "ff1e07878d3d189fdb6680312c2e2119d91ed4bc642ccacedf71a59e23d63246",
+      "time": "2026-09-27T18:12:57.989139+00:00"
+    },
+    "tangent/validation": {
+      "payload": {
+        "path": "/content/drive/MyDrive/ResearchRuns/HirotaBridge/HirotaBridge_PhysicaD_T4_v1/data/validation_tangent.pt",
+        "sha256": "9e8ca0e7bac24b292f69b72f090e99b9d8525a73191d45dd15526e6cb4469b1d"
+      },
+      "scientific_hash": "ff1e07878d3d189fdb6680312c2e2119d91ed4bc642ccacedf71a59e23d63246",
+      "time": "2026-09-27T18:13:14.135270+00:00"
+    },
+    "train/DeepONet/seed/0": {
+      "payload": {
+        "best_val": 0.12938401103019714,
+        "path": "/content/drive/MyDrive/ResearchRuns/HirotaBridge/HirotaBridge_PhysicaD_T4_v1/partial_results/final_train__DeepONet__seed0.json"
+      },
+      "scientific_hash": "ff1e07878d3d189fdb6680312c2e2119d91ed4bc642ccacedf71a59e23d63246",
+      "time": "2026-09-27T18:15:43.279081+00:00"
+    },
+    "train/DeepONet/seed/1": {
+      "payload": {
+        "best_val": 0.13177096843719482,
+        "path": "/content/drive/MyDrive/ResearchRuns/HirotaBridge/HirotaBridge_PhysicaD_T4_v1/partial_results/final_train__DeepONet__seed1.json"
+      },
+      "scientific_hash": "ff1e07878d3d189fdb6680312c2e2119d91ed4bc642ccacedf71a59e23d63246",
+      "time": "2026-09-27T18:15:54.267372+00:00"
+    },
+    "train/DeepONet/seed/2": {
+      "payload": {
+        "best_val": 0.13828426599502563,
+        "path": "/content/drive/MyDrive/ResearchRuns/HirotaBridge/HirotaBridge_PhysicaD_T4_v1/partial_results/final_train__DeepONet__seed2.json"
+      },
+      "scientific_hash": "ff1e07878d3d189fdb6680312c2e2119d91ed4bc642ccacedf71a59e23d63246",
+      "time": "2026-09-27T18:16:04.995408+00:00"
+    },
+    "train/DeepONet/seed/3": {
+      "payload": {
+        "best_val": 0.12832432985305786,
+        "path": "/content/drive/MyDrive/ResearchRuns/HirotaBridge/HirotaBridge_PhysicaD_T4_v1/partial_results/final_train__DeepONet__seed3.json"
+      },
+      "scientific_hash": "ff1e07878d3d189fdb6680312c2e2119d91ed4bc642ccacedf71a59e23d63246",
+      "time": "2026-09-27T18:16:15.786568+00:00"
+    },
+    "train/DeepONet/seed/4": {
+      "payload": {
+        "best_val": 0.13571017980575562,
+        "path": "/content/drive/MyDrive/ResearchRuns/HirotaBridge/HirotaBridge_PhysicaD_T4_v1/partial_results/final_train__DeepONet__seed4.json"
+      },
+      "scientific_hash": "ff1e07878d3d189fdb6680312c2e2119d91ed4bc642ccacedf71a59e23d63246",
+      "time": "2026-09-27T18:16:26.141902+00:00"
+    },
+    "train/DerivativeFNO/seed/0": {
+      "payload": {
+        "best_val": 0.017192339524626732,
+        "path": "/content/drive/MyDrive/ResearchRuns/HirotaBridge/HirotaBridge_PhysicaD_T4_v1/partial_results/final_train__DerivativeFNO__seed0.json"
+      },
+      "scientific_hash": "ff1e07878d3d189fdb6680312c2e2119d91ed4bc642ccacedf71a59e23d63246",
+      "time": "2026-09-27T18:18:10.082255+00:00"
+    },
+    "train/DerivativeFNO/seed/1": {
+      "payload": {
+        "best_val": 0.016256235539913177,
+        "path": "/content/drive/MyDrive/ResearchRuns/HirotaBridge/HirotaBridge_PhysicaD_T4_v1/partial_results/final_train__DerivativeFNO__seed1.json"
+      },
+      "scientific_hash": "ff1e07878d3d189fdb6680312c2e2119d91ed4bc642ccacedf71a59e23d63246",
+      "time": "2026-09-27T18:18:28.517730+00:00"
+    },
+    "train/DerivativeFNO/seed/2": {
+      "payload": {
+        "best_val": 0.015578257851302624,
+        "path": "/content/drive/MyDrive/ResearchRuns/HirotaBridge/HirotaBridge_PhysicaD_T4_v1/partial_results/final_train__DerivativeFNO__seed2.json"
+      },
+      "scientific_hash": "ff1e07878d3d189fdb6680312c2e2119d91ed4bc642ccacedf71a59e23d63246",
+      "time": "2026-09-27T18:18:46.653517+00:00"
+    },
+    "train/DerivativeFNO/seed/3": {
+      "payload": {
+        "best_val": 0.022612912580370903,
+        "path": "/content/drive/MyDrive/ResearchRuns/HirotaBridge/HirotaBridge_PhysicaD_T4_v1/partial_results/final_train__DerivativeFNO__seed3.json"
+      },
+      "scientific_hash": "ff1e07878d3d189fdb6680312c2e2119d91ed4bc642ccacedf71a59e23d63246",
+      "time": "2026-09-27T18:18:59.610669+00:00"
+    },
+    "train/DerivativeFNO/seed/4": {
+      "payload": {
+        "best_val": 0.016078602522611618,
+        "path": "/content/drive/MyDrive/ResearchRuns/HirotaBridge/HirotaBridge_PhysicaD_T4_v1/partial_results/final_train__DerivativeFNO__seed4.json"
+      },
+      "scientific_hash": "ff1e07878d3d189fdb6680312c2e2119d91ed4bc642ccacedf71a59e23d63246",
+      "time": "2026-09-27T18:19:17.561243+00:00"
+    },
+    "train/FNO/seed/0": {
+      "payload": {
+        "best_val": 0.01717764139175415,
+        "path": "/content/drive/MyDrive/ResearchRuns/HirotaBridge/HirotaBridge_PhysicaD_T4_v1/partial_results/final_train__FNO__seed0.json"
+      },
+      "scientific_hash": "ff1e07878d3d189fdb6680312c2e2119d91ed4bc642ccacedf71a59e23d63246",
+      "time": "2026-09-27T18:14:25.245715+00:00"
+    },
+    "train/FNO/seed/1": {
+      "payload": {
+        "best_val": 0.015238096937537193,
+        "path": "/content/drive/MyDrive/ResearchRuns/HirotaBridge/HirotaBridge_PhysicaD_T4_v1/partial_results/final_train__FNO__seed1.json"
+      },
+      "scientific_hash": "ff1e07878d3d189fdb6680312c2e2119d91ed4bc642ccacedf71a59e23d63246",
+      "time": "2026-09-27T18:14:42.399024+00:00"
+    },
+    "train/FNO/seed/2": {
+      "payload": {
+        "best_val": 0.01571454107761383,
+        "path": "/content/drive/MyDrive/ResearchRuns/HirotaBridge/HirotaBridge_PhysicaD_T4_v1/partial_results/final_train__FNO__seed2.json"
+      },
+      "scientific_hash": "ff1e07878d3d189fdb6680312c2e2119d91ed4bc642ccacedf71a59e23d63246",
+      "time": "2026-09-27T18:14:59.328746+00:00"
+    },
+    "train/FNO/seed/3": {
+      "payload": {
+        "best_val": 0.01625802367925644,
+        "path": "/content/drive/MyDrive/ResearchRuns/HirotaBridge/HirotaBridge_PhysicaD_T4_v1/partial_results/final_train__FNO__seed3.json"
+      },
+      "scientific_hash": "ff1e07878d3d189fdb6680312c2e2119d91ed4bc642ccacedf71a59e23d63246",
+      "time": "2026-09-27T18:15:15.924706+00:00"
+    },
+    "train/FNO/seed/4": {
+      "payload": {
+        "best_val": 0.01624714769423008,
+        "path": "/content/drive/MyDrive/ResearchRuns/HirotaBridge/HirotaBridge_PhysicaD_T4_v1/partial_results/final_train__FNO__seed4.json"
+      },
+      "scientific_hash": "ff1e07878d3d189fdb6680312c2e2119d91ed4bc642ccacedf71a59e23d63246",
+      "time": "2026-09-27T18:15:33.575152+00:00"
+    },
+    "train/HB_NoGate/seed/0": {
+      "payload": {
+        "best_val": 0.003423860063776374,
+        "path": "/content/drive/MyDrive/ResearchRuns/HirotaBridge/HirotaBridge_PhysicaD_T4_v1/partial_results/final_train__HB_NoGate__seed0.json"
+      },
+      "scientific_hash": "ff1e07878d3d189fdb6680312c2e2119d91ed4bc642ccacedf71a59e23d63246",
+      "time": "2026-09-27T18:24:36.566161+00:00"
+    },
+    "train/HB_NoGate/seed/1": {
+      "payload": {
+        "best_val": 0.0038895895704627037,
+        "path": "/content/drive/MyDrive/ResearchRuns/HirotaBridge/HirotaBridge_PhysicaD_T4_v1/partial_results/final_train__HB_NoGate__seed1.json"
+      },
+      "scientific_hash": "ff1e07878d3d189fdb6680312c2e2119d91ed4bc642ccacedf71a59e23d63246",
+      "time": "2026-09-27T18:24:56.932773+00:00"
+    },
+    "train/HB_NoGate/seed/2": {
+      "payload": {
+        "best_val": 0.0035807648673653603,
+        "path": "/content/drive/MyDrive/ResearchRuns/HirotaBridge/HirotaBridge_PhysicaD_T4_v1/partial_results/final_train__HB_NoGate__seed2.json"
+      },
+      "scientific_hash": "ff1e07878d3d189fdb6680312c2e2119d91ed4bc642ccacedf71a59e23d63246",
+      "time": "2026-09-27T18:25:17.677948+00:00"
+    },
+    "train/HB_NoSourceJet/seed/0": {
+      "payload": {
+        "best_val": 0.0033034575171768665,
+        "path": "/content/drive/MyDrive/ResearchRuns/HirotaBridge/HirotaBridge_PhysicaD_T4_v1/partial_results/final_train__HB_NoSourceJet__seed0.json"
+      },
+      "scientific_hash": "ff1e07878d3d189fdb6680312c2e2119d91ed4bc642ccacedf71a59e23d63246",
+      "time": "2026-09-27T18:23:31.669483+00:00"
+    },
+    "train/HB_NoSourceJet/seed/1": {
+      "payload": {
+        "best_val": 0.003916651010513306,
+        "path": "/content/drive/MyDrive/ResearchRuns/HirotaBridge/HirotaBridge_PhysicaD_T4_v1/partial_results/final_train__HB_NoSourceJet__seed1.json"
+      },
+      "scientific_hash": "ff1e07878d3d189fdb6680312c2e2119d91ed4bc642ccacedf71a59e23d63246",
+      "time": "2026-09-27T18:23:53.410132+00:00"
+    },
+    "train/HB_NoSourceJet/seed/2": {
+      "payload": {
+        "best_val": 0.003504692343994975,
+        "path": "/content/drive/MyDrive/ResearchRuns/HirotaBridge/HirotaBridge_PhysicaD_T4_v1/partial_results/final_train__HB_NoSourceJet__seed2.json"
+      },
+      "scientific_hash": "ff1e07878d3d189fdb6680312c2e2119d91ed4bc642ccacedf71a59e23d63246",
+      "time": "2026-09-27T18:24:15.254568+00:00"
+    },
+    "train/HB_NoTangent/seed/0": {
+      "payload": {
+        "best_val": 0.004191036336123943,
+        "path": "/content/drive/MyDrive/ResearchRuns/HirotaBridge/HirotaBridge_PhysicaD_T4_v1/partial_results/final_train__HB_NoTangent__seed0.json"
+      },
+      "scientific_hash": "ff1e07878d3d189fdb6680312c2e2119d91ed4bc642ccacedf71a59e23d63246",
+      "time": "2026-09-27T18:22:24.100230+00:00"
+    },
+    "train/HB_NoTangent/seed/1": {
+      "payload": {
+        "best_val": 0.004647348076105118,
+        "path": "/content/drive/MyDrive/ResearchRuns/HirotaBridge/HirotaBridge_PhysicaD_T4_v1/partial_results/final_train__HB_NoTangent__seed1.json"
+      },
+      "scientific_hash": "ff1e07878d3d189fdb6680312c2e2119d91ed4bc642ccacedf71a59e23d63246",
+      "time": "2026-09-27T18:22:46.490154+00:00"
+    },
+    "train/HB_NoTangent/seed/2": {
+      "payload": {
+        "best_val": 0.0041593825444579124,
+        "path": "/content/drive/MyDrive/ResearchRuns/HirotaBridge/HirotaBridge_PhysicaD_T4_v1/partial_results/final_train__HB_NoTangent__seed2.json"
+      },
+      "scientific_hash": "ff1e07878d3d189fdb6680312c2e2119d91ed4bc642ccacedf71a59e23d63246",
+      "time": "2026-09-27T18:23:09.395494+00:00"
+    },
+    "train/HB_NoTau/seed/0": {
+      "payload": {
+        "best_val": 0.003570432774722576,
+        "path": "/content/drive/MyDrive/ResearchRuns/HirotaBridge/HirotaBridge_PhysicaD_T4_v1/partial_results/final_train__HB_NoTau__seed0.json"
+      },
+      "scientific_hash": "ff1e07878d3d189fdb6680312c2e2119d91ed4bc642ccacedf71a59e23d63246",
+      "time": "2026-09-27T18:21:19.493804+00:00"
+    },
+    "train/HB_NoTau/seed/1": {
+      "payload": {
+        "best_val": 0.0033206804655492306,
+        "path": "/content/drive/MyDrive/ResearchRuns/HirotaBridge/HirotaBridge_PhysicaD_T4_v1/partial_results/final_train__HB_NoTau__seed1.json"
+      },
+      "scientific_hash": "ff1e07878d3d189fdb6680312c2e2119d91ed4bc642ccacedf71a59e23d63246",
+      "time": "2026-09-27T18:21:40.898738+00:00"
+    },
+    "train/HB_NoTau/seed/2": {
+      "payload": {
+        "best_val": 0.0037841491866856813,
+        "path": "/content/drive/MyDrive/ResearchRuns/HirotaBridge/HirotaBridge_PhysicaD_T4_v1/partial_results/final_train__HB_NoTau__seed2.json"
+      },
+      "scientific_hash": "ff1e07878d3d189fdb6680312c2e2119d91ed4bc642ccacedf71a59e23d63246",
+      "time": "2026-09-27T18:22:01.664738+00:00"
+    },
+    "train/HirotaBridge/seed/0": {
+      "payload": {
+        "best_val": 0.0034235266502946615,
+        "path": "/content/drive/MyDrive/ResearchRuns/HirotaBridge/HirotaBridge_PhysicaD_T4_v1/partial_results/final_train__HirotaBridge__seed0.json"
+      },
+      "scientific_hash": "ff1e07878d3d189fdb6680312c2e2119d91ed4bc642ccacedf71a59e23d63246",
+      "time": "2026-09-27T18:19:40.127699+00:00"
+    },
+    "train/HirotaBridge/seed/1": {
+      "payload": {
+        "best_val": 0.0038895979523658752,
+        "path": "/content/drive/MyDrive/ResearchRuns/HirotaBridge/HirotaBridge_PhysicaD_T4_v1/partial_results/final_train__HirotaBridge__seed1.json"
+      },
+      "scientific_hash": "ff1e07878d3d189fdb6680312c2e2119d91ed4bc642ccacedf71a59e23d63246",
+      "time": "2026-09-27T18:20:02.321159+00:00"
+    },
+    "train/HirotaBridge/seed/2": {
+      "payload": {
+        "best_val": 0.003579916665330529,
+        "path": "/content/drive/MyDrive/ResearchRuns/HirotaBridge/HirotaBridge_PhysicaD_T4_v1/partial_results/final_train__HirotaBridge__seed2.json"
+      },
+      "scientific_hash": "ff1e07878d3d189fdb6680312c2e2119d91ed4bc642ccacedf71a59e23d63246",
+      "time": "2026-09-27T18:20:24.877704+00:00"
+    },
+    "train/HirotaBridge/seed/3": {
+      "payload": {
+        "best_val": 0.0035395375452935696,
+        "path": "/content/drive/MyDrive/ResearchRuns/HirotaBridge/HirotaBridge_PhysicaD_T4_v1/partial_results/final_train__HirotaBridge__seed3.json"
+      },
+      "scientific_hash": "ff1e07878d3d189fdb6680312c2e2119d91ed4bc642ccacedf71a59e23d63246",
+      "time": "2026-09-27T18:20:47.376248+00:00"
+    },
+    "train/HirotaBridge/seed/4": {
+      "payload": {
+        "best_val": 0.004392268136143684,
+        "path": "/content/drive/MyDrive/ResearchRuns/HirotaBridge/HirotaBridge_PhysicaD_T4_v1/partial_results/final_train__HirotaBridge__seed4.json"
+      },
+      "scientific_hash": "ff1e07878d3d189fdb6680312c2e2119d91ed4bc642ccacedf71a59e23d63246",
+      "time": "2026-09-27T18:20:58.752031+00:00"
+    },
+    "train/ResidualFNO/seed/0": {
+      "payload": {
+        "best_val": 0.004593353718519211,
+        "path": "/content/drive/MyDrive/ResearchRuns/HirotaBridge/HirotaBridge_PhysicaD_T4_v1/partial_results/final_train__ResidualFNO__seed0.json"
+      },
+      "scientific_hash": "ff1e07878d3d189fdb6680312c2e2119d91ed4bc642ccacedf71a59e23d63246",
+      "time": "2026-09-27T18:16:43.465928+00:00"
+    },
+    "train/ResidualFNO/seed/1": {
+      "payload": {
+        "best_val": 0.004716342315077782,
+        "path": "/content/drive/MyDrive/ResearchRuns/HirotaBridge/HirotaBridge_PhysicaD_T4_v1/partial_results/final_train__ResidualFNO__seed1.json"
+      },
+      "scientific_hash": "ff1e07878d3d189fdb6680312c2e2119d91ed4bc642ccacedf71a59e23d63246",
+      "time": "2026-09-27T18:17:00.252700+00:00"
+    },
+    "train/ResidualFNO/seed/2": {
+      "payload": {
+        "best_val": 0.004961148835718632,
+        "path": "/content/drive/MyDrive/ResearchRuns/HirotaBridge/HirotaBridge_PhysicaD_T4_v1/partial_results/final_train__ResidualFNO__seed2.json"
+      },
+      "scientific_hash": "ff1e07878d3d189fdb6680312c2e2119d91ed4bc642ccacedf71a59e23d63246",
+      "time": "2026-09-27T18:17:16.963909+00:00"
+    },
+    "train/ResidualFNO/seed/3": {
+      "payload": {
+        "best_val": 0.004838942550122738,
+        "path": "/content/drive/MyDrive/ResearchRuns/HirotaBridge/HirotaBridge_PhysicaD_T4_v1/partial_results/final_train__ResidualFNO__seed3.json"
+      },
+      "scientific_hash": "ff1e07878d3d189fdb6680312c2e2119d91ed4bc642ccacedf71a59e23d63246",
+      "time": "2026-09-27T18:17:34.486240+00:00"
+    },
+    "train/ResidualFNO/seed/4": {
+      "payload": {
+        "best_val": 0.005253379233181477,
+        "path": "/content/drive/MyDrive/ResearchRuns/HirotaBridge/HirotaBridge_PhysicaD_T4_v1/partial_results/final_train__ResidualFNO__seed4.json"
+      },
+      "scientific_hash": "ff1e07878d3d189fdb6680312c2e2119d91ed4bc642ccacedf71a59e23d63246",
+      "time": "2026-09-27T18:17:52.103657+00:00"
+    },
+    "tuning/tune_DeepONet_lr1.50e-03": {
+      "payload": {
+        "best_val": 0.2082737386226654,
+        "path": "/content/drive/MyDrive/ResearchRuns/HirotaBridge/HirotaBridge_PhysicaD_T4_v1/partial_results/tune_DeepONet_lr1.50e-03.json"
+      },
+      "scientific_hash": "ff1e07878d3d189fdb6680312c2e2119d91ed4bc642ccacedf71a59e23d63246",
+      "time": "2026-09-27T18:13:36.672106+00:00"
+    },
+    "tuning/tune_DeepONet_lr7.50e-04": {
+      "payload": {
+        "best_val": 0.2459978312253952,
+        "path": "/content/drive/MyDrive/ResearchRuns/HirotaBridge/HirotaBridge_PhysicaD_T4_v1/partial_results/tune_DeepONet_lr7.50e-04.json"
+      },
+      "scientific_hash": "ff1e07878d3d189fdb6680312c2e2119d91ed4bc642ccacedf71a59e23d63246",
+      "time": "2026-09-27T18:13:33.825410+00:00"
+    },
+    "tuning/tune_DerivativeFNO_lr1.50e-03": {
+      "payload": {
+        "best_val": 0.03987735137343407,
+        "path": "/content/drive/MyDrive/ResearchRuns/HirotaBridge/HirotaBridge_PhysicaD_T4_v1/partial_results/tune_DerivativeFNO_lr1.50e-03.json"
+      },
+      "scientific_hash": "ff1e07878d3d189fdb6680312c2e2119d91ed4bc642ccacedf71a59e23d63246",
+      "time": "2026-09-27T18:13:55.523896+00:00"
+    },
+    "tuning/tune_DerivativeFNO_lr7.50e-04": {
+      "payload": {
+        "best_val": 0.04493570700287819,
+        "path": "/content/drive/MyDrive/ResearchRuns/HirotaBridge/HirotaBridge_PhysicaD_T4_v1/partial_results/tune_DerivativeFNO_lr7.50e-04.json"
+      },
+      "scientific_hash": "ff1e07878d3d189fdb6680312c2e2119d91ed4bc642ccacedf71a59e23d63246",
+      "time": "2026-09-27T18:13:50.948841+00:00"
+    },
+    "tuning/tune_FNO_lr1.50e-03": {
+      "payload": {
+        "best_val": 0.040561743080616,
+        "path": "/content/drive/MyDrive/ResearchRuns/HirotaBridge/HirotaBridge_PhysicaD_T4_v1/partial_results/tune_FNO_lr1.50e-03.json"
+      },
+      "scientific_hash": "ff1e07878d3d189fdb6680312c2e2119d91ed4bc642ccacedf71a59e23d63246",
+      "time": "2026-09-27T18:13:30.769368+00:00"
+    },
+    "tuning/tune_FNO_lr7.50e-04": {
+      "payload": {
+        "best_val": 0.042456869035959244,
+        "path": "/content/drive/MyDrive/ResearchRuns/HirotaBridge/HirotaBridge_PhysicaD_T4_v1/partial_results/tune_FNO_lr7.50e-04.json"
+      },
+      "scientific_hash": "ff1e07878d3d189fdb6680312c2e2119d91ed4bc642ccacedf71a59e23d63246",
+      "time": "2026-09-27T18:13:25.852939+00:00"
+    },
+    "tuning/tune_HirotaBridge_lr1.50e-03": {
+      "payload": {
+        "best_val": 0.005110195372253656,
+        "path": "/content/drive/MyDrive/ResearchRuns/HirotaBridge/HirotaBridge_PhysicaD_T4_v1/partial_results/tune_HirotaBridge_lr1.50e-03.json"
+      },
+      "scientific_hash": "ff1e07878d3d189fdb6680312c2e2119d91ed4bc642ccacedf71a59e23d63246",
+      "time": "2026-09-27T18:14:07.814021+00:00"
+    },
+    "tuning/tune_HirotaBridge_lr7.50e-04": {
+      "payload": {
+        "best_val": 0.005563506856560707,
+        "path": "/content/drive/MyDrive/ResearchRuns/HirotaBridge/HirotaBridge_PhysicaD_T4_v1/partial_results/tune_HirotaBridge_lr7.50e-04.json"
+      },
+      "scientific_hash": "ff1e07878d3d189fdb6680312c2e2119d91ed4bc642ccacedf71a59e23d63246",
+      "time": "2026-09-27T18:14:02.291103+00:00"
+    },
+    "tuning/tune_ResidualFNO_lr1.50e-03": {
+      "payload": {
+        "best_val": 0.009961769916117191,
+        "path": "/content/drive/MyDrive/ResearchRuns/HirotaBridge/HirotaBridge_PhysicaD_T4_v1/partial_results/tune_ResidualFNO_lr1.50e-03.json"
+      },
+      "scientific_hash": "ff1e07878d3d189fdb6680312c2e2119d91ed4bc642ccacedf71a59e23d63246",
+      "time": "2026-09-27T18:13:46.148068+00:00"
+    },
+    "tuning/tune_ResidualFNO_lr7.50e-04": {
+      "payload": {
+        "best_val": 0.00924646481871605,
+        "path": "/content/drive/MyDrive/ResearchRuns/HirotaBridge/HirotaBridge_PhysicaD_T4_v1/partial_results/tune_ResidualFNO_lr7.50e-04.json"
+      },
+      "scientific_hash": "ff1e07878d3d189fdb6680312c2e2119d91ed4bc642ccacedf71a59e23d63246",
+      "time": "2026-09-27T18:13:41.109935+00:00"
+    }
+  },
+  "config_hash": "92956e1af71cdb6aab48a24fb7d69cb9cee4c0b074bcad8dc5fed059b7192bcf",
+  "contract_hash": "9e1e45eb4013e9fe899eae933356587b7074d201e68295ce2bb25af00d65f64b",
+  "created_at": "2026-09-28T10:07:55.894970+00:00",
+  "dataset_hash": "f1bf7a4158c8cfdc24ea506574871897b2faab0cb9f05683482363371029abb8",
+  "experiment_id": "HirotaBridge_PhysicaD_T4_v1",
+  "failed_runs": {},
+  "files": [
+    {
+      "path": "config.json",
+      "sha256": "773afcdcad6d1a0e00e410c575bc8bdbf9a45eb147af34216dde1b24b9283c93"
+    },
+    {
+      "path": "cost/ablation_training_resources.csv",
+      "sha256": "29c5e38757760b116855ad2c887681fa4aa15597be7670cb14366704312a4b59"
+    },
+    {
+      "path": "cost/online_runtime.csv",
+      "sha256": "d702128ebbf698b8081dd42e58f359790a506ea4d7e7e9308212cb7c2d76248e"
+    },
+    {
+      "path": "cost/training_resources.csv",
+      "sha256": "ff1611e7918607f2adfb04f34314e4c48794ea888bade36689a734c01c522388"
+    },
+    {
+      "path": "environment.json",
+      "sha256": "f43d8df8e5ede36e3710f92c640f1edfd53c1c7525c490eced0eb251b4b0437c"
+    },
+    {
+      "path": "experiment_contract.json",
+      "sha256": "c3a3ef34c36609e53999efe463e2ba543b5721cf68f827e52d729f23d44db246"
+    },
+    {
+      "path": "failures/no_failures.json",
+      "sha256": "5e91eaa2e290d197ef0176c6a000368fb303c9950b2c571a2307411317d15ead"
+    },
+    {
+      "path": "figure_data/ablation_effects.csv",
+      "sha256": "f27d099d94fdf682db67c9549448f2f78ecfbcfba969d4bca324db9e1c9619c1"
+    },
+    {
+      "path": "figure_data/endpoint_summary.csv",
+      "sha256": "0eb6a9f0a84168d1576166a64f8e8ac6a04ae5cea91b5ef556648d4eda71f4da"
+    },
+    {
+      "path": "figure_data/surface_DEFECT.npz",
+      "sha256": "f04a4439f454c55cd10f32bc28b2f7152aeb5a2ca41428207089a022aeaf6ed1"
+    },
+    {
+      "path": "figure_data/surface_ID.npz",
+      "sha256": "135702444d79bfe939a429a698f7015330cb927e4ebe2af4f345a832c4ee2c09"
+    },
+    {
+      "path": "figure_data/visual_predictions_DEFECT.pt",
+      "sha256": "d809797d5ee106c99697b5f0ff13004350f7a2b8f3c5692e5f5de30032f1737d"
+    },
+    {
+      "path": "figure_data/visual_predictions_ID.pt",
+      "sha256": "78dcd1cb246736889f4ac1f3856636b47976d0af070816b603113911f8ba51e5"
+    },
+    {
+      "path": "figures/ablation_effects.pdf",
+      "sha256": "6ec152a6b012cd629d77bf3856784dca5fb19fb0e19cb9466d1712573d47c6f1"
+    },
+    {
+      "path": "figures/ablation_effects.png",
+      "sha256": "f1b347e4e3e0c4f958b79e4cd6a9fc7a88195737e7013e5c965ea3d5ffbc2e5a"
+    },
+    {
+      "path": "figures/endpoint_confirmation_summary.pdf",
+      "sha256": "21ec6aea88ae354450d7623e723c4e0498429fa52d28a811df5a41afaea9c927"
+    },
+    {
+      "path": "figures/endpoint_confirmation_summary.png",
+      "sha256": "71363287a5a643110351358eca7cc6c8ef04c9bcd26a16db5785fd9d86a95ca0"
+    },
+    {
+      "path": "figures/surface_DEFECT.pdf",
+      "sha256": "d54854d215da4bb70fd5eb1c6071e51f631e735b194d8707ab629dc4e17ffcd9"
+    },
+    {
+      "path": "figures/surface_DEFECT.png",
+      "sha256": "8dc32cdd6f497919c75d7c96ff3bbec7caf988b86b7e76ea4165b264c9cfa40c"
+    },
+    {
+      "path": "figures/surface_ID.pdf",
+      "sha256": "d2766c856d298eae224931dc1c94263ad0c9b5d135cabe2b6a2f33d3f5038f68"
+    },
+    {
+      "path": "figures/surface_ID.png",
+      "sha256": "99cf179f952858e3664e41d27f5251837571068236d1536b4933d6e4c4724ce4"
+    },
+    {
+      "path": "hardware.json",
+      "sha256": "fb5102f780a10e9dcbee0565267d0357e1b6f763ec8145438bb6f7ad7b2682d7"
+    },
+    {
+      "path": "integrity/anchor_refinement_summary.json",
+      "sha256": "f9209401bf7407cc299b66da46a4706d9f354407bce399ec2d557088d3f6559a"
+    },
+    {
+      "path": "integrity/anchor_solver_policy.json",
+      "sha256": "1d0e8a2e2e0627f83b643f5d857a7ba6965a2427d3c3ee3b2e4bce5b180c4938"
+    },
+    {
+      "path": "integrity/final_integrity.json",
+      "sha256": "5ad023536221758761d0cede1778ea4064a13aaad9d299a3e37e359feebf25aa"
+    },
+    {
+      "path": "integrity/numerical_audit.json",
+      "sha256": "8486dceffd2e197dabc6cae15bd7b32db250718d3e19581cbcad2fe2b6f64c68"
+    },
+    {
+      "path": "integrity/smoke_test.json",
+      "sha256": "c850435ba4b34297f53f7267ed7a31d4b569e1e3a4634df47ae6a52449b30524"
+    },
+    {
+      "path": "logs/run.log",
+      "sha256": "e2b9b35f444855fee28876302e4ccbd39cfd5cd81338d6a82841ca21f0b3099f"
+    },
+    {
+      "path": "metadata/environment.json",
+      "sha256": "f43d8df8e5ede36e3710f92c640f1edfd53c1c7525c490eced0eb251b4b0437c"
+    },
+    {
+      "path": "metadata/hardware.json",
+      "sha256": "fb5102f780a10e9dcbee0565267d0357e1b6f763ec8145438bb6f7ad7b2682d7"
+    },
+    {
+      "path": "processed_results/confirmation_raw.csv",
+      "sha256": "39558a4b87c8b0951f6608c8db19c59cb17ca4f0ba035033ed3dae69250f64b7"
+    },
+    {
+      "path": "raw_results/final_train__DeepONet__seed0.json",
+      "sha256": "59e61d69a52ae04938d25c875d15dde4212ffcbe94e9ef567b36d315af63a6f8"
+    },
+    {
+      "path": "raw_results/final_train__DeepONet__seed1.json",
+      "sha256": "c630aaa3c183bf90d643fffa000a944dd2b284b079cb48b9a3b9e3d0c7dfaba1"
+    },
+    {
+      "path": "raw_results/final_train__DeepONet__seed2.json",
+      "sha256": "65c29c4cc8c2cdf4b26e18433d274f5dd1d39d7b150d5bef94fc1eccf5851a20"
+    },
+    {
+      "path": "raw_results/final_train__DeepONet__seed3.json",
+      "sha256": "e100f52b501245348c8469b374b27d640787197dc558d0fd6dc4757d678a0373"
+    },
+    {
+      "path": "raw_results/final_train__DeepONet__seed4.json",
+      "sha256": "e3f6ac8eb667c99b124c5043bfb7c0e9b26656531ce2f21ec5c80972e636109b"
+    },
+    {
+      "path": "raw_results/final_train__DerivativeFNO__seed0.json",
+      "sha256": "0bbc57cb3c412a6e9a40204eca3e84def741fc9513adf858891c2236db7720f8"
+    },
+    {
+      "path": "raw_results/final_train__DerivativeFNO__seed1.json",
+      "sha256": "4f3aab5d31093239f266291b092c5819ba2324950925d2a7c4de3e86edc491f2"
+    },
+    {
+      "path": "raw_results/final_train__DerivativeFNO__seed2.json",
+      "sha256": "d01d20ee9a873289e66e039926b37c89c7cb5d493741820e159b674bb33f44a5"
+    },
+    {
+      "path": "raw_results/final_train__DerivativeFNO__seed3.json",
+      "sha256": "46a84b821685dd84d044740dc15dc57a9e3f8519cffb4c4100a5afccda0fd32f"
+    },
+    {
+      "path": "raw_results/final_train__DerivativeFNO__seed4.json",
+      "sha256": "ed6e65115ecfb0378eb50bc1aef1b5c5882ae4af789d9f9f8791bf164040471d"
+    },
+    {
+      "path": "raw_results/final_train__FNO__seed0.json",
+      "sha256": "c4c550070d8b243b33d79f3eb8aa23f16ebaa64f593fb2a833df45d862d517b2"
+    },
+    {
+      "path": "raw_results/final_train__FNO__seed1.json",
+      "sha256": "b3ed844ba3364d52bbf614316d8d84dfee654bfe32fa841cab7e59e017140ee7"
+    },
+    {
+      "path": "raw_results/final_train__FNO__seed2.json",
+      "sha256": "8f2f028ccbcdbe4bb74fe41cf289f5a839ada43fb99380f3fe56cd7b51ac8c93"
+    },
+    {
+      "path": "raw_results/final_train__FNO__seed3.json",
+      "sha256": "18c5d8c9a66429d9485c980d1f4a4499e966400c9fd17d3c521dcc2145f09565"
+    },
+    {
+      "path": "raw_results/final_train__FNO__seed4.json",
+      "sha256": "5aa470714d9c64c7e5f65e1445dedab8a6c1566392dfba8e92a352b8c7879738"
+    },
+    {
+      "path": "raw_results/final_train__HB_NoGate__seed0.json",
+      "sha256": "d750beb7765955423989b720b64a01eec49b95551115a3a51828f8c0a515cee8"
+    },
+    {
+      "path": "raw_results/final_train__HB_NoGate__seed1.json",
+      "sha256": "e06da0b3d1cd10d5bacce7e4fa2671ca2750187915540c7f63562c5eda1e4ffa"
+    },
+    {
+      "path": "raw_results/final_train__HB_NoGate__seed2.json",
+      "sha256": "768ddeb67f906bffcb9ef2e080cc5588c125522851ac48b20c8d4f6902c16a29"
+    },
+    {
+      "path": "raw_results/final_train__HB_NoSourceJet__seed0.json",
+      "sha256": "70542354402c0ded91d9f05c632dec063393bf11c8f9a4041dbff4a9c13c7b95"
+    },
+    {
+      "path": "raw_results/final_train__HB_NoSourceJet__seed1.json",
+      "sha256": "3a6eef05deb5d048ef9be20afcde385b1dc17b3c7116d650261b844d23380241"
+    },
+    {
+      "path": "raw_results/final_train__HB_NoSourceJet__seed2.json",
+      "sha256": "f289861910292ea9f261ca1ffe6f5f2e6721447a381d59ce5c12b990a8d8b9b1"
+    },
+    {
+      "path": "raw_results/final_train__HB_NoTangent__seed0.json",
+      "sha256": "206b862807ef471f35f92506e503cbd1e784a026a16d27949312fefa89ecd56c"
+    },
+    {
+      "path": "raw_results/final_train__HB_NoTangent__seed1.json",
+      "sha256": "e9cc8ce6ac9ab6c455c263624b3c2d811794b63c0b0d1768bd637e839abff5da"
+    },
+    {
+      "path": "raw_results/final_train__HB_NoTangent__seed2.json",
+      "sha256": "1af618acc01debbdbd6fb898d9572dfe893675886962f4535c1c78497b34fed1"
+    },
+    {
+      "path": "raw_results/final_train__HB_NoTau__seed0.json",
+      "sha256": "bda7ea2851eba9841dce86d69603773c2cd1af4e6701af565332d3d3372d2de6"
+    },
+    {
+      "path": "raw_results/final_train__HB_NoTau__seed1.json",
+      "sha256": "dcac7c572629a14ad4d431e06dea876ce084937152634fa3a8c1400457cb6069"
+    },
+    {
+      "path": "raw_results/final_train__HB_NoTau__seed2.json",
+      "sha256": "2cd296d03976a9b72bc7ce07671f09b4aa2821def4e3e77c1ff0048bd0db0a7b"
+    },
+    {
+      "path": "raw_results/final_train__HirotaBridge__seed0.json",
+      "sha256": "e9910f15ac467ace820fd359442cb68a7934d0511bc869f72c79cbb68f950113"
+    },
+    {
+      "path": "raw_results/final_train__HirotaBridge__seed1.json",
+      "sha256": "871debab17e02a6471c78262073931a1e259476bb1f7813aa77ce518e423c3cc"
+    },
+    {
+      "path": "raw_results/final_train__HirotaBridge__seed2.json",
+      "sha256": "2217460a2b935f2713bc6461f711e749c9f603e9e392a3c31d6de2c46564d270"
+    },
+    {
+      "path": "raw_results/final_train__HirotaBridge__seed3.json",
+      "sha256": "2b25f83c01af7afb509a27d3dfd2c6561a260ee91c2b70248a1b06c0047c55ec"
+    },
+    {
+      "path": "raw_results/final_train__HirotaBridge__seed4.json",
+      "sha256": "80a610b1401464940809b602b897d6ca8c2b5d7aca961c432ced379d2b223c30"
+    },
+    {
+      "path": "raw_results/final_train__ResidualFNO__seed0.json",
+      "sha256": "c7e5df06d54138b399545b274ad40664656594c7d523aac2b0ab7f5d4ed838f9"
+    },
+    {
+      "path": "raw_results/final_train__ResidualFNO__seed1.json",
+      "sha256": "aac2f6f8783742aa83c3fe2f6426a7ff513fe0958a3a11692e0594ad1049d7ef"
+    },
+    {
+      "path": "raw_results/final_train__ResidualFNO__seed2.json",
+      "sha256": "c77fc2f9a6a0a1f7c1ad48fd7ce514722a19500fff423c48c9ae8f158297b0cc"
+    },
+    {
+      "path": "raw_results/final_train__ResidualFNO__seed3.json",
+      "sha256": "86e7302d63f0a58105f9856bfbbf7483f3ddfbe51e7e5d7d796f4d089c27dc3d"
+    },
+    {
+      "path": "raw_results/final_train__ResidualFNO__seed4.json",
+      "sha256": "bd58482e5cd92114a853acc5483295d6351421ccdc0b58a44e7a727788d2eeaa"
+    },
+    {
+      "path": "raw_results/train_history__DeepONet__seed0.json",
+      "sha256": "59e61d69a52ae04938d25c875d15dde4212ffcbe94e9ef567b36d315af63a6f8"
+    },
+    {
+      "path": "raw_results/train_history__DeepONet__seed1.json",
+      "sha256": "c630aaa3c183bf90d643fffa000a944dd2b284b079cb48b9a3b9e3d0c7dfaba1"
+    },
+    {
+      "path": "raw_results/train_history__DeepONet__seed2.json",
+      "sha256": "65c29c4cc8c2cdf4b26e18433d274f5dd1d39d7b150d5bef94fc1eccf5851a20"
+    },
+    {
+      "path": "raw_results/train_history__DeepONet__seed3.json",
+      "sha256": "e100f52b501245348c8469b374b27d640787197dc558d0fd6dc4757d678a0373"
+    },
+    {
+      "path": "raw_results/train_history__DeepONet__seed4.json",
+      "sha256": "e3f6ac8eb667c99b124c5043bfb7c0e9b26656531ce2f21ec5c80972e636109b"
+    },
+    {
+      "path": "raw_results/train_history__DerivativeFNO__seed0.json",
+      "sha256": "0bbc57cb3c412a6e9a40204eca3e84def741fc9513adf858891c2236db7720f8"
+    },
+    {
+      "path": "raw_results/train_history__DerivativeFNO__seed1.json",
+      "sha256": "4f3aab5d31093239f266291b092c5819ba2324950925d2a7c4de3e86edc491f2"
+    },
+    {
+      "path": "raw_results/train_history__DerivativeFNO__seed2.json",
+      "sha256": "d01d20ee9a873289e66e039926b37c89c7cb5d493741820e159b674bb33f44a5"
+    },
+    {
+      "path": "raw_results/train_history__DerivativeFNO__seed3.json",
+      "sha256": "46a84b821685dd84d044740dc15dc57a9e3f8519cffb4c4100a5afccda0fd32f"
+    },
+    {
+      "path": "raw_results/train_history__DerivativeFNO__seed4.json",
+      "sha256": "ed6e65115ecfb0378eb50bc1aef1b5c5882ae4af789d9f9f8791bf164040471d"
+    },
+    {
+      "path": "raw_results/train_history__FNO__seed0.json",
+      "sha256": "c4c550070d8b243b33d79f3eb8aa23f16ebaa64f593fb2a833df45d862d517b2"
+    },
+    {
+      "path": "raw_results/train_history__FNO__seed1.json",
+      "sha256": "b3ed844ba3364d52bbf614316d8d84dfee654bfe32fa841cab7e59e017140ee7"
+    },
+    {
+      "path": "raw_results/train_history__FNO__seed2.json",
+      "sha256": "8f2f028ccbcdbe4bb74fe41cf289f5a839ada43fb99380f3fe56cd7b51ac8c93"
+    },
+    {
+      "path": "raw_results/train_history__FNO__seed3.json",
+      "sha256": "18c5d8c9a66429d9485c980d1f4a4499e966400c9fd17d3c521dcc2145f09565"
+    },
+    {
+      "path": "raw_results/train_history__FNO__seed4.json",
+      "sha256": "5aa470714d9c64c7e5f65e1445dedab8a6c1566392dfba8e92a352b8c7879738"
+    },
+    {
+      "path": "raw_results/train_history__HB_NoGate__seed0.json",
+      "sha256": "d750beb7765955423989b720b64a01eec49b95551115a3a51828f8c0a515cee8"
+    },
+    {
+      "path": "raw_results/train_history__HB_NoGate__seed1.json",
+      "sha256": "e06da0b3d1cd10d5bacce7e4fa2671ca2750187915540c7f63562c5eda1e4ffa"
+    },
+    {
+      "path": "raw_results/train_history__HB_NoGate__seed2.json",
+      "sha256": "768ddeb67f906bffcb9ef2e080cc5588c125522851ac48b20c8d4f6902c16a29"
+    },
+    {
+      "path": "raw_results/train_history__HB_NoSourceJet__seed0.json",
+      "sha256": "70542354402c0ded91d9f05c632dec063393bf11c8f9a4041dbff4a9c13c7b95"
+    },
+    {
+      "path": "raw_results/train_history__HB_NoSourceJet__seed1.json",
+      "sha256": "3a6eef05deb5d048ef9be20afcde385b1dc17b3c7116d650261b844d23380241"
+    },
+    {
+      "path": "raw_results/train_history__HB_NoSourceJet__seed2.json",
+      "sha256": "f289861910292ea9f261ca1ffe6f5f2e6721447a381d59ce5c12b990a8d8b9b1"
+    },
+    {
+      "path": "raw_results/train_history__HB_NoTangent__seed0.json",
+      "sha256": "206b862807ef471f35f92506e503cbd1e784a026a16d27949312fefa89ecd56c"
+    },
+    {
+      "path": "raw_results/train_history__HB_NoTangent__seed1.json",
+      "sha256": "e9cc8ce6ac9ab6c455c263624b3c2d811794b63c0b0d1768bd637e839abff5da"
+    },
+    {
+      "path": "raw_results/train_history__HB_NoTangent__seed2.json",
+      "sha256": "1af618acc01debbdbd6fb898d9572dfe893675886962f4535c1c78497b34fed1"
+    },
+    {
+      "path": "raw_results/train_history__HB_NoTau__seed0.json",
+      "sha256": "bda7ea2851eba9841dce86d69603773c2cd1af4e6701af565332d3d3372d2de6"
+    },
+    {
+      "path": "raw_results/train_history__HB_NoTau__seed1.json",
+      "sha256": "dcac7c572629a14ad4d431e06dea876ce084937152634fa3a8c1400457cb6069"
+    },
+    {
+      "path": "raw_results/train_history__HB_NoTau__seed2.json",
+      "sha256": "2cd296d03976a9b72bc7ce07671f09b4aa2821def4e3e77c1ff0048bd0db0a7b"
+    },
+    {
+      "path": "raw_results/train_history__HirotaBridge__seed0.json",
+      "sha256": "e9910f15ac467ace820fd359442cb68a7934d0511bc869f72c79cbb68f950113"
+    },
+    {
+      "path": "raw_results/train_history__HirotaBridge__seed1.json",
+      "sha256": "871debab17e02a6471c78262073931a1e259476bb1f7813aa77ce518e423c3cc"
+    },
+    {
+      "path": "raw_results/train_history__HirotaBridge__seed2.json",
+      "sha256": "2217460a2b935f2713bc6461f711e749c9f603e9e392a3c31d6de2c46564d270"
+    },
+    {
+      "path": "raw_results/train_history__HirotaBridge__seed3.json",
+      "sha256": "2b25f83c01af7afb509a27d3dfd2c6561a260ee91c2b70248a1b06c0047c55ec"
+    },
+    {
+      "path": "raw_results/train_history__HirotaBridge__seed4.json",
+      "sha256": "80a610b1401464940809b602b897d6ca8c2b5d7aca961c432ced379d2b223c30"
+    },
+    {
+      "path": "raw_results/train_history__ResidualFNO__seed0.json",
+      "sha256": "c7e5df06d54138b399545b274ad40664656594c7d523aac2b0ab7f5d4ed838f9"
+    },
+    {
+      "path": "raw_results/train_history__ResidualFNO__seed1.json",
+      "sha256": "aac2f6f8783742aa83c3fe2f6426a7ff513fe0958a3a11692e0594ad1049d7ef"
+    },
+    {
+      "path": "raw_results/train_history__ResidualFNO__seed2.json",
+      "sha256": "c77fc2f9a6a0a1f7c1ad48fd7ce514722a19500fff423c48c9ae8f158297b0cc"
+    },
+    {
+      "path": "raw_results/train_history__ResidualFNO__seed3.json",
+      "sha256": "86e7302d63f0a58105f9856bfbbf7483f3ddfbe51e7e5d7d796f4d089c27dc3d"
+    },
+    {
+      "path": "raw_results/train_history__ResidualFNO__seed4.json",
+      "sha256": "bd58482e5cd92114a853acc5483295d6351421ccdc0b58a44e7a727788d2eeaa"
+    },
+    {
+      "path": "raw_results/train_history__tune_DeepONet_lr1.50e-03__seed777.json",
+      "sha256": "b98f770b82230a1d1f09d57423bfe42b97070f4e3166c0d5c1c0157be6cd575e"
+    },
+    {
+      "path": "raw_results/train_history__tune_DeepONet_lr7.50e-04__seed777.json",
+      "sha256": "10cba92f468e9eb2db0edbe9b5238af37f856f9a75c8f08145a0cb0f072f54c1"
+    },
+    {
+      "path": "raw_results/train_history__tune_DerivativeFNO_lr1.50e-03__seed777.json",
+      "sha256": "242e1ae3f50723fcce190f316d9788e739bd0664db102c07563b5b6dc56cbbcc"
+    },
+    {
+      "path": "raw_results/train_history__tune_DerivativeFNO_lr7.50e-04__seed777.json",
+      "sha256": "3f1a2a91787a9f76490b92080d612a71d76e608f081605a9d043b9c179fa4af3"
+    },
+    {
+      "path": "raw_results/train_history__tune_FNO_lr1.50e-03__seed777.json",
+      "sha256": "f803ba0595f5f4314044ac59af9d50f668a8a432a832184b4e29e044c5cbf2f9"
+    },
+    {
+      "path": "raw_results/train_history__tune_FNO_lr7.50e-04__seed777.json",
+      "sha256": "e0e04b638bb8b223f56993f053e6c38cc93b7caaab89abb137f50bb892db374a"
+    },
+    {
+      "path": "raw_results/train_history__tune_HirotaBridge_lr1.50e-03__seed777.json",
+      "sha256": "46b2ecadece1f543fca6ea6b865bc9060732cde1d7705bdf0bcbfe4c8ed1713f"
+    },
+    {
+      "path": "raw_results/train_history__tune_HirotaBridge_lr7.50e-04__seed777.json",
+      "sha256": "cf96f1c63c1c57c7b27efa24f2b1c71cbd5a65c2fe38611c0fc7e9d117910d43"
+    },
+    {
+      "path": "raw_results/train_history__tune_ResidualFNO_lr1.50e-03__seed777.json",
+      "sha256": "6ef150f2eada49d06f1b03516d379793f3bfd2da9edb38670f5eab0e81995fdb"
+    },
+    {
+      "path": "raw_results/train_history__tune_ResidualFNO_lr7.50e-04__seed777.json",
+      "sha256": "b41d118b5a07dc6a18ff036e3978b07db125d64c57b963873cb5f1b07e4aa5e0"
+    },
+    {
+      "path": "raw_results/tune_DeepONet_lr1.50e-03.json",
+      "sha256": "b98f770b82230a1d1f09d57423bfe42b97070f4e3166c0d5c1c0157be6cd575e"
+    },
+    {
+      "path": "raw_results/tune_DeepONet_lr7.50e-04.json",
+      "sha256": "10cba92f468e9eb2db0edbe9b5238af37f856f9a75c8f08145a0cb0f072f54c1"
+    },
+    {
+      "path": "raw_results/tune_DerivativeFNO_lr1.50e-03.json",
+      "sha256": "242e1ae3f50723fcce190f316d9788e739bd0664db102c07563b5b6dc56cbbcc"
+    },
+    {
+      "path": "raw_results/tune_DerivativeFNO_lr7.50e-04.json",
+      "sha256": "3f1a2a91787a9f76490b92080d612a71d76e608f081605a9d043b9c179fa4af3"
+    },
+    {
+      "path": "raw_results/tune_FNO_lr1.50e-03.json",
+      "sha256": "f803ba0595f5f4314044ac59af9d50f668a8a432a832184b4e29e044c5cbf2f9"
+    },
+    {
+      "path": "raw_results/tune_FNO_lr7.50e-04.json",
+      "sha256": "e0e04b638bb8b223f56993f053e6c38cc93b7caaab89abb137f50bb892db374a"
+    },
+    {
+      "path": "raw_results/tune_HirotaBridge_lr1.50e-03.json",
+      "sha256": "46b2ecadece1f543fca6ea6b865bc9060732cde1d7705bdf0bcbfe4c8ed1713f"
+    },
+    {
+      "path": "raw_results/tune_HirotaBridge_lr7.50e-04.json",
+      "sha256": "cf96f1c63c1c57c7b27efa24f2b1c71cbd5a65c2fe38611c0fc7e9d117910d43"
+    },
+    {
+      "path": "raw_results/tune_ResidualFNO_lr1.50e-03.json",
+      "sha256": "6ef150f2eada49d06f1b03516d379793f3bfd2da9edb38670f5eab0e81995fdb"
+    },
+    {
+      "path": "raw_results/tune_ResidualFNO_lr7.50e-04.json",
+      "sha256": "b41d118b5a07dc6a18ff036e3978b07db125d64c57b963873cb5f1b07e4aa5e0"
+    },
+    {
+      "path": "split_manifest/splits.json",
+      "sha256": "0a7f6968d4398fe63f914651e73b7456ecc2e0e136b21008b1ce178fa06ba9e6"
+    },
+    {
+      "path": "statistics/endpoint_summary.csv",
+      "sha256": "0eb6a9f0a84168d1576166a64f8e8ac6a04ae5cea91b5ef556648d4eda71f4da"
+    },
+    {
+      "path": "statistics/paired_effects.csv",
+      "sha256": "fb5fe494485b1076201d55d6eb02803989899f8732bf15ddb36040bc3626e29a"
+    }
+  ],
+  "run_profile": "T4_BALANCED",
+  "scientific_hash": "ff1e07878d3d189fdb6680312c2e2119d91ed4bc642ccacedf71a59e23d63246",
+  "split_hash": "4a3d3ba707bea675e6226e424c2268f8ef8a8788bb043150693da9c1f15d6d0f"
+}

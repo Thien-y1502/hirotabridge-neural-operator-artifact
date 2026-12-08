@@ -1,0 +1,42 @@
+{
+  "data": {
+    "n_grid": 256,
+    "t_min": -15.0,
+    "t_max": 15.0,
+    "z_max": 2.0,
+    "dz": 0.005,
+    "n_snapshots": 11,
+    "batch_size": 32,
+    "tangent_epsilon": 0.05,
+    "splits": {
+      "train": 800,
+      "validation": 160,
+      "test_id": 200,
+      "test_ood_family": 200,
+      "test_ood_parameter": 200,
+      "test_ood_defect": 200
+    }
+  },
+  "training": {
+    "train_z_max": 1.0,
+    "width": 48,
+    "modes": 32,
+    "depth": 4,
+    "batch_size": 32,
+    "epochs": 180,
+    "learning_rate": 0.001,
+    "weight_decay": 0.00001,
+    "integrable_loss_weight": 0.5,
+    "tangent_loss_weight": 0.2,
+    "mass_loss_weight": 0.02,
+    "seeds": [0, 1, 2, 3, 4]
+  },
+  "models": [
+    "direct_fno",
+    "tau_fno",
+    "tau_fno_matched",
+    "bridge_linear",
+    "bridge_no_tau",
+    "hirota_bridge"
+  ]
+}

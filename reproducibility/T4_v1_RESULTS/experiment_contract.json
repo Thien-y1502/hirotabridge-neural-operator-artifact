@@ -1,0 +1,328 @@
+{
+  "ablations": [
+    {
+      "component": "Periodic tau descriptor",
+      "control": "HirotaBridge without tau input channels",
+      "id": "ABL_TAU",
+      "mechanism_claim": "C2"
+    },
+    {
+      "component": "Tangent supervision",
+      "control": "HirotaBridge with tangent-loss weight set to zero",
+      "id": "ABL_TANGENT",
+      "mechanism_claim": "C2"
+    },
+    {
+      "component": "Source-consistent first jet",
+      "control": "Response branches preserve zero correction at z=0 but learn their first propagation slope instead of fixing c_k P_k(q0)",
+      "id": "ABL_SOURCE",
+      "mechanism_claim": "C2"
+    },
+    {
+      "component": "Support contraction",
+      "control": "HirotaBridge with gamma identically one",
+      "id": "ABL_GATE",
+      "mechanism_claim": "C2"
+    }
+  ],
+  "baselines": [
+    {
+      "compute_budget": "One audited nominal solve per query trajectory.",
+      "fairness_notes": "Tests whether any learned defect correction improves the nominal reference.",
+      "information_access": "q0(t), alpha, beta, z; no defect coordinates.",
+      "name": "Integrable anchor",
+      "role": "simple",
+      "source": "Nominal zero-defect Hirota numerical flow from the study source.",
+      "tuning_budget": "None."
+    },
+    {
+      "compute_budget": "Seven complete PDE solves for three defect directions.",
+      "fairness_notes": "Strong high-accuracy numerical reference with explicitly higher online solve cost.",
+      "information_access": "Same q0, alpha, beta, defect coordinates; uses intrusive zero-defect perturbation solves.",
+      "name": "Centered sensitivity",
+      "role": "best-known",
+      "source": "Second-order centered finite-difference first-variation comparator instantiated on the same defect coordinates.",
+      "tuning_budget": "Fixed h=0.05 from the frozen source."
+    },
+    {
+      "compute_budget": "Same epoch cap, early-stopping rule, training trajectories, and T4 device class.",
+      "fairness_notes": "Generic operator control with the same raw query information.",
+      "information_access": "q0(t), alpha, beta, normalized defect vector, z; no tau or tangent labels.",
+      "name": "FNO",
+      "role": "standard",
+      "source": "Generic one-dimensional Fourier neural operator control.",
+      "tuning_budget": "Same two-candidate validation-only learning-rate budget as other main learned methods."
+    },
+    {
+      "compute_budget": "Same epoch cap, early-stopping rule, training trajectories, and T4 device class.",
+      "fairness_notes": "Architecture family differs from FNO while retaining the same raw information.",
+      "information_access": "q0(t), alpha, beta, normalized defect vector, z; no tau or tangent labels.",
+      "name": "DeepONet",
+      "role": "standard",
+      "source": "Generic branch-trunk operator-learning control.",
+      "tuning_budget": "Same two-candidate validation-only learning-rate budget as other main learned methods."
+    },
+    {
+      "compute_budget": "Same nominal anchor, epoch cap, early stopping, and T4 device class.",
+      "fairness_notes": "Directly tests whether solver anchoring plus generic residual learning explains the gain.",
+      "information_access": "Same raw query information and nominal anchor as HirotaBridge; no explicit defect decomposition, tau descriptor, source jet, or support gate.",
+      "name": "Residual-FNO",
+      "role": "closest",
+      "source": "Matched generic solver-plus-residual FNO control constructed for mechanism falsification.",
+      "tuning_budget": "Same two-candidate validation-only learning-rate budget as other main learned methods."
+    },
+    {
+      "compute_budget": "Same epoch cap, early stopping, trajectory data, and tangent-label generation budget available to HirotaBridge.",
+      "fairness_notes": "Tests whether extra derivative supervision alone explains performance.",
+      "information_access": "Same raw query information as FNO plus the same training-only zero-defect tangent targets.",
+      "name": "Derivative-informed FNO control",
+      "role": "strong-recent",
+      "source": "Generic FNO augmented with the same centered tangent targets; described as derivative-informed rather than a faithful reproduction of any named external implementation.",
+      "tuning_budget": "Same two-candidate validation-only learning-rate budget as other main learned methods."
+    }
+  ],
+  "claim_map": {
+    "C1": [
+      "RQ1"
+    ],
+    "C2": [
+      "RQ2"
+    ],
+    "C3": [
+      "RQ3"
+    ],
+    "C4": [
+      "RQ4"
+    ],
+    "C5": [
+      "RQ5"
+    ]
+  },
+  "cost_measurements": [
+    "wall_clock_training_time",
+    "online_inference_time",
+    "peak_gpu_memory",
+    "parameter_elements",
+    "real_degrees_of_freedom",
+    "PDE_solve_count"
+  ],
+  "datasets": [
+    {
+      "known_biases": [
+        "Synthetic trajectories are restricted to the declared pulse families and normalized parameter ranges",
+        "The study evaluates a dimensionless research model rather than a dimensional experimental-fiber dataset"
+      ],
+      "leakage_checks": [
+        "Distinct deterministic generator seeds per split and regime",
+        "No confirmation trajectory is used by tuning, early stopping, or support-bound estimation",
+        "All saved distances from one trajectory remain in the same split",
+        "Normalization and support bounds are fit from training data only"
+      ],
+      "license": "Generated numerical data; no external dataset license applies.",
+      "name": "Synthetic near-integrable Hirota trajectories",
+      "population_or_system": "Periodic complex pulse envelopes on t in [-15,15) propagated to z=2 under fixed ID and five OOD regimes.",
+      "provenance": "Generated from the dimensionless perturbed Hirota family specified in the submitted source using a pseudospectral ETDRK4 reference solver.",
+      "split_hash": "BOUND_AT_EXECUTION",
+      "split_policy": "Trajectory-level fixed random seeds; training and validation are disjoint; the six final confirmation regimes are generated from fresh fixed seeds and are not used for model selection.",
+      "statistical_unit": "Independent initial-value trajectory",
+      "version": "physd-v1-fixed-ranges"
+    }
+  ],
+  "deviations_require_log": true,
+  "experiment_id": "HirotaBridge_PhysicaD_T4_v1",
+  "falsifiers": [
+    "A generic or residual operator matches or exceeds HirotaBridge on the claimed regime within the paired uncertainty interval.",
+    "Derivative-informed FNO accounts for the same gain, leaving no evidence that explicit defect geometry adds value.",
+    "Ablations fail to distinguish the proposed structural mechanism from generic capacity or supervision.",
+    "HirotaBridge degrades across the confirmation regimes or has no useful accuracy-cost operating region.",
+    "Any baseline fails optimization or receives materially less tuning opportunity, invalidating a superiority interpretation."
+  ],
+  "freeze_timestamp": "2026-09-23",
+  "frozen_before_final_test": true,
+  "method": {
+    "config": {
+      "anchor_audit_weight_in_gradient": 0.0,
+      "defect_scales": [
+        0.05,
+        0.02,
+        0.002
+      ],
+      "field_loss_weight": 1.0,
+      "fno_blocks": 4,
+      "fno_modes": 28,
+      "fno_width": 40,
+      "mass_loss_weight": 0.02,
+      "reference_dz": 0.005,
+      "tangent_loss_weight": 0.2,
+      "tangent_step": 0.05,
+      "temporal_points": 256,
+      "temporal_window": [
+        -15.0,
+        15.0
+      ],
+      "z_max": 2.0
+    },
+    "information_access": "q0(t), alpha, beta, normalized defect vector, query distance z; tau features are deterministic functions of q0; centered tangent targets are training-only.",
+    "name": "HirotaBridge",
+    "scientific_identity": "Audited nominal Hirota anchor plus explicit normalized defect directions, source-consistent response branches, tau-derived periodic coordinates, and support contraction."
+  },
+  "metrics": {
+    "direction": {
+      "endpoint_relative_complex_L2_z2": "lower_is_better",
+      "trajectory_mean_relative_complex_L2": "lower_is_better"
+    },
+    "exploratory": [
+      "runtime_ms_per_trajectory",
+      "parameter_elements",
+      "real_degrees_of_freedom",
+      "peak_gpu_memory_mb"
+    ],
+    "primary": [
+      "endpoint_relative_complex_L2_z2"
+    ],
+    "secondary": [
+      "trajectory_mean_relative_complex_L2",
+      "endpoint_relative_Linf",
+      "endpoint_intensity_relative_L2",
+      "endpoint_peak_amplitude_relative_error",
+      "endpoint_peak_position_error",
+      "endpoint_spectral_magnitude_relative_L2",
+      "endpoint_mass_balance_relative_error"
+    ]
+  },
+  "negative_controls": [
+    "Retain the untapered fourth-order-defect periodicity control in the solver audit; a clean quadratic remainder is not expected when endpoint compatibility is violated.",
+    "Retain all losing OOD regimes rather than removing them from the final result package."
+  ],
+  "replication_plan": {
+    "justification": "Five matched training seeds support hierarchical uncertainty while keeping the T4 experiment moderate; four mechanism ablations use the prespecified subset [0,1,2].",
+    "paired_across_methods": true,
+    "seeds_or_repetitions": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "research_questions": [
+    {
+      "claim_ids": [
+        "C1"
+      ],
+      "falsifier": "The interval for HirotaBridge minus a generic operator is centered at or above zero in the claimed regime, or a baseline is unstable/under-tuned so that the comparison is invalid.",
+      "id": "RQ1",
+      "question": "Does HirotaBridge improve final-confirmation complex-field prediction relative to generic FNO and DeepONet under identical information access and comparable training opportunity?",
+      "supporting_result": "Paired endpoint relative L2 differences with 95% hierarchical bootstrap intervals across the six fixed confirmation regimes."
+    },
+    {
+      "claim_ids": [
+        "C2"
+      ],
+      "falsifier": "Residual-FNO matches or outperforms HirotaBridge within uncertainty, or the structural ablations do not change behavior in a way consistent with the claimed mechanism.",
+      "id": "RQ2",
+      "question": "Does explicit near-integrable defect structure add value beyond a matched solver-plus-residual neural operator?",
+      "supporting_result": "Paired comparison against Residual-FNO and the source/tau/tangent/gate ablations."
+    },
+    {
+      "claim_ids": [
+        "C3"
+      ],
+      "falsifier": "Derivative-informed FNO explains the reported gain within uncertainty across the regimes used for the claim.",
+      "id": "RQ3",
+      "question": "Can performance gains be distinguished from the effect of derivative supervision alone?",
+      "supporting_result": "Comparison with a derivative-informed FNO control that receives the same centered tangent targets during training."
+    },
+    {
+      "claim_ids": [
+        "C4"
+      ],
+      "falsifier": "Performance is uniformly weak, or the observed shift behavior contradicts the bounded defect-aligned interpretation.",
+      "id": "RQ4",
+      "question": "Where does the method generalize or fail across the six predeclared shifts, and does the boundary align with defect-oriented structure rather than arbitrary OOD robustness?",
+      "supporting_result": "Six-regime endpoint and trajectory-averaged errors, negative outcomes retained, plus fixed 3D field visualizations for ID and Defect OOD."
+    },
+    {
+      "claim_ids": [
+        "C5"
+      ],
+      "falsifier": "The learned method has no useful amortization regime after complete-predictor costs are included.",
+      "id": "RQ5",
+      "question": "What accuracy-cost trade-off is obtained relative to the integrable anchor and seven-solve centered sensitivity reference?",
+      "supporting_result": "T4 runtime, parameter/resource records, PDE-call accounting, and error-cost Pareto summaries."
+    }
+  ],
+  "robustness": [
+    {
+      "claim_id": "C1",
+      "id": "ROB_ID",
+      "severity_values": [
+        0
+      ],
+      "shift_or_perturbation": "Independent in-distribution confirmation"
+    },
+    {
+      "claim_id": "C4",
+      "id": "ROB_FAMILY",
+      "severity_values": [
+        1
+      ],
+      "shift_or_perturbation": "Unseen pulse family"
+    },
+    {
+      "claim_id": "C4",
+      "id": "ROB_PULSE",
+      "severity_values": [
+        1
+      ],
+      "shift_or_perturbation": "Out-of-range pulse parameters"
+    },
+    {
+      "claim_id": "C4",
+      "id": "ROB_EQUATION",
+      "severity_values": [
+        1
+      ],
+      "shift_or_perturbation": "Out-of-range alpha and beta"
+    },
+    {
+      "claim_id": "C4",
+      "id": "ROB_DEFECT",
+      "severity_values": [
+        1
+      ],
+      "shift_or_perturbation": "Out-of-range normalized defects"
+    },
+    {
+      "claim_id": "C4",
+      "id": "ROB_COMPOUND",
+      "severity_values": [
+        1
+      ],
+      "shift_or_perturbation": "Pulse plus equation shift"
+    }
+  ],
+  "scientific_version": "2026-09-23-physd-v1",
+  "statistical_plan": {
+    "effect_sizes": [
+      "Absolute paired error difference",
+      "Relative error reduction when the denominator is scientifically stable"
+    ],
+    "estimand": "Paired mean difference in endpoint relative complex L2 between HirotaBridge and each comparator on the same confirmation trajectories, averaged over matched training seeds for learned methods.",
+    "multiplicity": "All six predeclared regimes and all primary comparators are reported; no selective omission or significance-star filtering.",
+    "resampling_unit": "Training seed then independent trajectory; propagation snapshots are kept grouped within a trajectory.",
+    "tests": [
+      "No p-value-based superiority gate; inference is based on paired effect estimates and confidence intervals."
+    ],
+    "uncertainty": "95% hierarchical bootstrap interval with seed-level resampling followed by trajectory-level resampling; deterministic comparators are paired to each sampled HirotaBridge seed."
+  },
+  "statistical_unit": "Independent initial-value trajectory, nested within independently trained neural seed for learned methods",
+  "success_failure_rules": [
+    "No success state is assigned from mean(HirotaBridge) < mean(baseline) alone.",
+    "A claimed comparison requires a valid baseline training curve, matched information access, paired effect estimate, and 95% interval.",
+    "Any adverse regime, failed seed, non-finite solver path, or resource blow-up remains in the evidence package.",
+    "Mechanism language is used only when the matched residual control and relevant ablation support the distinction.",
+    "If final confirmation evidence motivates a material method redesign, the confirmation set is demoted to development evidence and is not reused for a new confirmatory claim."
+  ],
+  "test_set_reuse_policy": "The historical six-regime results are treated as development/supporting evidence. This notebook creates fresh fixed-seed confirmation trajectories in the same six regimes; they are evaluated only after validation-only tuning and all training runs are complete. Any material redesign after viewing these confirmation results requires a new experiment version and new independent confirmation evidence."
+}

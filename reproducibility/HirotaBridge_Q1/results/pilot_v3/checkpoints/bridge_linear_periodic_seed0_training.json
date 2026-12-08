@@ -1,0 +1,9 @@
+{
+  "model_name": "bridge_linear_periodic",
+  "seed": 0,
+  "parameter_count": 30032,
+  "best_validation_loss": 0.004505441718113919,
+  "best_epoch": 42,
+  "training_seconds": 41.256555599999956,
+  "checkpoint": "results\\pilot_v3\\checkpoints\\bridge_linear_periodic_seed0.pt"
+}

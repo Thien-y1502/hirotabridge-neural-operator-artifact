@@ -1,0 +1,2 @@
+The clean source code, configuration files, tests, Colab notebook, derived tables, figures, and checksum manifests accompany the submission as supplementary artifacts. Raw trajectories can be regenerated deterministically from the recorded configuration and split seeds.
+

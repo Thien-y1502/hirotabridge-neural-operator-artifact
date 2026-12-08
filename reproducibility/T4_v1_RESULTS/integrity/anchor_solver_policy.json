@@ -1,0 +1,10 @@
+{
+  "base_integrator": "symmetric spectral linear composition + RK4 nonlinear subflow",
+  "base_steps_at_N256_zmax": 64,
+  "failure_policy": "fail closed if still non-finite after 3 refinements",
+  "grid_rule": "m_N = m0 * max(1, ceil((N/256)^2))",
+  "max_refinements": 3,
+  "patch_version": "2026-09-28-source-consistent-v2",
+  "reason": "Notebook implementation omitted the manuscript-declared deterministic per-sample anchor step-doubling fallback.",
+  "time": "2026-09-28T09:49:35.287834+00:00"
+}

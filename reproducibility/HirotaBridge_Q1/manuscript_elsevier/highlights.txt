@@ -1,0 +1,6 @@
+A gauge-fixed periodic tau descriptor supplies exact Fourier-compatible features.
+Source-consistent tangent branches enforce the initial defect jet.
+A finite-interval bound separates anchor, tangent, and defect errors.
+Six trajectory-level stress tests expose correction failure regimes.
+Accuracy and runtime are compared with centered numerical sensitivities.
+

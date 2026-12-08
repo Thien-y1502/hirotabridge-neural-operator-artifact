@@ -1,0 +1,119 @@
+{
+  "project_id": "HRT-P043",
+  "date": "2026-11-04",
+  "review_type": "Bounded novelty and closest-work audit; not a systematic review",
+  "search_tool": "Web search with primary-source open/click where available; local manuscript bibliography and project overlay",
+  "query_blocks": [
+    {
+      "purpose": "Hirota equation and neural operator overlap",
+      "queries": [
+        "\"Hirota\" \"neural operator\" solver correction",
+        "\"Hirota equation\" \"Fourier neural operator\" neural",
+        "\"Hirota equation\" \"operator learning\" neural operator exact solution primary research",
+        "\"Hirota equation\" \"machine learning\" soliton FNO 2025"
+      ]
+    },
+    {
+      "purpose": "Solver prior plus learned correction / hybrid numerical operators",
+      "queries": [
+        "\"Hybrid multigrid neural operator\" low-order numerical solver correction PDE DOI",
+        "\"Learning missing physics from legacy simulators with alternating neural integrators\"",
+        "\"Fourier Neural Operator Accelerated Fast and Accurate Optical Fiber Transmission Modeling\" DOI",
+        "hybrid solver neural operator correction PDE numerical prior learned discrepancy"
+      ]
+    },
+    {
+      "purpose": "Tangent and derivative learning novelty falsification",
+      "queries": [
+        "\"Sensitivity-constrained Fourier neural operators\" forward inverse parametric differential equations 2025",
+        "\"Derivative-Informed Fourier Neural Operator\" universal approximation PDE-constrained optimization",
+        "\"Derivative-Informed Training of Neural Operators On-the-Fly\" sketched tangent consistency",
+        "\"Derivative-enhanced Deep Operator Network\" NeurIPS 2024"
+      ]
+    },
+    {
+      "purpose": "Hirota/Bilinear group lineage and equation-specific priors",
+      "queries": [
+        "\"The bilinear neural network method for solving Benney–Luke equation\"",
+        "\"Hirota Bilinear Performance on Hirota–Satsuma–Ito Equation\"",
+        "\"Lax pairs informed neural networks solving integrable systems\"",
+        "\"The data-driven rogue waves of the Hirota equation\" Mix-training PINNs"
+      ]
+    },
+    {
+      "purpose": "Support gate, fallback, discrepancy and OOD correction equivalence",
+      "queries": [
+        "neural operator OOD fallback blend prior solver correction gating trust region reliability primary paper",
+        "machine learning solver correction support gate revert physics model out-of-distribution correction neural ODE prior",
+        "model discrepancy correction trust region neural network fallback to baseline dynamical systems",
+        "support-aware trust gate fallback correction operator distribution shift"
+      ]
+    }
+  ],
+  "screening_note": "Exact nearest primary titles plus cited group-lineage work were followed. Full-text access was available for only part of the corpus; each item's access level is stated in 04_LITERATURE_AUDIT.md. Search does not establish an exhaustive absence claim.",
+  "supplemental_search_rounds": [
+    {
+      "date": "2026-11-04",
+      "purpose": "Public artifact recovery for the submitted HirotaBridge manuscript",
+      "queries": [
+        "Solver-Anchored Neural Operators for Near-Integrable Hirota Dynamics",
+        "HirotaBridge solver-anchored neural operators code",
+        "site:github.com HirotaBridge",
+        "GitHub repository search: HirotaBridge",
+        "GitHub repository search: Bilinear Neural Network Library",
+        "GitHub repository search: hirota bilinear neural network Nguyen Minh Tuan",
+        "Crossref query.title for the full manuscript title"
+      ],
+      "results": "No matching public paper/repository surfaced within these queries. GitHub repository API returned zero repository matches for three queries. Crossref did not surface a matching record among shown results.",
+      "failed_or_unavailable_sources": [
+        {"source": "ORCID public works endpoint", "status": "HTTP 403; excluded as negative evidence"},
+        {"source": "Semantic Scholar search endpoint", "status": "HTTP 429; excluded as negative evidence"}
+      ],
+      "local_check": "Workspace filenames, searchable text, existing ZIP member names, and P043 audit folder checked; raw P043 predictions, bootstrap, source, checkpoints, and logs absent.",
+      "limit": "Not proof of nonexistence; repository-name search is not full GitHub code search; manuscript may be private/submitted only."
+    },
+    {
+      "date": "2026-11-04",
+      "purpose": "Updated nearest-work and Bilinear-lineage check",
+      "works": [
+        {
+          "title": "Sensitivity-Constrained Neural Operators for Data-Efficient Forward and Inverse Modeling of Partial Differential Equation Systems",
+          "url": "https://arxiv.org/abs/2608.29888",
+          "access": "Full primary arXiv text; method-level inspection",
+          "relevance": "Solver-derived Jacobian supervision against high-dimensional PDE input fields. Falsifies broad novelty for derivative/sensitivity-informed operator learning; differs from P043 scalar defect-direction response tangent."
+        },
+        {
+          "title": "From Fast Surrogates to Credible Solvers: Verification, Validation, and Reliability of Neural Operators in Computational Mechanics",
+          "url": "https://doi.org/10.3390/computation14110267",
+          "access": "Publisher search record/abstract; full text access unresolved",
+          "relevance": "General operator credibility framework; relevant to broad framing, not an equivalent Hirota solver-correction model."
+        },
+        {
+          "title": "Hirota Bilinear Performance on Hirota-Satsuma-Ito Equation Using Bilinear Neural Network Method",
+          "url": "https://link.springer.com/article/10.1007/s40819-025-01933-7",
+          "access": "Springer publisher page/abstract",
+          "relevance": "Bilinear group lineage; analytical solution construction, not P043's learned near-integrable propagation map."
+        },
+        {
+          "title": "Various solutions of (2+1)-dimensional sixth-order breaking soliton systems using bilinear neural network method",
+          "url": "https://accscience.com/journal/IJOCTA/16/2/10.36922/IJOCTA025510233",
+          "access": "Publisher record/abstract",
+          "relevance": "Recent Bilinear group lineage; analytic wave solutions."
+        },
+        {
+          "title": "Bilinear neural network method for solving extended (2+1)-dimensional sixth-order Benney-Luke equation",
+          "url": "https://journal.hep.com.cn/ijocta/EN/10.36922/IJOCTA025460203",
+          "access": "Publisher page/metadata",
+          "relevance": "Recent Bilinear group lineage; analytic solution construction."
+        },
+        {
+          "title": "On implementing Hirota bilinear neural network method and physic-informed of a new fourth-order nonlinear (3+1)-dimensional Ablowitz-Kaup-Newell-Segur equation",
+          "url": "https://www.sciencedirect.com/science/article/pii/S2772415826000088",
+          "access": "Publisher search record/abstract; full page access restricted",
+          "relevance": "Recent Bilinear group lineage; BNNM/PINN for equation-specific analytic/approximate solutions."
+        }
+      ],
+      "interpretation": "Lineage publications are legitimate foundation and should be attributed accurately. Their target differs from P043; they neither establish nor replace P043's method-level novelty audit."
+    }
+  ]
+}

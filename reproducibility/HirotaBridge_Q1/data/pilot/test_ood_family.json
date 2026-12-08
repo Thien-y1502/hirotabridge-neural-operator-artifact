@@ -1,0 +1,31 @@
+{
+  "seed": 4404,
+  "regime": "id",
+  "families": [
+    "supergaussian",
+    "double"
+  ],
+  "n_trajectories": 32,
+  "generation_config": {
+    "n_grid": 128,
+    "t_min": -15.0,
+    "t_max": 15.0,
+    "z_max": 1.2,
+    "dz": 0.01,
+    "n_snapshots": 7,
+    "batch_size": 24
+  },
+  "parameter_names": [
+    "alpha",
+    "beta",
+    "attenuation",
+    "raman",
+    "fourth_order_dispersion"
+  ],
+  "defect_scales": [
+    0.05,
+    0.02,
+    0.002
+  ],
+  "split_unit": "entire trajectory"
+}

@@ -1,0 +1,9 @@
+{
+  "model_name": "tau_fno",
+  "seed": 0,
+  "parameter_count": 30530,
+  "best_validation_loss": 0.006297780162033935,
+  "best_epoch": 42,
+  "training_seconds": 34.53522679999878,
+  "checkpoint": "results\\pilot_v2\\checkpoints\\tau_fno_seed0.pt"
+}

@@ -1,0 +1,65 @@
+{
+  "failed_records": {},
+  "pass": true,
+  "required_ablation_runs": {
+    "HB_NoGate": {
+      "0": true,
+      "1": true,
+      "2": true
+    },
+    "HB_NoSourceJet": {
+      "0": true,
+      "1": true,
+      "2": true
+    },
+    "HB_NoTangent": {
+      "0": true,
+      "1": true,
+      "2": true
+    },
+    "HB_NoTau": {
+      "0": true,
+      "1": true,
+      "2": true
+    }
+  },
+  "required_main_runs": {
+    "DeepONet": {
+      "0": true,
+      "1": true,
+      "2": true,
+      "3": true,
+      "4": true
+    },
+    "DerivativeFNO": {
+      "0": true,
+      "1": true,
+      "2": true,
+      "3": true,
+      "4": true
+    },
+    "FNO": {
+      "0": true,
+      "1": true,
+      "2": true,
+      "3": true,
+      "4": true
+    },
+    "HirotaBridge": {
+      "0": true,
+      "1": true,
+      "2": true,
+      "3": true,
+      "4": true
+    },
+    "ResidualFNO": {
+      "0": true,
+      "1": true,
+      "2": true,
+      "3": true,
+      "4": true
+    }
+  },
+  "scientific_hash": "ff1e07878d3d189fdb6680312c2e2119d91ed4bc642ccacedf71a59e23d63246",
+  "state_status": "FINALIZING"
+}

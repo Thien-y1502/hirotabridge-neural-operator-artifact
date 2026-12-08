@@ -1,0 +1,9 @@
+{
+  "model_name": "bridge_no_tau",
+  "seed": 0,
+  "parameter_count": 49978,
+  "best_validation_loss": 0.010529583242411414,
+  "best_epoch": 32,
+  "training_seconds": 69.21957430000111,
+  "checkpoint": "results\\pilot\\checkpoints\\bridge_no_tau_seed0.pt"
+}

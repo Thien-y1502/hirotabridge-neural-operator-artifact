@@ -1,0 +1,19 @@
+{
+  "training": {
+    "train_z_max": 0.8,
+    "width": 24,
+    "modes": 16,
+    "depth": 3,
+    "batch_size": 16,
+    "epochs": 50,
+    "learning_rate": 0.002,
+    "weight_decay": 0.00001,
+    "integrable_loss_weight": 0.4,
+    "tangent_loss_weight": 0.2,
+    "mass_loss_weight": 0.02,
+    "seeds": [0]
+  },
+  "models": [
+    "bridge_source_periodic"
+  ]
+}

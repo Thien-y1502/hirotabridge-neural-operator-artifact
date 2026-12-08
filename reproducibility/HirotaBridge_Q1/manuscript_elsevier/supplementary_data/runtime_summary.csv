@@ -1,0 +1,7 @@
+method,hardware,batch_size,time_per_sample_seconds
+proposed,T4_GPU,1,0.0754
+proposed,T4_GPU,16,0.00513
+proposed,T4_GPU,64,0.00135
+integrable_anchor,CPU,1,0.1664
+centered_sensitivity,CPU,1,1.1622
+

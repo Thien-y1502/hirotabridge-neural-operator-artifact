@@ -1,0 +1,635 @@
+{
+  "project": "C:\\Users\\Helo\\Desktop\\Paper_Project\\Conf\\HirotaBridge_Q1",
+  "archives": {
+    "code": {
+      "file": "HirotaBridge_Q1_rerun_code.zip",
+      "bytes": 87159,
+      "sha256": "3c487648cef41915d4aebea48ac5898c9eab6dd83143ce7c80a2a513e4b0d9b0",
+      "members": [
+        {
+          "path": "configs/full_colab.json",
+          "bytes": 824,
+          "sha256": "f4a5f51c7a24cba879ae85a4fea337234ddc0b5486c52eb0c9e93f6853711f12"
+        },
+        {
+          "path": "configs/full_colab_ablations.json",
+          "bytes": 670,
+          "sha256": "a50f59650f87c375195471d3d35b063f743247349eca62afb7e6fae560fda988"
+        },
+        {
+          "path": "configs/full_colab_baselines.json",
+          "bytes": 538,
+          "sha256": "597c87dd03aa91ea99ef684930e038bb0a37757e53ddee9657487ce73cf671d8"
+        },
+        {
+          "path": "configs/full_colab_core.json",
+          "bytes": 1021,
+          "sha256": "af3971a83cb8827d37981195ba1838c003b2a38d0a03c0f5796a34144d98d7c5"
+        },
+        {
+          "path": "configs/full_colab_probe.json",
+          "bytes": 521,
+          "sha256": "96a169e377e7417307f649f58debaf0eae9197fa3921caa7658ffaaf7a33f4ca"
+        },
+        {
+          "path": "configs/pilot.json",
+          "bytes": 678,
+          "sha256": "5bc1518e8436f24670696835e5570f409637680d4cc3bb91172bc27a0f1f4347"
+        },
+        {
+          "path": "configs/pilot_v2.json",
+          "bytes": 785,
+          "sha256": "0062c6cc37c272a4468f34f322ad216436fd575ace79088a0742ed30d79b4b1b"
+        },
+        {
+          "path": "configs/pilot_v3.json",
+          "bytes": 846,
+          "sha256": "66ebb68437eaed8a40080898151a2d7571619ced58e2fa71d19f419fe4c8dd8c"
+        },
+        {
+          "path": "configs/pilot_v3_equal_capacity.json",
+          "bytes": 369,
+          "sha256": "ffe712512da2e01ae55368af206ffebde33dfc491566f024dbef20ca2c6a4732"
+        },
+        {
+          "path": "configs/pilot_v4_source.json",
+          "bytes": 357,
+          "sha256": "7d5c77ffbb32918f80abb3c71adcfad26b6d271cc78adc8ef7c453ddade24f94"
+        },
+        {
+          "path": "notebooks/HirotaBridge_Full_Colab.ipynb",
+          "bytes": 7035,
+          "sha256": "c5d9030ac5ab5e44cfb96faf81f92a64a474a7cd2fef0c09faf163aa8e6d3e52"
+        },
+        {
+          "path": "pyproject.toml",
+          "bytes": 626,
+          "sha256": "a64993dabeae5e2e6f332a858ba683dd9ba9f59486766502d9c5e24f17c9904e"
+        },
+        {
+          "path": "README.md",
+          "bytes": 1600,
+          "sha256": "c2ae2c8780c517f623bfef34888725bfd320cd828f08ba33b688e4c824e31480"
+        },
+        {
+          "path": "requirements.txt",
+          "bytes": 98,
+          "sha256": "158fdc66a9f18062042c8350e229d007bf349b7af2079939eb4db93ca47c5790"
+        },
+        {
+          "path": "research/BIBLIOGRAPHY_LEDGER.md",
+          "bytes": 5539,
+          "sha256": "a2f68f3d5fc316b45c7b2353277e795f0c8fbc613112e319ea00e75fb4ae6632"
+        },
+        {
+          "path": "research/EXPERIMENT_LEDGER.md",
+          "bytes": 1943,
+          "sha256": "f4e4b1ae3513fa03d87a6c393308ef810f5e827843a3ff97d034d0e032c76e9b"
+        },
+        {
+          "path": "research/NOVELTY_AUDIT.md",
+          "bytes": 6431,
+          "sha256": "d3c7e00ceaf9ce13b67d639dcdd60df3bcb85b566044d6cf90c79c46f8c452b8"
+        },
+        {
+          "path": "research/PROOFS.md",
+          "bytes": 11714,
+          "sha256": "196ff9bba34535a473a0faee1bec121e667a48672f265ec826089561a73d2ac3"
+        },
+        {
+          "path": "research/QUALITY_GATES.md",
+          "bytes": 3121,
+          "sha256": "c0c61547b5ed3c8d7e24c7217818f3c83e278520fff34cbd04a5d1a428c2c9fe"
+        },
+        {
+          "path": "research/THEORY_DRAFT.md",
+          "bytes": 8057,
+          "sha256": "e66f4b2aee73018d54d11f7650f45dce33529ad149ab0e82d9f4c1668cb7ad51"
+        },
+        {
+          "path": "scripts/analyze_full.py",
+          "bytes": 6271,
+          "sha256": "13a37e26b7c8ec21bfc96e4089f34dff5ed6067c8e881227b5e3e79b2a4d49c0"
+        },
+        {
+          "path": "scripts/analyze_pilot.py",
+          "bytes": 4028,
+          "sha256": "ed151945e0c0035872d953392312eb93ec1c0afa915d2600be9cc317049b1df4"
+        },
+        {
+          "path": "scripts/audit_coarse_anchor.py",
+          "bytes": 4590,
+          "sha256": "72126815031f91c4ee60e78831a18d409810c1cc96a936dba42a7147bee4d503"
+        },
+        {
+          "path": "scripts/audit_dataset_reference.py",
+          "bytes": 4962,
+          "sha256": "fa144212bba1734fac339f2ae88b8ec8a08bdae75171c1baa90c3931fdc41cb7"
+        },
+        {
+          "path": "scripts/benchmark_runtime.py",
+          "bytes": 5580,
+          "sha256": "6d1132d042d9ad2a08256d483aac94e7444625de0fc67eaf9655e95e8443db41"
+        },
+        {
+          "path": "scripts/build_prewrite_summary.py",
+          "bytes": 9949,
+          "sha256": "1e2572164e4021fd89733e1fd1fcf995a1780d8f111981eb83b762b634ea82dd"
+        },
+        {
+          "path": "scripts/evaluate_classical_baselines.py",
+          "bytes": 7540,
+          "sha256": "7cb9455461159175d6188e9b1e3ed27dfe7bdb3b75e3ade2bbac31a43fcb8003"
+        },
+        {
+          "path": "scripts/evaluate_models.py",
+          "bytes": 4464,
+          "sha256": "2c8e7d61b52f5398682ebfd106fdce3186ffebad04b583f1c894b1e4d45144b4"
+        },
+        {
+          "path": "scripts/generate_datasets.py",
+          "bytes": 2250,
+          "sha256": "2b8c036d6e72c94c6debb8ef2bb56a3c0687f8e9dd43665c09fc7e4be0e8717b"
+        },
+        {
+          "path": "scripts/generate_figures.py",
+          "bytes": 13414,
+          "sha256": "5d1c24d8b35d9b8b17687f9d68537fd13ff0230b850d87b8a5130ec7de2c4523"
+        },
+        {
+          "path": "scripts/package_artifacts.py",
+          "bytes": 3104,
+          "sha256": "d4dc50a1ffdc42faf57e364facdf1a641eb7c14d92e61cfbb70fdb60c0a3b1af"
+        },
+        {
+          "path": "scripts/postprocess_reliability.py",
+          "bytes": 4028,
+          "sha256": "2ef891f6a7206b0197d30cf06e7c63d52088d99f4c5288700a929a3fc594c933"
+        },
+        {
+          "path": "scripts/regenerate_hard_splits.py",
+          "bytes": 2138,
+          "sha256": "29889ef6234a4363efa838d282d4f0a1af8931f127724522ed1c05f4ab3797e1"
+        },
+        {
+          "path": "scripts/run_defect_expansion_audit.py",
+          "bytes": 5536,
+          "sha256": "c62db451a40b511f15dc82fb277eb0a9a5f5f02fc4326107f41b33c94fd24260"
+        },
+        {
+          "path": "scripts/run_independent_solver_crosscheck.py",
+          "bytes": 2314,
+          "sha256": "071c5c8f9af3839858ef8a0c05b59dcc7379f39051c4446affcd0d2b50e9f8d6"
+        },
+        {
+          "path": "scripts/run_solver_audit.py",
+          "bytes": 4182,
+          "sha256": "02a4ffee6269370ba983bb17eb2d7f5cc0c5aab6832c38613a57d454a25c2042"
+        },
+        {
+          "path": "scripts/train_models.py",
+          "bytes": 2303,
+          "sha256": "fb4d7f4c2f9a1748a641d1c570d4adacd3892b9f3a5a480b146bad3c7a6321da"
+        },
+        {
+          "path": "scripts/verify_bilinear_identities.py",
+          "bytes": 1597,
+          "sha256": "8aa5fac96d5a151b31d1a2f2b9b4e829730eb412b06b4fb4f4c61170aa330b86"
+        },
+        {
+          "path": "src/hirotabridge/__init__.py",
+          "bytes": 149,
+          "sha256": "76081f8c0e26b10a6cd1763d13fc826c0dbf6fe6afbf789f209b65102587e771"
+        },
+        {
+          "path": "src/hirotabridge/data.py",
+          "bytes": 11710,
+          "sha256": "23c017a095683f707b877f2d59d696c5aed759fee5686e864777d1ac18aee1ae"
+        },
+        {
+          "path": "src/hirotabridge/equations.py",
+          "bytes": 4622,
+          "sha256": "c61773549a31e0cb849f2f6c2bed7453275b26bd8e908547e49edeba3c86fa01"
+        },
+        {
+          "path": "src/hirotabridge/evaluation.py",
+          "bytes": 11572,
+          "sha256": "51de26fae9f45fef3703791c5dca6fe79760f917b299687910c52a5b5fd31d13"
+        },
+        {
+          "path": "src/hirotabridge/models.py",
+          "bytes": 23672,
+          "sha256": "542bc6bf91089ac643a164644fdd3f0b945afffb4bd2c2747b8291adc947dc09"
+        },
+        {
+          "path": "src/hirotabridge/solver.py",
+          "bytes": 8031,
+          "sha256": "2b1f1fd6bbf7ab5c44d4d91a2451be74f6e4fef03b903f829cb9918adbc57d3c"
+        },
+        {
+          "path": "src/hirotabridge/training.py",
+          "bytes": 17323,
+          "sha256": "009eb4f8a22f20a3c03a63ff37101c57c76c9c9859a451aef9afa284cd5ead23"
+        },
+        {
+          "path": "src/hirotabridge.egg-info/dependency_links.txt",
+          "bytes": 1,
+          "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "path": "src/hirotabridge.egg-info/PKG-INFO",
+          "bytes": 495,
+          "sha256": "dab723b88c15aa32bb7fbfb5bae6c55144c265e80f54e00ba2af28f06c663061"
+        },
+        {
+          "path": "src/hirotabridge.egg-info/requires.txt",
+          "bytes": 115,
+          "sha256": "e84d3c11a6624913dd5d655fc24891109b3bff801eafe22ad9c5fdb7e88e7054"
+        },
+        {
+          "path": "src/hirotabridge.egg-info/SOURCES.txt",
+          "bytes": 361,
+          "sha256": "c8bc047d2ae91dea0ee62236f18d401060c45fe9d30dac88a4fd2be1b4334251"
+        },
+        {
+          "path": "src/hirotabridge.egg-info/top_level.txt",
+          "bytes": 13,
+          "sha256": "1160ded7fc4b53e0f2a7ce92e3880aad37c4de45416e3f732ebc9dbe183a2fec"
+        },
+        {
+          "path": "tests/test_bilinear_and_tau.py",
+          "bytes": 6635,
+          "sha256": "cc974c43c9df283c07a6191ddd510ccbcedeaeb06054c5f5b88bc9f61339c717"
+        },
+        {
+          "path": "tests/test_data_generation.py",
+          "bytes": 2391,
+          "sha256": "2e2dd7ddf02014b47a4809dd84a6080668848bd6446a5c6fe629df9962db2cf3"
+        },
+        {
+          "path": "tests/test_reliability.py",
+          "bytes": 806,
+          "sha256": "34c81a8fbcbfff502bf33ed229356470547bc749444f4d8827397ff165e47428"
+        },
+        {
+          "path": "tests/test_solver.py",
+          "bytes": 1237,
+          "sha256": "0b6a1578f3eba0d350422f47c394dfc5dd98de22bf443b1205eb2453875cce77"
+        }
+      ]
+    },
+    "results": {
+      "file": "HirotaBridge_Q1_rerun_results.zip",
+      "bytes": 5230221,
+      "sha256": "5aea612dce3e1bcd8bba51e6de407edf84d8bc8fd2d0836838788c62ce48d2e8",
+      "members": [
+        {
+          "path": "results/audits/bilinear_symbolic.json",
+          "bytes": 140,
+          "sha256": "874b82c9c3d2b18538348f786b54873a27d839791a2ad4637654166a0955a44a"
+        },
+        {
+          "path": "results/audits/dataset_reference_pilot_v2.json",
+          "bytes": 1628,
+          "sha256": "a884cecc9d98ed9434e4b922b47cf319461fbc981c9effaae447ff696b59291f"
+        },
+        {
+          "path": "results/audits/dataset_reference_pilot_v2_strict.json",
+          "bytes": 3087,
+          "sha256": "d4dbf4d809fd8f13ebc12fb7b8f551fea0fb690b9eb5c0787e85c3ce1d495a6b"
+        },
+        {
+          "path": "results/audits/defect_expansion_audit.json",
+          "bytes": 673,
+          "sha256": "6fe64e5218f3cda902798145c90ccc7cc77d1af18085d3fe83495555a33aabdb"
+        },
+        {
+          "path": "results/audits/independent_solver_crosscheck.json",
+          "bytes": 297,
+          "sha256": "51e76dbfdc28b79e525a39589d34dd2fe04b24e91306c0b6e842bc6d82b3b053"
+        },
+        {
+          "path": "results/audits/ood_parameter_resolution_probe.json",
+          "bytes": 1018,
+          "sha256": "f87ccfe9b3bf62c28f1ef89ddc3006e61a3a5c41ef2d8080b00585cd168d4bd7"
+        },
+        {
+          "path": "results/audits/solver_audit.json",
+          "bytes": 446,
+          "sha256": "3ee2cf7ca8c2fecffe1426533d7d288da2561aba64a50ea8aa90782863a1cfa1"
+        },
+        {
+          "path": "results/figures/defect_expansion.png",
+          "bytes": 184968,
+          "sha256": "28a8f837a419402241b76a79786c8e5a27f134c12837742288ec9102aafb24f2"
+        },
+        {
+          "path": "results/figures/solver_convergence.png",
+          "bytes": 105566,
+          "sha256": "6d2a8d5eb04ad28997c081e151aebfeb6f74dc541ef58bb91cdad87ea15d71b4"
+        },
+        {
+          "path": "results/pilot/core_metrics.csv",
+          "bytes": 685275,
+          "sha256": "f77c6eab459407bcb332b9703695b5c999ece9233a29df9a51a2aa03ad261f4d"
+        },
+        {
+          "path": "results/pilot/core_summary.csv",
+          "bytes": 5621,
+          "sha256": "ca7d2ac529f9b1c29d4fc8034edaa99f7fa940b6623d28a71e898184030202fa"
+        },
+        {
+          "path": "results/pilot_v2/analysis/paired_trajectory_comparison.csv",
+          "bytes": 1532,
+          "sha256": "2d9d767143a6b77308ac9c9dc4551da2560c8a087ee8f5cc27497d4b1e8f2a6e"
+        },
+        {
+          "path": "results/pilot_v2/analysis/paired_trajectory_comparison.json",
+          "bytes": 3342,
+          "sha256": "a524966e152e6cc04cb6505c9735771bcb0f5375b8e4f18df0bc366233343999"
+        },
+        {
+          "path": "results/pilot_v2/evaluation/reliability_metrics.csv",
+          "bytes": 1832,
+          "sha256": "d00221ab23a930179d2dfe1a8cbea519e29ccd6f57dab19715116fd85b34ecfc"
+        },
+        {
+          "path": "results/pilot_v2/evaluation/snapshot_metrics.csv",
+          "bytes": 1033333,
+          "sha256": "f90c4b17b319b410b0dd07ade751396a2dff54e18c974963ec44951ee440a58c"
+        },
+        {
+          "path": "results/pilot_v2/evaluation/summary.csv",
+          "bytes": 9403,
+          "sha256": "c108969a331226efc21b8f493162e6a66d1871a765f7d4bd16a6076c14027d89"
+        },
+        {
+          "path": "results/pilot_v2/evaluation.err.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "results/pilot_v2/evaluation.log",
+          "bytes": 11875,
+          "sha256": "dc6c9aeae897396565465db9421362b42226b59dfcf1a12cc73014557dd05849"
+        },
+        {
+          "path": "results/pilot_v2/resume_training.err.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "results/pilot_v2/resume_training.log",
+          "bytes": 768,
+          "sha256": "b95fe5b52399872a50e38c03e56257ede09f4bbab92268b58cc281a0d9d5d65f"
+        },
+        {
+          "path": "results/pilot_v3/analysis/paired_trajectory_comparison.csv",
+          "bytes": 1631,
+          "sha256": "88fe45c7a921bceb47cbb4ef6b453435dcb0f2ef80974315ad34ba6e64f32962"
+        },
+        {
+          "path": "results/pilot_v3/analysis/paired_trajectory_comparison.json",
+          "bytes": 3441,
+          "sha256": "e237193311f61c26deee9c59834dfeb3ddb1209baa2a65222fa65970550f23ab"
+        },
+        {
+          "path": "results/pilot_v3/analysis_equal_linear/paired_trajectory_comparison.csv",
+          "bytes": 1591,
+          "sha256": "47341ef563a3a2f2d4fd9f3f23e41df11665f995f4709aa7f95d213a5d2f831c"
+        },
+        {
+          "path": "results/pilot_v3/analysis_equal_linear/paired_trajectory_comparison.json",
+          "bytes": 3401,
+          "sha256": "2fe45078d5b25800b4d8666e3bc3d775818776151c72fd4b0864bb8e68c80b54"
+        },
+        {
+          "path": "results/pilot_v3/analysis_equal_source/paired_trajectory_comparison.csv",
+          "bytes": 1588,
+          "sha256": "821c017e7bbfcd9766d3ef448723bd34a5168865d47beccb49a1b15fd72d5403"
+        },
+        {
+          "path": "results/pilot_v3/analysis_equal_source/paired_trajectory_comparison.json",
+          "bytes": 3398,
+          "sha256": "6fa66deb36a675e58b37f07db50eb1b4cac045a823e85474ba955e6722728416"
+        },
+        {
+          "path": "results/pilot_v3/analysis_smoke/hierarchical_comparisons.csv",
+          "bytes": 2679,
+          "sha256": "987aec1346fc251cb910b4ce7903841a815a5a5b7e5629fb46ddb3a59cd16271"
+        },
+        {
+          "path": "results/pilot_v3/analysis_smoke/per_seed_comparisons.csv",
+          "bytes": 1972,
+          "sha256": "c8066e039ff7fd06da652e917ef34f783269a9fcd26a00b3fff4d51a39fd3feb"
+        },
+        {
+          "path": "results/pilot_v3/analysis_smoke_metrics.csv",
+          "bytes": 2142348,
+          "sha256": "79060198fc2c46d667f8ff8548356c79f4c08008f65e7449ac6c4a582cefc895"
+        },
+        {
+          "path": "results/pilot_v3/classical_baseline_runtime.json",
+          "bytes": 251,
+          "sha256": "17fa960145a266e33445e4b33f31f447bd969210ece9a96ebcc83c16ad0d1c98"
+        },
+        {
+          "path": "results/pilot_v3/classical_smoke.csv",
+          "bytes": 318980,
+          "sha256": "4bd375882708afc7cb15c0c17f098308db2f97166a9871302039c6c382f56517"
+        },
+        {
+          "path": "results/pilot_v3/equal_training.err.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "results/pilot_v3/equal_training.log",
+          "bytes": 768,
+          "sha256": "9465cb310289a4250535cf4a33ac8254de50fdff31f1b516e976df74e4231c90"
+        },
+        {
+          "path": "results/pilot_v3/evaluation/reliability_metrics.csv",
+          "bytes": 2346,
+          "sha256": "f9680185b76b223abcaf99ba4048b2c833f589800c1ce9d44e3311affddc318c"
+        },
+        {
+          "path": "results/pilot_v3/evaluation/snapshot_metrics.csv",
+          "bytes": 1275827,
+          "sha256": "a8b139fa23bae7018009c35941f14914fe1e410b326d4ec980c684d33ba3d2d0"
+        },
+        {
+          "path": "results/pilot_v3/evaluation/summary.csv",
+          "bytes": 11635,
+          "sha256": "8976156d4e11e975a6f86b5ffe2809a62278214d577d9949b97fb4450ad7a725"
+        },
+        {
+          "path": "results/pilot_v3/evaluation.err.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "results/pilot_v3/evaluation.log",
+          "bytes": 14961,
+          "sha256": "125886ea1ac68dc5a7b24715f5c6bfa30fe9a5e474323d6c8b2b925cb0829791"
+        },
+        {
+          "path": "results/pilot_v3/evaluation_all/reliability_metrics.csv",
+          "bytes": 3443,
+          "sha256": "bd7d958c96ad126ee6d24f5afc4e7091b887dc30a289a37a22786335e4a02bfe"
+        },
+        {
+          "path": "results/pilot_v3/evaluation_all/snapshot_metrics.csv",
+          "bytes": 1907687,
+          "sha256": "35870adf0f53fd1e5171d35c2b9061d9e74d3fd7ac6697dbfb0a0d2b9924b36e"
+        },
+        {
+          "path": "results/pilot_v3/evaluation_all/summary.csv",
+          "bytes": 17312,
+          "sha256": "60d57a08a86d28a24273133b59fe69b296d739fc15c6588d8a7a326a4da1b1ba"
+        },
+        {
+          "path": "results/pilot_v3/evaluation_all.err.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "results/pilot_v3/evaluation_all.log",
+          "bytes": 22275,
+          "sha256": "b6a800fb10f2f8605d1f8deb485114b72b6f663d60ef9fddcd5c80cb86f78e62"
+        },
+        {
+          "path": "results/pilot_v3/figure_layout_final/endpoint_error_by_regime.pdf",
+          "bytes": 18793,
+          "sha256": "945346c0ec2a73e75cbc4dc3e030dd72fd96e525a909c214a2710df8c21f19d0"
+        },
+        {
+          "path": "results/pilot_v3/figure_layout_final/endpoint_error_by_regime.png",
+          "bytes": 294906,
+          "sha256": "98ebdbe2e45a03c06117dd43d9dd4a493b1295b1b10905b982319370f301e7ca"
+        },
+        {
+          "path": "results/pilot_v3/figure_layout_final/error_vs_propagation_distance.pdf",
+          "bytes": 19250,
+          "sha256": "c1a95fabca42cdc81ecb2d7308901606fb56f5d902d36c3aff3144c631fde79c"
+        },
+        {
+          "path": "results/pilot_v3/figure_layout_final/error_vs_propagation_distance.png",
+          "bytes": 371240,
+          "sha256": "c958840998fec88685f233f2bda90e7fe13e11515628a7752ec2df25cc3008c5"
+        },
+        {
+          "path": "results/pilot_v3/figure_layout_final/hierarchical_paired_differences.pdf",
+          "bytes": 16789,
+          "sha256": "63d7f93ca4405903d38af0118a4736637815b3ec61403c44a8e68ac5316c8aca"
+        },
+        {
+          "path": "results/pilot_v3/figure_layout_final/hierarchical_paired_differences.png",
+          "bytes": 303537,
+          "sha256": "8b77b4163df57054ac5b5c721ea7bbf28764acf55d88afc5b23e78cd1aaf3fa9"
+        },
+        {
+          "path": "results/pilot_v3/figure_layout_final/reliability_summary.pdf",
+          "bytes": 28673,
+          "sha256": "730f13f8e8736973802adf271707bcf2ee9dc070e3d5f19d9ad3e97ada43e470"
+        },
+        {
+          "path": "results/pilot_v3/figure_layout_final/reliability_summary.png",
+          "bytes": 545514,
+          "sha256": "2795aadd7c82c419c2866675c025a664bd3253a4982b29bac22a30cba850856c"
+        },
+        {
+          "path": "results/pilot_v3/figure_smoke_test/endpoint_error_by_regime.pdf",
+          "bytes": 18780,
+          "sha256": "6b053226cf421b3dfb22fbb155b74b0fd7f6e20842fe9fc31ff5201caaa01271"
+        },
+        {
+          "path": "results/pilot_v3/figure_smoke_test/endpoint_error_by_regime.png",
+          "bytes": 200260,
+          "sha256": "9cd9edf6a3520fa0f6bb5e47ec8cbe8738e08c90477fd25b55fffeaba55036fd"
+        },
+        {
+          "path": "results/pilot_v3/figure_smoke_test/error_vs_propagation_distance.pdf",
+          "bytes": 21094,
+          "sha256": "a82a1482b01428c9e44ff47ee624965e56f62fd689ae420e437ee498226890d3"
+        },
+        {
+          "path": "results/pilot_v3/figure_smoke_test/error_vs_propagation_distance.png",
+          "bytes": 531304,
+          "sha256": "a224dc785e8974e42d5882320ac1b0ac170f7b4444287f8e314ae2a550351a1e"
+        },
+        {
+          "path": "results/pilot_v3/figure_smoke_test/reliability_summary.pdf",
+          "bytes": 28744,
+          "sha256": "9a0c11b31cb74cf480bcf2ed8cf5c2d0351800931f1edbd5b8c4d7f666fc7d84"
+        },
+        {
+          "path": "results/pilot_v3/figure_smoke_test/reliability_summary.png",
+          "bytes": 555461,
+          "sha256": "31ae276298406872e9f302b36acb5b41a441021c8970075892c11353cf307aa1"
+        },
+        {
+          "path": "results/pilot_v3/source_training.err.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "results/pilot_v3/source_training.log",
+          "bytes": 438,
+          "sha256": "3e35b5c926d2f119cc2fa2e2509baa10d0a7645816d8adc572435c3274ded910"
+        },
+        {
+          "path": "results/pilot_v3/training.err.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "results/pilot_v3/training.log",
+          "bytes": 2520,
+          "sha256": "d5ffc8c0b24a025d38496f18d0e47b3eb19826bcc6f5216567f4a34d71f3b2aa"
+        },
+        {
+          "path": "results/raw/defect_expansion.csv",
+          "bytes": 28524,
+          "sha256": "437eb2b471309c6b06e377df4377bb7a76db6bfc1a6a806b0d0fd6ce9bf00b36"
+        },
+        {
+          "path": "results/raw/solver_grid_convergence.csv",
+          "bytes": 309,
+          "sha256": "31b553ef449b35d59aa3e148036b4dcbf969c675ebd2583a1dd16410a93632a2"
+        },
+        {
+          "path": "results/raw/solver_step_convergence.csv",
+          "bytes": 308,
+          "sha256": "b251041088e766a5e23b7d68195bd73cba5b2782558f2b7721702bd4f9984956"
+        },
+        {
+          "path": "results/smoke/hirota_bridge_seed99_history.json",
+          "bytes": 114,
+          "sha256": "34ddf2fe5b8515cfa4784a9df9406435746972c2a9740f380e4d239e231b8ed3"
+        },
+        {
+          "path": "results/smoke/hirota_bridge_seed99_training.json",
+          "bytes": 252,
+          "sha256": "343a105f96bdf3620838adb2897f3b328b2b40e95fd8f3cd3e287afee92e0644"
+        },
+        {
+          "path": "results/smoke_v2/hirota_bridge_seed98_history.json",
+          "bytes": 114,
+          "sha256": "433f087dc4720949de8955a704a4bc72cea61be62e9364fc52fe3f82fd05fc59"
+        },
+        {
+          "path": "results/smoke_v2/hirota_bridge_seed98_training.json",
+          "bytes": 255,
+          "sha256": "cb05e6a74a56f17ab6a8508dbda2d053664bbfcb0f6dd60dbc33c86785cb0e73"
+        }
+      ]
+    },
+    "checkpoints": {
+      "file": "HirotaBridge_Q1_rerun_checkpoints.zip",
+      "bytes": 22,
+      "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85",
+      "members": []
+    }
+  }
+}

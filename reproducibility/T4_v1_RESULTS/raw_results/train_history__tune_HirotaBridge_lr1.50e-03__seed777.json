@@ -1,0 +1,105 @@
+{
+  "best_epoch": 14,
+  "best_val": 0.005110195372253656,
+  "elapsed_seconds": 5.20659237000018,
+  "epochs_completed": 15,
+  "history": [
+    {
+      "epoch": 0,
+      "lr": 0.0015,
+      "train_loss": 0.019987944782210085,
+      "validation_rel_l2": 0.02339482121169567
+    },
+    {
+      "epoch": 1,
+      "lr": 0.0015,
+      "train_loss": 0.0016517876826513272,
+      "validation_rel_l2": 0.014953263103961945
+    },
+    {
+      "epoch": 2,
+      "lr": 0.0015,
+      "train_loss": 0.0007247416741357973,
+      "validation_rel_l2": 0.010891604237258434
+    },
+    {
+      "epoch": 3,
+      "lr": 0.0015,
+      "train_loss": 0.000434479718723406,
+      "validation_rel_l2": 0.008640899322926998
+    },
+    {
+      "epoch": 4,
+      "lr": 0.0015,
+      "train_loss": 0.00027266144192813395,
+      "validation_rel_l2": 0.007534288335591555
+    },
+    {
+      "epoch": 5,
+      "lr": 0.0015,
+      "train_loss": 0.00028632131467859907,
+      "validation_rel_l2": 0.0070630209520459175
+    },
+    {
+      "epoch": 6,
+      "lr": 0.0015,
+      "train_loss": 0.00029944154420473543,
+      "validation_rel_l2": 0.006677666213363409
+    },
+    {
+      "epoch": 7,
+      "lr": 0.0015,
+      "train_loss": 0.00024405424259244822,
+      "validation_rel_l2": 0.006784649565815926
+    },
+    {
+      "epoch": 8,
+      "lr": 0.0015,
+      "train_loss": 0.00021480579576186405,
+      "validation_rel_l2": 0.006068409886211157
+    },
+    {
+      "epoch": 9,
+      "lr": 0.0015,
+      "train_loss": 0.00015712328268609082,
+      "validation_rel_l2": 0.005668726749718189
+    },
+    {
+      "epoch": 10,
+      "lr": 0.0015,
+      "train_loss": 0.0001839199646313388,
+      "validation_rel_l2": 0.005679801572114229
+    },
+    {
+      "epoch": 11,
+      "lr": 0.0015,
+      "train_loss": 0.00020909895829390734,
+      "validation_rel_l2": 0.005503948777914047
+    },
+    {
+      "epoch": 12,
+      "lr": 0.0015,
+      "train_loss": 0.00017260137638703993,
+      "validation_rel_l2": 0.0054998681880533695
+    },
+    {
+      "epoch": 13,
+      "lr": 0.0015,
+      "train_loss": 0.0001730384230121182,
+      "validation_rel_l2": 0.006084210239350796
+    },
+    {
+      "epoch": 14,
+      "lr": 0.0015,
+      "train_loss": 0.00013386513623677625,
+      "validation_rel_l2": 0.005110195372253656
+    }
+  ],
+  "lr": 0.0015,
+  "name": "HirotaBridge",
+  "parameter_elements": 192622,
+  "peak_gpu_memory_mb": 91.5947265625,
+  "real_degrees_of_freedom": 371822,
+  "run_tag": "tune_HirotaBridge_lr1.50e-03",
+  "seed": 777
+}

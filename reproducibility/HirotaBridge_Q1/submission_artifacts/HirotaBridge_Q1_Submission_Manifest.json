@@ -1,0 +1,41 @@
+﻿{
+    "project":  "HirotaBridge_Q1",
+    "package_date":  "2026-08-10",
+    "manuscript_format":  "Elsevier CAS double-column with numeric citations",
+    "reference_policy":  {
+                             "journal_articles":  17,
+                             "conference_papers":  0,
+                             "books":  0,
+                             "preprints":  0,
+                             "doi_verified":  16,
+                             "official_journal_page_verified":  1,
+                             "user_word_references_retained_and_doi_verified":  2
+                         },
+    "verification":  {
+                         "pdf_pages_including_highlights":  15,
+                         "undefined_citations":  0,
+                         "undefined_references":  0,
+                         "overfull_boxes":  0,
+                         "bibtex_warnings":  0,
+                         "automated_tests_passed":  14,
+                         "independent_source_archive_build":  true,
+                         "page_images_inspected":  15
+                     },
+    "artifacts":  [
+                      {
+                          "name":  "HirotaBridge_Q1_Elsevier_Manuscript.pdf",
+                          "bytes":  230677,
+                          "sha256":  "295CF75CED7D616AB59D0F30850CBE5F008B2EA1E1D8B698373E4CE9E50FCA63"
+                      },
+                      {
+                          "name":  "HirotaBridge_Q1_Elsevier_Overleaf.zip",
+                          "bytes":  165546,
+                          "sha256":  "2C98021D5F1190C0D76E3C45ED27290933C6E7780DB52585C5C9C444E40E87D7"
+                      },
+                      {
+                          "name":  "HirotaBridge_Q1_Clean_Code_and_Notebook.zip",
+                          "bytes":  90260,
+                          "sha256":  "A6130709C84142B98811F50F7199C6A6AF09FA3BD4AFE0C7A0DF21ED1CA3E670"
+                      }
+                  ]
+}

@@ -1,0 +1,56 @@
+{
+  "source": "HirotaBridge.pdf, printed page 17, Table 6",
+  "source_sha256": "F26E1A31E9642ED8EA53B8C407F6813C8BC63952EF85EA4B3DD109B24C4D0814",
+  "status": "Transcribed from the supplied PDF and visually checked against a local render; not regenerated from model predictions.",
+  "metric": "Endpoint relative complex-field L2 error at z=2",
+  "interval": "Printed 95% hierarchical bootstrap interval; raw predictions and bootstrap program are absent from this workspace.",
+  "regimes": ["ID", "Family", "Pulse", "Equation", "Defect", "Compound"],
+  "methods": {
+    "Centered sensitivity": {
+      "means": [0.0158, 0.0491, 0.1677, 0.0208, 0.1082, 0.2056],
+      "ci95": [[0.0124, 0.0200], [0.0408, 0.0579], [0.1352, 0.2036], [0.0162, 0.0264], [0.0926, 0.1245], [0.1577, 0.2621]]
+    },
+    "Integrable anchor": {
+      "means": [0.1042, 0.1350, 0.3287, 0.1148, 0.3156, 0.3431],
+      "ci95": [[0.0929, 0.1167], [0.1201, 0.1504], [0.2810, 0.3802], [0.1005, 0.1308], [0.2922, 0.3394], [0.2920, 0.3985]]
+    },
+    "Residual-FNO": {
+      "means": [0.1254, 0.1657, 0.4078, 0.1432, 0.2673, 0.4096],
+      "ci95": [[0.1005, 0.1536], [0.1451, 0.1879], [0.3670, 0.4511], [0.1246, 0.1631], [0.2411, 0.2944], [0.3745, 0.4465]]
+    },
+    "HirotaBridge": {
+      "means": [0.1073, 0.1350, 0.3286, 0.1148, 0.3198, 0.3431],
+      "ci95": [[0.0964, 0.1192], [0.1285, 0.1419], [0.3067, 0.3513], [0.1082, 0.1215], [0.2862, 0.3551], [0.3195, 0.3670]]
+    },
+    "FNO": {
+      "means": [0.3677, 0.6428, 1.1771, 0.5307, 0.3555, 1.1478],
+      "ci95": [[0.3300, 0.4030], [0.6087, 0.6782], [1.1152, 1.2388], [0.4882, 0.5732], [0.3216, 0.3887], [1.0906, 1.2073]]
+    },
+    "Derivative-informed FNO": {
+      "means": [0.3693, 0.6573, 1.2456, 0.5326, 0.3568, 1.2122],
+      "ci95": [[0.3231, 0.4284], [0.6018, 0.7247], [1.1703, 1.3226], [0.4707, 0.6093], [0.3142, 0.4070], [1.1302, 1.2956]]
+    },
+    "DeepONet": {
+      "means": [0.5272, 0.8515, 1.8518, 0.7677, 0.5330, 1.8742],
+      "ci95": [[0.4923, 0.5632], [0.8177, 0.8868], [1.7856, 1.9177], [0.7160, 0.8202], [0.5019, 0.5642], [1.8028, 1.9449]]
+    }
+  },
+  "source_reported_paired_contrasts": {
+    "HirotaBridge_minus_Integrable_anchor_ID": {"estimate": 0.0031, "ci95": [-0.0049, 0.0122]},
+    "HirotaBridge_minus_Integrable_anchor_Defect": {"estimate": 0.0042, "ci95": [-0.0266, 0.0352]},
+    "HirotaBridge_minus_Residual_FNO_Defect": {"estimate": 0.0523, "ci95": [0.0108, 0.0928]},
+    "HirotaBridge_minus_Residual_FNO_ID": {"estimate_not_stated_in_accompanying_text": true, "ci95": [-0.0456, 0.0064]},
+    "HirotaBridge_minus_NoGate_Compound": {"estimate": -0.1607, "ci95": [-0.1966, -0.1332]},
+    "HirotaBridge_minus_NoSourceJet_ID": {"estimate": -0.0296, "ci95": [-0.0359, -0.0232]},
+    "HirotaBridge_minus_NoTangent_ID": {"estimate": 0.0059, "ci95": [0.0003, 0.0134]}
+  },
+  "derived_from_rounded_marginal_means_not_a_paired_recalculation": {
+    "HirotaBridge_minus_Residual_FNO_ID": -0.0181
+  },
+  "source_reported_latency_ms_batch1_over_11_distances": {
+    "Integrable anchor": 477.55,
+    "Centered sensitivity": 6042.78,
+    "Residual-FNO": 492.27,
+    "HirotaBridge": 544.87
+  }
+}

@@ -1,0 +1,92 @@
+\section{Solver-anchored tau neural operator}\label{sec:method}
+
+\subsection{Decomposition around the integrable manifold}
+
+Let $\Phi_z(q_0;\alpha,\beta)$ denote the exact integrable flow and let $\Phi_z^{[m]}$ denote a fixed numerical approximation with $m$ nominal propagation steps. For normalized defects $\bm{\eps}$, the proposed predictor has the form
+\begin{equation}\label{eq:model-decomposition}
+\qhat_{\bm{\eps}}(z)
+=\Phi_z^{[m]}(q_0)
++\gamma(x)\sum_{k=1}^{3}\eps_k\widehat{\eta}_k(z),
+\end{equation}
+where $x$ collects the integrable coordinates and low-order pulse statistics, $\widehat{\eta}_k$ approximates the $k$th normalized tangent, and $\gamma\in(0,1]$ is a deterministic support factor. The final candidate contains no unconstrained quadratic branch; the omission follows the validation study, under which the additional branch did not justify extra freedom near the integrable manifold.
+
+\begin{figure*}[t]
+\centering
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{c@{\;$\longrightarrow$\;}c@{\;$\longrightarrow$\;}c@{\;$+$\;}c}
+\fbox{\parbox[c][1.05cm][c]{0.18\textwidth}{\centering $q_0$, $z$, $\alpha$, $\beta$, $\bm{\eps}$}}
+&\fbox{\parbox[c][1.05cm][c]{0.20\textwidth}{\centering periodic tau descriptor\\$(\mu,\sigma,\sigma_t)$}}
+&\fbox{\parbox[c][1.05cm][c]{0.22\textwidth}{\centering FNO tangent map\\source-consistent jet}}
+&\fbox{\parbox[c][1.05cm][c]{0.20\textwidth}{\centering integrable spectral anchor\\$\Phi_z^{[m]}(q_0)$}}
+\\[-1pt]
+&&\multicolumn{2}{c}{\raisebox{0.35cm}{$\displaystyle
+\gamma(x)\sum_k\eps_k\widehat{\eta}_k(z)
++\Phi_z^{[m]}(q_0)=\qhat_{\bm{\eps}}(z)$}}
+\end{tabular}
+\caption{Computational structure of the proposed operator. The neural component predicts defect tangents rather than the complete field, while the nominal integrable propagation is supplied by a separately audited solver.}
+\label{fig:architecture}
+\end{figure*}
+
+\subsection{Audited integrable anchor}
+
+The anchor uses a symmetric spectral split for the linear dispersive subflow and classical fourth-order Runge--Kutta stages for the nonlinear subflow. A nominal count of $m_0=64$ steps at $N=256$ temporal points is refined according to
+\begin{equation}\label{eq:anchor-grid-rule}
+m_N=m_0\max\left\{1,
+\left\lceil\left(\frac{N}{256}\right)^2\right\rceil\right\}.
+\end{equation}
+This rule is an audited numerical policy rather than a general convergence theorem for the split scheme. Any non-finite path triggers deterministic step doubling for that sample, with at most three refinements; an unresolved path raises an exception and cannot be silently removed. The implementation returns $q_0$ directly when $z=0$, so the initial condition holds to machine precision.
+
+\subsection{Source-consistent tangent branches}
+
+The exact normalized tangent $\eta_k=\partial_{\eps_k}q_{\bm{\eps}}|_{\bm{\eps}=0}$ obeys
+\begin{equation}\label{eq:tangent-equation}
+\partial_z\eta_k
+=D\mathcal{H}(q_H)\eta_k+c_k\mathcal{P}_k(q_H),
+\qquad \eta_k(0)=0,
+\end{equation}
+where $q_H=\Phi_z(q_0)$. Evaluation at the initial plane gives
+\begin{equation}\label{eq:tangent-jet}
+\partial_z\eta_k(0)=c_k\mathcal{P}_k(q_0).
+\end{equation}
+Each learned branch is therefore parameterized as
+\begin{equation}\label{eq:source-consistent-branch}
+\widehat{\eta}_k(z)
+=z\,c_k\mathcal{P}_k(q_0)+z^2\mathcal{C}_{\theta,k}(q_0,\alpha,\beta,\bm{\eps},z).
+\end{equation}
+Spectral derivatives generate the three source terms from Eq.~\eqref{eq:defect-generators}. The source term and the $z^2$ factor enforce both conditions in Eq.~\eqref{eq:tangent-jet} for every parameter vector $\theta$; optimization only learns the higher-order propagation dependence.
+
+The neural backbone contains four one-dimensional Fourier blocks, 28 retained modes, width 40, group normalization, and GELU activations. Real and imaginary field channels are concatenated with normalized coordinates, equation coefficients, defects, and the bounded periodic tau descriptor. The final tangent head returns six channels, corresponding to real and imaginary parts for three defect directions. The candidate contains approximately $1.87\times10^5$ trainable scalar parameters.
+
+\subsection{Training-support gate}
+
+Six features summarize the integrable coordinates: $\alpha$, $\beta$, log peak intensity, log mean intensity, log spectral bandwidth, and log temporal kurtosis. Robust lower and upper bounds, denoted by $\ell_j$ and $u_j$, are obtained from the 0.5th and 99.5th training percentiles with two-percent padding. With span $s_j=u_j-\ell_j$ and softness $\kappa=0.1$, define
+\begin{equation}\label{eq:support-distance}
+d_{\mathrm{sup}}^2(x)=
+\sum_{j=1}^{6}\left[
+\frac{(\ell_j-x_j)_++(x_j-u_j)_+}{\kappa s_j}
+\right]^2,
+\end{equation}
+followed by
+\begin{equation}\label{eq:support-gate}
+\gamma(x)=\exp\{-\min(d_{\mathrm{sup}}^2(x),50)\}.
+\end{equation}
+The gate changes no in-box prediction and continuously reduces the learned correction as pulse or base-equation features leave training support. Section~\ref{sec:theory} states the exact contraction property and the associated limitation.
+
+\subsection{Objective and physical balance}
+
+Training minimizes
+\begin{equation}\label{eq:training-objective}
+\mathcal{L}=\mathcal{L}_{q}
++0.5\mathcal{L}_{H}
++0.2\mathcal{L}_{\eta}
++0.02\mathcal{L}_{M},
+\end{equation}
+where $\mathcal{L}_{q}$ is relative field mean-square error, $\mathcal{L}_{H}$ compares the anchor output with the stored integrable trajectory, and $\mathcal{L}_{\eta}$ supervises the three centered finite-difference tangents. The mass term follows the exact law derived in Proposition~\ref{prop:mass-law}:
+\begin{equation}\label{eq:mass-loss}
+\mathcal{L}_{M}=\mathbb{E}\left[
+\frac{\Mass(\qhat(z))-\Mass(q_0)e^{-2az}}
+{\Mass(q_0)e^{-2az}+10^{-8}}
+\right]^2.
+\end{equation}
+Enforcing constant mass when $a>0$ would contradict Eq.~\eqref{eq:perturbed-hirota}; the exponential target avoids that inconsistency.

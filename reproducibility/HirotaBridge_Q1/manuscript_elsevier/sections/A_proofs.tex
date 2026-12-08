@@ -1,0 +1,219 @@
+\section{Proofs and derivations}\label{app:proofs}
+
+\subsection{Proof of Proposition~\ref{prop:bilinear-equivalence}}
+
+\begin{proof}
+Equation~\eqref{eq:canonical-lift} gives $s_{tt}=|q|^2$, $s(t_0)=0$, and $s_t(t_0)=0$ by differentiation under the integral sign. If another real function $\bar s$ possesses the same second derivative and boundary values, $s-\bar s$ is affine in $t$, and both affine coefficients vanish. The canonical log-tau coordinate is therefore unique, while $f=e^s>0$ follows immediately.
+
+Set $g=qf$ and write $f_t=s_tf$, $f_z=s_zf$. Direct product differentiation gives
+\begin{equation}\label{eq:proof-dz}
+D_z(g\!\cdot\!f)=g_zf-gf_z=f^2q_z.
+\end{equation}
+For the second derivative,
+\begin{equation}\label{eq:proof-dt2}
+\begin{aligned}
+D_t^2(g\!\cdot\!f)
+&=g_{tt}f-2g_tf_t+gf_{tt}\\
+&=f^2\bigl(q_{tt}+2s_{tt}q\bigr).
+\end{aligned}
+\end{equation}
+One additional differentiation and cancellation of all $s_t$ terms yields
+\begin{equation}\label{eq:proof-dt3}
+D_t^3(g\!\cdot\!f)
+=f^2\bigl(q_{ttt}+6s_{tt}q_t\bigr).
+\end{equation}
+Finally,
+\begin{equation}\label{eq:proof-ff}
+D_t^2(f\!\cdot\!f)
+=2(ff_{tt}-f_t^2)=2f^2s_{tt}.
+\end{equation}
+Substitution of $s_{tt}=|q|^2$ into Eqs.~\eqref{eq:proof-dz}--\eqref{eq:proof-dt3}, followed by division by positive $f^2$, transforms Eq.~\eqref{eq:bilinear-main} into
+\begin{equation}
+\mathrm{i}q_z+\alpha(q_{tt}+2|q|^2q)
++\mathrm{i}\beta(q_{ttt}+6|q|^2q_t)=0.
+\end{equation}
+Equation~\eqref{eq:proof-ff} transforms Eq.~\eqref{eq:bilinear-constraint} into $s_{tt}=|q|^2$. Each implication is reversible, which proves equivalence.
+\end{proof}
+
+\subsection{Proof of Proposition~\ref{prop:periodic-descriptor}}
+
+\begin{proof}
+The forcing $|q|^2-\mu$ has zero mean on $\mathbb{T}_L$. Fourier inversion therefore defines a periodic solution through Eq.~\eqref{eq:sigma-fourier}. Any two zero-mean periodic solutions differ by a periodic affine function with zero mean, hence their difference vanishes. Uniqueness follows.
+
+Differentiating Eq.~\eqref{eq:tau-reconstruction} twice gives
+\begin{equation}
+s_{tt}=\sigma_{tt}+\mu=|q|^2.
+\end{equation}
+Evaluation at $t=t_0$ gives $s(t_0)=0$ and $s_t(t_0)=0$, so uniqueness from Proposition~\ref{prop:bilinear-equivalence} identifies the reconstruction with the canonical coordinate.
+
+Let $\tau_hq(t)=q(t-h)$ denote translation on the torus. The mean $\mu$ is translation invariant, and the zero-mean Poisson solution for $\tau_hq$ is $\tau_h\sigma$ by uniqueness. The derivative $\sigma_t$ translates in the same manner. Thus $(\mu,\sigma,\sigma_t)$ has the stated equivariance.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:defect-expansion}}
+
+\begin{proof}
+Write $d=\norm{\bm{\delta}}_2$, $q_\delta=q_{\bm{\delta}}$, and $w=q_\delta-q_H$. By the mean-value theorem in $X$ and the Cauchy--Schwarz inequality over defect coordinates,
+\begin{equation}\label{eq:w-bound-differential}
+\begin{aligned}
+\norm{w'}
+&\le \norm{\mathcal{H}(q_\delta)-\mathcal{H}(q_H)}
++\norm{\textstyle\sum_k\delta_k\mathcal{P}_k(q_\delta)}\\
+&\le (L+dM_P)\norm{w}+dP_0.
+\end{aligned}
+\end{equation}
+Since $w(0)=0$ and $d\le d_0$, Gronwall's inequality gives
+\begin{equation}\label{eq:w-gronwall}
+\sup_{0\le z\le Z}\norm{w(z)}
+\le dP_0Z\exp\{(L+d_0M_P)Z\}=dA_Z.
+\end{equation}
+
+For each coordinate, define the tangent by
+\begin{equation}\label{eq:unnormalized-tangent}
+\eta_k'=D\mathcal{H}(q_H)\eta_k+\mathcal{P}_k(q_H),
+\qquad \eta_k(0)=0,
+\end{equation}
+and set $\eta_\delta=\sum_k\delta_k\eta_k$. Then
+\begin{equation}\label{eq:eta-delta}
+\eta_\delta'=D\mathcal{H}(q_H)\eta_\delta
++\sum_k\delta_k\mathcal{P}_k(q_H).
+\end{equation}
+
+Define $R=w-\eta_\delta$. Taylor expansion of $\mathcal{H}$ with integral remainder gives
+\begin{equation}\label{eq:H-remainder}
+\begin{aligned}
+\mathcal{H}(q_\delta)-\mathcal{H}(q_H)
+&=D\mathcal{H}(q_H)w+R_H,\\
+\norm{R_H}&\le\frac{M_2}{2}\norm{w}^2.
+\end{aligned}
+\end{equation}
+The defect difference satisfies
+\begin{equation}\label{eq:P-remainder}
+\norm{\textstyle\sum_k\delta_k[
+\mathcal{P}_k(q_\delta)-\mathcal{P}_k(q_H)]}
+\le dM_P\norm{w}.
+\end{equation}
+Subtracting Eq.~\eqref{eq:eta-delta} from the evolution of $w$ yields
+\begin{equation}
+R'=D\mathcal{H}(q_H)R+R_H+R_P,
+\qquad R(0)=0.
+\end{equation}
+Using Eq.~\eqref{eq:w-gronwall},
+\begin{equation}
+\norm{R_H}+\norm{R_P}
+\le d^2\left(\frac{M_2}{2}A_Z^2+M_PA_Z\right).
+\end{equation}
+A second application of Gronwall's inequality therefore gives
+\begin{equation}
+\sup_{0\le z\le Z}\norm{R(z)}
+\le e^{LZ}Z
+\left(\frac{M_2}{2}A_Z^2+M_PA_Z\right)d^2,
+\end{equation}
+which is Eq.~\eqref{eq:quadratic-remainder} with the constant from Eq.~\eqref{eq:explicit-CZ}.
+\end{proof}
+
+\subsection{Tangent jet and centered sensitivity}
+
+For normalized coordinate $\eps_k=\delta_k/c_k$, differentiation of Eq.~\eqref{eq:abstract-flow} at $\bm{\eps}=0$ gives Eq.~\eqref{eq:tangent-equation}. Since $q_H(0)=q_0$ and $\eta_k(0)=0$,
+\begin{equation}
+\eta_k'(0)=c_k\mathcal{P}_k(q_0).
+\end{equation}
+Taylor expansion in $z$ gives
+\begin{equation}
+\eta_k(z)=zc_k\mathcal{P}_k(q_0)+O(z^2).
+\end{equation}
+Equation~\eqref{eq:source-consistent-branch} has the same value and derivative at zero; subtraction proves Corollary~\ref{cor:jet} when the learned remainder is locally bounded.
+
+For completeness, let $S(\eps)$ denote the solution map at a fixed distance when only one normalized defect coordinate varies. Three continuous defect derivatives give
+\begin{equation}
+\begin{aligned}
+S(h)&=S(0)+hS'(0)+\frac{h^2}{2}S''(0)
++\frac{h^3}{6}S'''(\xi_+),\\
+S(-h)&=S(0)-hS'(0)+\frac{h^2}{2}S''(0)
+-\frac{h^3}{6}S'''(\xi_-).
+\end{aligned}
+\end{equation}
+After subtraction and division by $2h$,
+\begin{equation}
+\norm{\eta_k^{[h]}-S'(0)}\le C h^2.
+\end{equation}
+Applying Theorem~\ref{thm:defect-expansion} and summing the coordinates gives Eq.~\eqref{eq:fd-comparator-bound}. Uniform derivative bounds on the finite interval establish uniformity in $z$.
+
+\subsection{Proofs of Corollary~\ref{cor:anchor-bound} and Proposition~\ref{prop:support}}
+
+\begin{proof}[Proof of Corollary~\ref{cor:anchor-bound}]
+Add and subtract $\Phi_z(q_0)+\sum_k\eps_k\eta_k(z)$ inside the prediction error. The triangle inequality gives
+\begin{equation}
+\begin{aligned}
+\norm{\qhat_{\bm{\eps}}-q_{\bm{\eps}}}
+\le{}&\norm{\Phi_z^{[m]}(q_0)
+-\Phi_z(q_0)}\\
+&+\sum_k|\eps_k|\norm{\widehat{\eta}_k-\eta_k}\\
+&+\norm{\Phi_z(q_0)+\sum_k\eps_k\eta_k-q_{\bm{\eps}}}.
+\end{aligned}
+\end{equation}
+The three terms are bounded by $\epsilon_A(m)$, $\sum_k|\eps_k|\epsilon_{T,k}$, and the scaled form of Eq.~\eqref{eq:quadratic-remainder}, respectively.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:support}]
+Equation~\eqref{eq:model-decomposition} gives
+\begin{equation}
+\qhat_{\bm{\eps}}-\Phi_z^{[m]}(q_0)
+=\gamma(x)\sum_k\eps_k\widehat{\eta}_k.
+\end{equation}
+Absolute homogeneity of the norm and $0<\gamma\le1$ produce Eq.~\eqref{eq:gate-contraction}. The proof contains no comparison with $q_{\bm{\eps}}$, which explains the stated limitation.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:residual-bound}}
+
+\begin{proof}
+Let $w=u-v$ and use the real complex inner product
+\begin{equation}
+(f,g)_{\R}=\operatorname{Re}\int f^*(t)g(t)\,\dd t.
+\end{equation}
+Subtracting the exact equation for $v$ from the residual equation for $u$ yields an evolution for $w$. Under periodic or decaying boundaries, the linear operators $\mathrm{i}\alpha\partial_{tt}$ and $-\beta\partial_{ttt}$ are skew with respect to $(\cdot,\cdot)_{\R}$ and contribute zero to the derivative of $\norm{w}_2^2/2$.
+
+For $N_0(q)=|q|^2q$, the pointwise factorization
+\begin{equation}
+|u|^2u-|v|^2v
+=|u|^2w+(|u|^2-|v|^2)v
+\end{equation}
+and the bounds in Eq.~\eqref{eq:uniform-bounds} imply
+\begin{equation}
+\norm{N_0(u)-N_0(v)}_2\le3M^2\norm{w}_2.
+\end{equation}
+For $N_1(q)=|q|^2q_t$,
+\begin{equation}
+N_1(u)-N_1(v)=|u|^2w_t+(|u|^2-|v|^2)v_t.
+\end{equation}
+Integration by parts in the first term gives
+\begin{equation}
+\left|(w,|u|^2w_t)_{\R}\right|
+\le MM_t\norm{w}_2^2,
+\end{equation}
+while $||u|^2-|v|^2|\le2M|w|$ gives
+\begin{equation}
+\left|(w,(|u|^2-|v|^2)v_t)_{\R}\right|
+\le2MM_t\norm{w}_2^2.
+\end{equation}
+After multiplication by the nonlinear coefficients from the Hirota flow,
+\begin{equation}
+\frac{1}{2}\frac{\dd}{\dd z}\norm{w}_2^2
+\le K\norm{w}_2^2+\norm{w}_2\norm{r_H}_2,
+\end{equation}
+with $K$ from Eq.~\eqref{eq:residual-K}. Division by $\norm{w}_2$ can be justified through the regularization $(\norm{w}_2^2+\epsilon)^{1/2}$ followed by $\epsilon\downarrow0$. Gronwall's inequality then yields Eq.~\eqref{eq:residual-bound}.
+\end{proof}
+
+\subsection{Proof of Proposition~\ref{prop:mass-law}}
+
+\begin{proof}
+Differentiate $\Mass(z)=\int|q|^2\,\dd t$ and substitute Eq.~\eqref{eq:perturbed-hirota}:
+\begin{equation}
+\Mass'(z)=2\operatorname{Re}\int q^*q_z\,\dd t.
+\end{equation}
+The integrable Hirota flow contributes zero under the stated boundary conditions. The fourth-order term also vanishes because $\int q^*q_{tttt}\,\dd t$ is real after two integrations by parts and is multiplied by $\mathrm{i}d_4$. The Raman contribution becomes
+\begin{equation}
+-2r\int |q|^2\partial_t|q|^2\,\dd t
+=-r\int\partial_t|q|^4\,\dd t=0.
+\end{equation}
+Attenuation remains, giving $\Mass'=-2a\Mass$. Direct integration proves Eq.~\eqref{eq:mass-law}.
+\end{proof}

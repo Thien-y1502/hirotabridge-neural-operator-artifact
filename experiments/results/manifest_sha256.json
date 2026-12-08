@@ -1,0 +1,142 @@
+{
+  "adaptive_gate_cpu_pilot.json": {
+    "bytes": 2188,
+    "sha256": "51cd22d730aa616ff6516d9a20de21edf2f67b61b3ab6230415371deecca7823"
+  },
+  "kdv_v2/data/confirm_COMPOUND.json": {
+    "bytes": 321,
+    "sha256": "6bdccb1fa7d5ed56f966ce0d059efbf4399f55e915d2716fd801b1cb51b80f4e"
+  },
+  "kdv_v2/data/confirm_DEFECT.json": {
+    "bytes": 318,
+    "sha256": "67be8b74b0266cd71131cd0fc6e6a0884ab6334be322c374aecd45a76bea9da9"
+  },
+  "kdv_v2/data/confirm_EQUATION.json": {
+    "bytes": 330,
+    "sha256": "5512ad3466a7b9e7a41ec97f63a7dba29a6058185dd0ff647217e7d8eb2f4f81"
+  },
+  "kdv_v2/data/confirm_FAMILY.json": {
+    "bytes": 312,
+    "sha256": "9efd591262dcd40ff20e4731288ba33994ea6666f4007d8cc6015cbf18a46ec6"
+  },
+  "kdv_v2/data/confirm_ID.json": {
+    "bytes": 310,
+    "sha256": "57ac6549b0289a150e5c4085dbb2023150bf9dc15a0a4b3fc40a6c43e4c52660"
+  },
+  "kdv_v2/data/confirm_PULSE.json": {
+    "bytes": 327,
+    "sha256": "fec4c2e4ede7af8de2c228510e4d3ef58d3215b3e59d00ea61cd4c7b9e80557f"
+  },
+  "kdv_v2/data/train.json": {
+    "bytes": 310,
+    "sha256": "39b5324c0b94ab6fb3d87d0240ae86c5398c7f521306ed9d8d8cb00ad672878a"
+  },
+  "kdv_v2/data/validation.json": {
+    "bytes": 310,
+    "sha256": "f6ea3dde8ab5f3e0757b8e1cab4dfbda683c6f7ffaea51c5915b64373d8731fc"
+  },
+  "kdv_v2/kdv_confirmation_raw.csv": {
+    "bytes": 983630,
+    "sha256": "9dd5aa8bc99f89a88db81eb9eb76d8cfbcd9cbecd09cb0c95a63f1f78dd3a487"
+  },
+  "kdv_v2/kdv_endpoint_summary.csv": {
+    "bytes": 2652,
+    "sha256": "313e4c9ecc04bba1567d11fbcd04502d8ae5e6040a04350ceb39176d0fd4dc0e"
+  },
+  "kdv_v2/kdv_gate_diagnostics.csv": {
+    "bytes": 1535,
+    "sha256": "88a4ead0f852a23225c43f6d94c27e519542122bf13355f5a03584275bb1275a"
+  },
+  "kdv_v2/kdv_paired_effects.csv": {
+    "bytes": 1967,
+    "sha256": "d605dfd9d454e1d3a38005c0ea2aacfa12c26d86d238b4070a3b560458342152"
+  },
+  "kdv_v2/kdv_solver_audit.json": {
+    "bytes": 313,
+    "sha256": "9fde51647a124da20d888bcc5e9a309cc03967a49770c58c22fe681ad111fe0b"
+  },
+  "kdv_v2/kdv_training_resources.csv": {
+    "bytes": 1891,
+    "sha256": "b7dc564a32266ef2338ce6b0a354c5ec43fbe8fda32e8dad5c72a64084b435b9"
+  },
+  "kdv_v2/kdv_tuning_manifest.json": {
+    "bytes": 1261,
+    "sha256": "059d1ea28874b3e0cdb25595f9a7052dc91eec3483c5d3b768214ac99c1cbbdc"
+  },
+  "r2_reconciliation_report.json": {
+    "bytes": 1509,
+    "sha256": "989ae539829dfa8095cd4367b2703b5d372c0d9056d0a3290582fb59ce1bab2b"
+  },
+  "reconciled_endpoint_bootstrap.csv": {
+    "bytes": 12090,
+    "sha256": "973743d02aeda2169f5780f0cde79231459caaf0641427bccf5fc2cc144d3621"
+  },
+  "reconciled_paired_bootstrap.csv": {
+    "bytes": 8315,
+    "sha256": "f4893601ce90a8d73c55ba5623b9cfa1581c1bc623dc6d08d3ebcb4c4f36c137"
+  },
+  "reconciled_training_resources.csv": {
+    "bytes": 999,
+    "sha256": "25a6b8ebc866341820ba2212483c75f1776fd091c15aa8e39284ad1c1b7abcfd"
+  },
+  "secondary_diagnostics_summary.csv": {
+    "bytes": 11463,
+    "sha256": "583a6ef748431ac5580acc9dd8dd293751598b746b516b395900d270248fec4d"
+  },
+  "t4_v2/data/confirm_COMPOUND.json": {
+    "bytes": 556,
+    "sha256": "d7585b2089d6e3737043a16e95ce935d40299757b4ff956e0025b5d40bd08378"
+  },
+  "t4_v2/data/confirm_DEFECT.json": {
+    "bytes": 553,
+    "sha256": "e64446233d4d888dabb0b7b192d6451785bf13c39bf59b260993662729e75c4c"
+  },
+  "t4_v2/data/confirm_EQUATION.json": {
+    "bytes": 565,
+    "sha256": "4a3cb5fdf0c6cb26ac072c9e7020505e955d5a3443bcacdbd958661a913e7a1d"
+  },
+  "t4_v2/data/confirm_FAMILY.json": {
+    "bytes": 552,
+    "sha256": "b839f6dd417eacf4d9cc5e80c9df1626842007659cb5acd586e303df06ceb8f2"
+  },
+  "t4_v2/data/confirm_ID.json": {
+    "bytes": 545,
+    "sha256": "4afb1e199f951aa0151cec0ed168f5bf4836e9d8ce141b47cac929a05d9be27c"
+  },
+  "t4_v2/data/confirm_PULSE.json": {
+    "bytes": 562,
+    "sha256": "5c6a0958f4a6e737415234b87965544370ea5fd7992882d579028114cc008756"
+  },
+  "t4_v2/data/train.json": {
+    "bytes": 545,
+    "sha256": "c3d9fe6f5cd3f632f19ad703000f1546bc1b956fcc67e3b4c4f36660233684ee"
+  },
+  "t4_v2/data/validation.json": {
+    "bytes": 545,
+    "sha256": "0da150b6840ebd0b5facb528be41a03a8ca83fa7e622a6148d7108e4601e0eec"
+  },
+  "t4_v2/t4_v2_confirmation_raw.csv": {
+    "bytes": 1314255,
+    "sha256": "40aa933a38d26e6671e6f1a7e34a53297896840def43eca3ea0d75987893964c"
+  },
+  "t4_v2/t4_v2_endpoint_summary.csv": {
+    "bytes": 2661,
+    "sha256": "d77b866f37a1ed396b33a033f8cf4d6f7fa0625d449c11d4b195ba2b5ec0b1bc"
+  },
+  "t4_v2/t4_v2_gate_diagnostics.csv": {
+    "bytes": 1132,
+    "sha256": "4ace6dbee591b846f549beff3aeee7874281aef83e80e1917f9a524a9bc7325a"
+  },
+  "t4_v2/t4_v2_paired_effects.csv": {
+    "bytes": 2200,
+    "sha256": "88cd5148fc3b877408b7a0e2cf89531a195a196fa990e03cf0b17d7eaddf3182"
+  },
+  "t4_v2/t4_v2_training_resources.csv": {
+    "bytes": 1881,
+    "sha256": "9c97abafb72f13cb592c93dd46f2daa6c88ef01551a78cfb0ca88f6727a72ec0"
+  },
+  "t4_v2/t4_v2_tuning_manifest.json": {
+    "bytes": 1258,
+    "sha256": "efbb5ad5755b39f00c3fbb62c8528cee0238020377c1670d5abbe2e2b6437736"
+  }
+}

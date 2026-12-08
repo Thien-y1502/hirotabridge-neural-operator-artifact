@@ -1,0 +1,76 @@
+{
+  "project_id": "HRT-P043",
+  "as_of": "2026-11-04",
+  "claims": [
+    {
+      "id": "C01",
+      "claim": "Table 6 reports endpoint relative complex-field L2 error at z=2 for seven methods and six regimes.",
+      "evidence": ["HirotaBridge.pdf p.17 Table 6", "table6_transcription.json"],
+      "status": "SOURCE_REPORTED; transcription visually checked",
+      "not_established": "Raw predictions, reanalysis and independent reproduction"
+    },
+    {
+      "id": "C02",
+      "claim": "The printed means show HB near the nominal anchor in several regimes and no CI-resolved ID/Defect gain against the anchor.",
+      "evidence": ["HirotaBridge.pdf p.17", "Dinh_huong_va_quy_trinh_chot_v1.1.md §3"],
+      "status": "SOURCE_REPORTED; arithmetic checked from rounded table",
+      "not_established": "Validity of paired bootstrap intervals"
+    },
+    {
+      "id": "C03",
+      "claim": "Residual-FNO has lower Defect-OOD endpoint mean than HB; reported paired HB-minus-Residual interval is positive.",
+      "evidence": ["HirotaBridge.pdf pp.17-18"],
+      "status": "SOURCE_REPORTED",
+      "not_established": "Raw paired contrast reproduction"
+    },
+    {
+      "id": "C04",
+      "claim": "NoGate has higher Compound-OOD error than HB in the reported ablation.",
+      "evidence": ["HirotaBridge.pdf p.18 Figure 6 and text"],
+      "status": "SOURCE_REPORTED",
+      "not_established": "Independent reproducibility; general no-harm property"
+    },
+    {
+      "id": "C05",
+      "claim": "The first-order defect expansion with quadratic remainder follows for a fixed finite-dimensional Fourier semidiscretization under stated boundedness assumptions on a finite interval.",
+      "evidence": ["HirotaBridge.pdf pp.11-13 Eq. (25)-(36)"],
+      "status": "CONDITIONAL MATHEMATICAL REVIEW PASS",
+      "not_established": "Uniform-in-N, continuum, global, or learned-model guarantee"
+    },
+    {
+      "id": "C06",
+      "claim": "The support gate contracts the learned displacement toward the nominal anchor.",
+      "evidence": ["HirotaBridge.pdf p.10 Eq. (18)-(20)"],
+      "status": "ALGEBRAICALLY TRUE UNDER 0<gamma<=1",
+      "not_established": "Contraction toward perturbed truth, calibrated error probability, or universal OOD accuracy"
+    },
+    {
+      "id": "C07",
+      "claim": "The full gated predictor matches the PDE defect first jet at z=0.",
+      "evidence": ["HirotaBridge.pdf pp.9-10 Eq. (13),(17)-(19)", "Dinh_huong_va_quy_trinh_chot_v1.1.md §4.4"],
+      "status": "FALSE WHEN gamma<1 AND DEFECT SOURCE IS NONZERO; TRUE FOR gamma=1",
+      "not_established": "Implementation behavior because source code is absent"
+    },
+    {
+      "id": "C08",
+      "claim": "Tangent loss enforces Jacobian accuracy of the full predictor.",
+      "evidence": ["HirotaBridge.pdf p.10 Eq. (22b)"],
+      "status": "NOT SUPPORTED; it compares response branch with zero-defect tangent target",
+      "not_established": "Full-predictor Jacobian matching"
+    },
+    {
+      "id": "C09",
+      "claim": "Solver-correction, derivative-informed learning, Hirota/FNO and bilinear-neural solution construction have no prior art.",
+      "evidence": ["04_LITERATURE_AUDIT.md"],
+      "status": "FALSIFIED",
+      "not_established": "Whether the exact combined support-aware near-integrable construction has a materially novel capability"
+    },
+    {
+      "id": "C10",
+      "claim": "The reported runtime proves an 11x speedup at matched accuracy.",
+      "evidence": ["HirotaBridge.pdf pp.19-20, Fig.7", "table6_arithmetic_audit.json"],
+      "status": "FALSIFIED AS WORDED",
+      "not_established": "Full amortized cost frontier or deployed system advantage"
+    }
+  ]
+}

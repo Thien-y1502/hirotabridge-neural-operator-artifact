@@ -1,0 +1,114 @@
+{
+  "ablation_seeds": [
+    0,
+    1,
+    2
+  ],
+  "ablations": [
+    "HB_NoTau",
+    "HB_NoTangent",
+    "HB_NoSourceJet",
+    "HB_NoGate"
+  ],
+  "confirmation_regimes": [
+    "ID",
+    "FAMILY",
+    "PULSE",
+    "EQUATION",
+    "DEFECT",
+    "COMPOUND"
+  ],
+  "defect_scales": [
+    0.05,
+    0.02,
+    0.002
+  ],
+  "final_confirmation_only_after_training": true,
+  "generator_seeds": {
+    "COMPOUND": 26001,
+    "DEFECT": 25001,
+    "EQUATION": 24001,
+    "FAMILY": 22001,
+    "ID": 21001,
+    "PULSE": 23001,
+    "train": 11001,
+    "validation": 12001
+  },
+  "gradient_clip": 1.0,
+  "lambda_mass": 0.02,
+  "lambda_tangent": 0.2,
+  "main_methods": [
+    "FNO",
+    "DeepONet",
+    "ResidualFNO",
+    "DerivativeFNO",
+    "HirotaBridge"
+  ],
+  "main_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "profile": {
+    "ABLATION_SEEDS": [
+      0,
+      1,
+      2
+    ],
+    "ANCHOR_STEPS_ZMAX": 64,
+    "BOOTSTRAP_DRAWS": 10000,
+    "CONFIRM_COUNT": 200,
+    "DATA_BATCH": 64,
+    "DEPTH": 4,
+    "DZ_REF": 0.005,
+    "MAIN_SEEDS": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "MAX_EPOCHS": 60,
+    "MIN_EPOCHS": 25,
+    "MODEL_BATCH": 64,
+    "MODES": 28,
+    "N": 256,
+    "NUM_WORKERS": 0,
+    "PATIENCE": 10,
+    "RUNTIME_REPEATS": 3,
+    "SAVED_Z": [
+      0.0,
+      0.2,
+      0.4,
+      0.6000000000000001,
+      0.8,
+      1.0,
+      1.2000000000000002,
+      1.4000000000000001,
+      1.6,
+      1.8,
+      2.0
+    ],
+    "TRAIN_COUNT": 800,
+    "TRAIN_Z_MAX": 1.0,
+    "TUNE_EPOCHS": 15,
+    "TUNE_LRS": [
+      0.00075,
+      0.0015
+    ],
+    "T_MAX": 15.0,
+    "T_MIN": -15.0,
+    "VAL_COUNT": 160,
+    "WIDTH": 40,
+    "Z_MAX": 2.0
+  },
+  "run_profile": "T4_BALANCED",
+  "scientific_version": "2026-09-23-physd-v1",
+  "source_tex_sha256": "6c328e4e791a090a3fe4710804a36141e711727c00f45e6d4a8a960388e80041",
+  "source_zip_sha256": "3822369dec0214f40c93bc2115741051765fcbe6dbedf3d32081f9affe5aa393",
+  "tangent_step": 0.05,
+  "tune_seed": 777,
+  "weight_decay": 1e-05
+}

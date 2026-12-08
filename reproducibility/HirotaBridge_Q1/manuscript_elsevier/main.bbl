@@ -1,0 +1,173 @@
+\begin{thebibliography}{17}
+\expandafter\ifx\csname natexlab\endcsname\relax\def\natexlab#1{#1}\fi
+\providecommand{\url}[1]{\texttt{#1}}
+\providecommand{\href}[2]{#2}
+\providecommand{\path}[1]{#1}
+\providecommand{\DOIprefix}{doi:}
+\providecommand{\ArXivprefix}{arXiv:}
+\providecommand{\URLprefix}{URL: }
+\providecommand{\Pubmedprefix}{pmid:}
+\providecommand{\doi}[1]{\href{http://dx.doi.org/#1}{\path{#1}}}
+\providecommand{\Pubmed}[1]{\href{pmid:#1}{\path{#1}}}
+\providecommand{\bibinfo}[2]{#2}
+\ifx\xfnm\relax \def\xfnm[#1]{\unskip,\space#1}\fi
+%Type = Article
+\bibitem[{Cox and Matthews(2002)}]{Cox2002}
+\bibinfo{author}{Cox, S.M.}, \bibinfo{author}{Matthews, P.C.},
+  \bibinfo{year}{2002}.
+\newblock \bibinfo{title}{Exponential time differencing for stiff systems}.
+\newblock \bibinfo{journal}{Journal of Computational Physics}
+  \bibinfo{volume}{176}, \bibinfo{pages}{430--455}.
+\newblock \DOIprefix\doi{10.1006/jcph.2002.6995}.
+%Type = Article
+\bibitem[{Dudley et~al.(2006)Dudley, Genty and Coen}]{Dudley2006}
+\bibinfo{author}{Dudley, J.M.}, \bibinfo{author}{Genty, G.},
+  \bibinfo{author}{Coen, S.}, \bibinfo{year}{2006}.
+\newblock \bibinfo{title}{Supercontinuum generation in photonic crystal fiber}.
+\newblock \bibinfo{journal}{Reviews of Modern Physics} \bibinfo{volume}{78},
+  \bibinfo{pages}{1135--1184}.
+\newblock \DOIprefix\doi{10.1103/RevModPhys.78.1135}.
+%Type = Article
+\bibitem[{Field and Welsh(2007)}]{FieldWelsh2007}
+\bibinfo{author}{Field, C.A.}, \bibinfo{author}{Welsh, A.H.},
+  \bibinfo{year}{2007}.
+\newblock \bibinfo{title}{Bootstrapping clustered data}.
+\newblock \bibinfo{journal}{Journal of the Royal Statistical Society Series B:
+  Statistical Methodology} \bibinfo{volume}{69}, \bibinfo{pages}{369--390}.
+\newblock \DOIprefix\doi{10.1111/j.1467-9868.2007.00593.x}.
+%Type = Article
+\bibitem[{Hendrickx et~al.(2024)Hendrickx, Perini, Van~der Plas, Meert and
+  Davis}]{Hendrickx2024}
+\bibinfo{author}{Hendrickx, K.}, \bibinfo{author}{Perini, L.},
+  \bibinfo{author}{Van~der Plas, D.}, \bibinfo{author}{Meert, W.},
+  \bibinfo{author}{Davis, J.}, \bibinfo{year}{2024}.
+\newblock \bibinfo{title}{Machine learning with a reject option: A survey}.
+\newblock \bibinfo{journal}{Machine Learning} \bibinfo{volume}{113},
+  \bibinfo{pages}{3073--3110}.
+\newblock \DOIprefix\doi{10.1007/s10994-024-06534-x}.
+%Type = Article
+\bibitem[{Hirota(1973)}]{Hirota1973}
+\bibinfo{author}{Hirota, R.}, \bibinfo{year}{1973}.
+\newblock \bibinfo{title}{Exact envelope-soliton solutions of a nonlinear wave
+  equation}.
+\newblock \bibinfo{journal}{Journal of Mathematical Physics}
+  \bibinfo{volume}{14}, \bibinfo{pages}{805--809}.
+\newblock \DOIprefix\doi{10.1063/1.1666399}.
+%Type = Article
+\bibitem[{Jiang et~al.(2022)Jiang, Wang, Chen and Zhang}]{Jiang2022}
+\bibinfo{author}{Jiang, X.}, \bibinfo{author}{Wang, D.}, \bibinfo{author}{Chen,
+  X.}, \bibinfo{author}{Zhang, M.}, \bibinfo{year}{2022}.
+\newblock \bibinfo{title}{Physics-informed neural network for optical fiber
+  parameter estimation from the nonlinear schr{"o}dinger equation}.
+\newblock \bibinfo{journal}{Journal of Lightwave Technology}
+  \bibinfo{volume}{40}, \bibinfo{pages}{7095--7105}.
+\newblock \DOIprefix\doi{10.1109/JLT.2022.3199782}.
+%Type = Article
+\bibitem[{Kassam and Trefethen(2005)}]{Kassam2005}
+\bibinfo{author}{Kassam, A.K.}, \bibinfo{author}{Trefethen, L.N.},
+  \bibinfo{year}{2005}.
+\newblock \bibinfo{title}{Fourth-order time-stepping for stiff {PDEs}}.
+\newblock \bibinfo{journal}{SIAM Journal on Scientific Computing}
+  \bibinfo{volume}{26}, \bibinfo{pages}{1214--1233}.
+\newblock \DOIprefix\doi{10.1137/S1064827502410633}.
+%Type = Article
+\bibitem[{Kovachki et~al.(2023)Kovachki, Li, Liu, Azizzadenesheli,
+  Bhattacharya, Stuart and Anandkumar}]{Kovachki2023}
+\bibinfo{author}{Kovachki, N.}, \bibinfo{author}{Li, Z.}, \bibinfo{author}{Liu,
+  B.}, \bibinfo{author}{Azizzadenesheli, K.}, \bibinfo{author}{Bhattacharya,
+  K.}, \bibinfo{author}{Stuart, A.}, \bibinfo{author}{Anandkumar, A.},
+  \bibinfo{year}{2023}.
+\newblock \bibinfo{title}{Neural operator: Learning maps between function
+  spaces with applications to {PDEs}}.
+\newblock \bibinfo{journal}{Journal of Machine Learning Research}
+  \bibinfo{volume}{24}, \bibinfo{pages}{1--97}.
+\newblock \URLprefix \url{https://www.jmlr.org/papers/v24/21-1524.html}.
+%Type = Article
+\bibitem[{Li et~al.(2024)Li, Zheng, Kovachki, Jin, Chen, Liu, Azizzadenesheli
+  and Anandkumar}]{Li2024PINO}
+\bibinfo{author}{Li, Z.}, \bibinfo{author}{Zheng, H.},
+  \bibinfo{author}{Kovachki, N.}, \bibinfo{author}{Jin, D.},
+  \bibinfo{author}{Chen, H.}, \bibinfo{author}{Liu, B.},
+  \bibinfo{author}{Azizzadenesheli, K.}, \bibinfo{author}{Anandkumar, A.},
+  \bibinfo{year}{2024}.
+\newblock \bibinfo{title}{Physics-informed neural operator for learning partial
+  differential equations}.
+\newblock \bibinfo{journal}{ACM/IMS Journal of Data Science}
+  \bibinfo{volume}{1}, \bibinfo{pages}{1--27}.
+\newblock \DOIprefix\doi{10.1145/3648506}.
+%Type = Article
+\bibitem[{Lu et~al.(2021)Lu, Jin, Pang, Zhang and Karniadakis}]{Lu2021DeepONet}
+\bibinfo{author}{Lu, L.}, \bibinfo{author}{Jin, P.}, \bibinfo{author}{Pang,
+  G.}, \bibinfo{author}{Zhang, Z.}, \bibinfo{author}{Karniadakis, G.E.},
+  \bibinfo{year}{2021}.
+\newblock \bibinfo{title}{Learning nonlinear operators via {DeepONet} based on
+  the universal approximation theorem of operators}.
+\newblock \bibinfo{journal}{Nature Machine Intelligence} \bibinfo{volume}{3},
+  \bibinfo{pages}{218--229}.
+\newblock \DOIprefix\doi{10.1038/s42256-021-00302-5}.
+%Type = Article
+\bibitem[{Ohkuma et~al.(1987)Ohkuma, Ichikawa and Abe}]{Ohkuma1987}
+\bibinfo{author}{Ohkuma, K.}, \bibinfo{author}{Ichikawa, Y.H.},
+  \bibinfo{author}{Abe, Y.}, \bibinfo{year}{1987}.
+\newblock \bibinfo{title}{Soliton propagation along optical fibers}.
+\newblock \bibinfo{journal}{Optics Letters} \bibinfo{volume}{12},
+  \bibinfo{pages}{516--518}.
+\newblock \DOIprefix\doi{10.1364/OL.12.000516}.
+%Type = Article
+\bibitem[{Pu and Chen(2024)}]{Pu2024}
+\bibinfo{author}{Pu, J.}, \bibinfo{author}{Chen, Y.}, \bibinfo{year}{2024}.
+\newblock \bibinfo{title}{Lax pairs informed neural networks solving integrable
+  systems}.
+\newblock \bibinfo{journal}{Journal of Computational Physics}
+  \bibinfo{volume}{510}, \bibinfo{pages}{113090}.
+\newblock \DOIprefix\doi{10.1016/j.jcp.2024.113090}.
+%Type = Article
+\bibitem[{Raissi et~al.(2019)Raissi, Perdikaris and Karniadakis}]{Raissi2019}
+\bibinfo{author}{Raissi, M.}, \bibinfo{author}{Perdikaris, P.},
+  \bibinfo{author}{Karniadakis, G.E.}, \bibinfo{year}{2019}.
+\newblock \bibinfo{title}{Physics-informed neural networks: A deep learning
+  framework for solving forward and inverse problems involving nonlinear
+  partial differential equations}.
+\newblock \bibinfo{journal}{Journal of Computational Physics}
+  \bibinfo{volume}{378}, \bibinfo{pages}{686--707}.
+\newblock \DOIprefix\doi{10.1016/j.jcp.2018.10.045}.
+%Type = Article
+\bibitem[{Sun et~al.(2024)Sun, Tian and Li}]{Zhang2024}
+\bibinfo{author}{Sun, S.f.}, \bibinfo{author}{Tian, S.f.}, \bibinfo{author}{Li,
+  B.}, \bibinfo{year}{2024}.
+\newblock \bibinfo{title}{The data-driven rogue waves of the hirota equation by
+  using mix-training {PINNs} approach}.
+\newblock \bibinfo{journal}{Physica D: Nonlinear Phenomena}
+  \bibinfo{volume}{465}, \bibinfo{pages}{134202}.
+\newblock \DOIprefix\doi{10.1016/j.physd.2024.134202}.
+%Type = Article
+\bibitem[{Tuan and Meesad(2025)}]{TuanMeesad2025}
+\bibinfo{author}{Tuan, N.M.}, \bibinfo{author}{Meesad, P.},
+  \bibinfo{year}{2025}.
+\newblock \bibinfo{title}{New solutions of sixth-order benney--luke equation
+  using bilinear neural network method}.
+\newblock \bibinfo{journal}{Zeitschrift f{\"u}r Angewandte Mathematik und
+  Physik} \bibinfo{volume}{76}, \bibinfo{pages}{133}.
+\newblock \DOIprefix\doi{10.1007/s00033-025-02516-8}.
+%Type = Article
+\bibitem[{Tuan and Thua(2026)}]{TuanThua2026}
+\bibinfo{author}{Tuan, N.M.}, \bibinfo{author}{Thua, H.T.},
+  \bibinfo{year}{2026}.
+\newblock \bibinfo{title}{On implementing hirota bilinear neural network method
+  and physic-informed of a new fourth-order nonlinear (3+1)-dimensional
+  ablowitz--kaup--newell--segur equation}.
+\newblock \bibinfo{journal}{Journal of Computational Mathematics and Data
+  Science} \bibinfo{volume}{21}, \bibinfo{pages}{100138}.
+\newblock \DOIprefix\doi{10.1016/j.jcmds.2026.100138}.
+%Type = Article
+\bibitem[{Wai et~al.(1986)Wai, Menyuk, Lee and Chen}]{Wai1986}
+\bibinfo{author}{Wai, P.K.A.}, \bibinfo{author}{Menyuk, C.R.},
+  \bibinfo{author}{Lee, Y.C.}, \bibinfo{author}{Chen, H.H.},
+  \bibinfo{year}{1986}.
+\newblock \bibinfo{title}{Nonlinear pulse propagation in the neighborhood of
+  the zero-dispersion wavelength of monomode optical fibers}.
+\newblock \bibinfo{journal}{Optics Letters} \bibinfo{volume}{11},
+  \bibinfo{pages}{464--466}.
+\newblock \DOIprefix\doi{10.1364/OL.11.000464}.
+
+\end{thebibliography}

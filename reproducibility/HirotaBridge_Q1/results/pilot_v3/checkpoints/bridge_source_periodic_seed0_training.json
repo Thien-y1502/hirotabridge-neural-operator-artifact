@@ -1,0 +1,9 @@
+{
+  "model_name": "bridge_source_periodic",
+  "seed": 0,
+  "parameter_count": 30032,
+  "best_validation_loss": 0.003881417835752169,
+  "best_epoch": 42,
+  "training_seconds": 43.69583919999968,
+  "checkpoint": "results\\pilot_v3\\checkpoints\\bridge_source_periodic_seed0.pt"
+}

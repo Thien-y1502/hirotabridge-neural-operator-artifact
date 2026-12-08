@@ -1,0 +1,44 @@
+{
+  "confirmation_raw_rows": 46800,
+  "methods": [
+    "CenteredSensitivity",
+    "DeepONet",
+    "DerivativeFNO",
+    "FNO",
+    "HB_NoGate",
+    "HB_NoSourceJet",
+    "HB_NoTangent",
+    "HB_NoTau",
+    "HirotaBridge",
+    "IntegrableAnchor",
+    "ResidualFNO"
+  ],
+  "regimes": [
+    "COMPOUND",
+    "DEFECT",
+    "EQUATION",
+    "FAMILY",
+    "ID",
+    "PULSE"
+  ],
+  "max_mean_abs_diff_vs_endpoint_summary": 2.220446049250313e-16,
+  "max_ci_lo_diff_endpoint_bootstrap": 0.002952772570401496,
+  "max_ci_hi_diff_endpoint_bootstrap": 0.0020107733018230878,
+  "max_paired_diff_abs_diff": 0.0003774205434297073,
+  "max_paired_ci_lo_diff": 0.002736257573589529,
+  "max_paired_ci_hi_diff": 0.002456072555528932,
+  "key_checks": {
+    "HirotaBridge_ID": 0.1073147250902839,
+    "HirotaBridge_DEFECT": 0.3198065599054098,
+    "ResidualFNO_DEFECT": 0.2672626555114984,
+    "HirotaBridge_COMPOUND": 0.3431120352353901,
+    "HB_NoGate_COMPOUND": 0.5036304555647075
+  },
+  "source_sha256": {
+    "confirmation_raw.csv": "39558a4b87c8b0951f6608c8db19c59cb17ca4f0ba035033ed3dae69250f64b7",
+    "endpoint_summary.csv": "0eb6a9f0a84168d1576166a64f8e8ac6a04ae5cea91b5ef556648d4eda71f4da",
+    "paired_effects.csv": "fb5fe494485b1076201d55d6eb02803989899f8732bf15ddb36040bc3626e29a",
+    "online_runtime.csv": "d702128ebbf698b8081dd42e58f359790a506ea4d7e7e9308212cb7c2d76248e",
+    "training_resources.csv": "ff1611e7918607f2adfb04f34314e4c48794ea888bade36689a734c01c522388"
+  }
+}

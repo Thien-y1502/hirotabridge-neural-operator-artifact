@@ -1,0 +1,105 @@
+{
+  "best_epoch": 12,
+  "best_val": 0.04493570700287819,
+  "elapsed_seconds": 4.497597173999566,
+  "epochs_completed": 15,
+  "history": [
+    {
+      "epoch": 0,
+      "lr": 0.00075,
+      "train_loss": 0.14593126395573983,
+      "validation_rel_l2": 0.19567061960697174
+    },
+    {
+      "epoch": 1,
+      "lr": 0.00075,
+      "train_loss": 0.041974202944682196,
+      "validation_rel_l2": 0.13429947197437286
+    },
+    {
+      "epoch": 2,
+      "lr": 0.00075,
+      "train_loss": 0.023165978849507295,
+      "validation_rel_l2": 0.11011791974306107
+    },
+    {
+      "epoch": 3,
+      "lr": 0.00075,
+      "train_loss": 0.01715091300698427,
+      "validation_rel_l2": 0.09838023781776428
+    },
+    {
+      "epoch": 4,
+      "lr": 0.00075,
+      "train_loss": 0.012247608759655403,
+      "validation_rel_l2": 0.07935270667076111
+    },
+    {
+      "epoch": 5,
+      "lr": 0.00075,
+      "train_loss": 0.010061352943571715,
+      "validation_rel_l2": 0.07209546118974686
+    },
+    {
+      "epoch": 6,
+      "lr": 0.00075,
+      "train_loss": 0.007935006887866901,
+      "validation_rel_l2": 0.06591645628213882
+    },
+    {
+      "epoch": 7,
+      "lr": 0.00075,
+      "train_loss": 0.006163446483417199,
+      "validation_rel_l2": 0.06902459263801575
+    },
+    {
+      "epoch": 8,
+      "lr": 0.00075,
+      "train_loss": 0.007139853989848724,
+      "validation_rel_l2": 0.06987270712852478
+    },
+    {
+      "epoch": 9,
+      "lr": 0.00075,
+      "train_loss": 0.006001536967232823,
+      "validation_rel_l2": 0.0635756403207779
+    },
+    {
+      "epoch": 10,
+      "lr": 0.00075,
+      "train_loss": 0.00447214855096088,
+      "validation_rel_l2": 0.05097324773669243
+    },
+    {
+      "epoch": 11,
+      "lr": 0.00075,
+      "train_loss": 0.0037751688908499023,
+      "validation_rel_l2": 0.048810578882694244
+    },
+    {
+      "epoch": 12,
+      "lr": 0.00075,
+      "train_loss": 0.003290502390322777,
+      "validation_rel_l2": 0.04493570700287819
+    },
+    {
+      "epoch": 13,
+      "lr": 0.00075,
+      "train_loss": 0.003670972825672764,
+      "validation_rel_l2": 0.04548334702849388
+    },
+    {
+      "epoch": 14,
+      "lr": 0.00075,
+      "train_loss": 0.0038539842308427277,
+      "validation_rel_l2": 0.04659973084926605
+    }
+  ],
+  "lr": 0.00075,
+  "name": "DerivativeFNO",
+  "parameter_elements": 192760,
+  "peak_gpu_memory_mb": 4723.9951171875,
+  "real_degrees_of_freedom": 371960,
+  "run_tag": "tune_DerivativeFNO_lr7.50e-04",
+  "seed": 777
+}

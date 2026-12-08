@@ -1,0 +1,14 @@
+{
+  "cases": {
+    "integrable": {
+      "relative_l2": 8.851865748223197e-11,
+      "dop853_function_evaluations": 53
+    },
+    "near_integrable": {
+      "relative_l2": 8.753340967039745e-11,
+      "dop853_function_evaluations": 53
+    }
+  },
+  "tolerance": 2e-07,
+  "pass": true
+}

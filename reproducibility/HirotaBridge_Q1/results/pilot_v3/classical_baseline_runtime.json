@@ -1,0 +1,8 @@
+{
+  "n_trajectories": 1,
+  "dz": 0.01,
+  "tangent_epsilon": 0.05,
+  "integrable_solver_seconds_per_trajectory": 0.10464610000053653,
+  "first_order_sensitivity_seconds_per_trajectory": 0.6992315000006784,
+  "sensitivity_extra_solve_factor": 6
+}

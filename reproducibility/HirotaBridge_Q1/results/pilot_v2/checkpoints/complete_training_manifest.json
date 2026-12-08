@@ -1,0 +1,65 @@
+{
+  "runs": [
+    {
+      "model": "bridge_linear",
+      "seed": 0,
+      "epochs": 50,
+      "recorded_best": 0.006495456482904653,
+      "history_best": 0.006495456482904653,
+      "best_epoch": 42,
+      "checkpoint_model": "bridge_linear",
+      "finite": true,
+      "parameter_count": 30008,
+      "pass": true
+    },
+    {
+      "model": "bridge_no_tau",
+      "seed": 0,
+      "epochs": 50,
+      "recorded_best": 0.007627486251294613,
+      "history_best": 0.007627486251294613,
+      "best_epoch": 41,
+      "checkpoint_model": "bridge_no_tau",
+      "finite": true,
+      "parameter_count": 49978,
+      "pass": true
+    },
+    {
+      "model": "hirota_bridge",
+      "seed": 0,
+      "epochs": 50,
+      "recorded_best": 0.006866501295007765,
+      "history_best": 0.006866501295007765,
+      "best_epoch": 42,
+      "checkpoint_model": "hirota_bridge",
+      "finite": true,
+      "parameter_count": 50074,
+      "pass": true
+    },
+    {
+      "model": "tau_fno_matched",
+      "seed": 0,
+      "epochs": 50,
+      "recorded_best": 0.0060190392735724645,
+      "history_best": 0.0060190392735724645,
+      "best_epoch": 40,
+      "checkpoint_model": "tau_fno_matched",
+      "finite": true,
+      "parameter_count": 54018,
+      "pass": true
+    },
+    {
+      "model": "tau_fno",
+      "seed": 0,
+      "epochs": 50,
+      "recorded_best": 0.006297780162033935,
+      "history_best": 0.006297780162033935,
+      "best_epoch": 42,
+      "checkpoint_model": "tau_fno",
+      "finite": true,
+      "parameter_count": 30530,
+      "pass": true
+    }
+  ],
+  "all_pass": true
+}

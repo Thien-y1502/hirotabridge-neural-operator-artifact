@@ -1,0 +1,41 @@
+\section{Discussion}\label{sec:discussion}
+
+\subsection{Interpretation of the contribution}
+
+The strongest result concerns organization of the approximation problem rather than a blanket reduction in endpoint error. The integrable solution is delegated to a verified numerical method, while learning is restricted to the transverse directions created by physical defects. This division yields an interpretable error budget: anchor discretization persists at zero defect, tangent approximation grows linearly with defect magnitude, and neglected curvature grows quadratically within the finite-interval neighborhood. Generic conditioned operators do not provide that separation by construction, even though sufficient data and capacity could reproduce the same input--output map.
+
+The tau descriptor contributes a second form of organization. Bilinearization identifies intensity as the curvature of a log-tau coordinate, but direct use of $f=e^s$ introduces gauge and overflow problems. Separating mean curvature from a zero-mean periodic Poisson solution produces an exact descriptor that is compatible with Fourier convolutions. The resulting construction should not be read as a new universal bilinearization: Proposition~\ref{prop:bilinear-equivalence} applies only to the stated normalized equation, regularity class, boundary conditions, and canonical gauge.
+
+Source consistency supplies a third distinction. Equation~\eqref{eq:source-consistent-branch} prevents the network from learning an arbitrary tangent value or slope at the initial plane, thereby making short-distance behavior exact to first order in propagation distance. The empirical benefit can vary across long-horizon regimes because local jet consistency does not determine global tangent accuracy. Such variation explains why architectural guarantees and endpoint rankings must be reported separately.
+
+\subsection{Why the centered-sensitivity comparator remains stronger}
+
+The centered-sensitivity method uses seven complete forward solves and directly probes each normalized defect direction around the requested initial condition. Lower error across all six regimes is therefore neither surprising nor damaging to the central repeated-query argument. A more defensible decision rule follows:
+
+\begin{itemize}[leftmargin=*,itemsep=2pt,topsep=3pt]
+  \item use the centered sensitivity solver for isolated, high-stakes predictions or defect magnitudes near the tested boundary;
+  \item use the batched neural operator for dense ensembles, interactive exploration, or deployment screening;
+  \item use the reliability ranker to route high-risk operator outputs to the numerical method.
+\end{itemize}
+
+Such a hybrid workflow is more credible than replacing all numerical propagation with one learned map. The measured risk-ranking values support selective escalation on compound and pulse shifts, although calibration should be repeated after any material change in fiber normalization, pulse family, or propagation interval.
+
+\subsection{Reviewer-facing limitations}
+
+Several limitations are material.
+
+First, the perturbation theorem is local in defect norm and finite in propagation distance. Bounded invariant neighborhoods and Fr\'echet derivatives are assumed, while the fourth derivative requires additional regularity. Strong loss, sharp edges, long propagation, or instability can invalidate those premises.
+
+Second, the support gate only contracts predictions toward the anchor. Compound and pulse-parameter shifts show that a smaller correction can still be less accurate than the uncorrected anchor. Formal no-harm behavior would require a validated a posteriori estimator for the perturbed equation.
+
+Third, the reliability score is empirical. The residual bound depends on amplitude and derivative bounds for the exact field, so residual, composition, and mass diagnostics cannot be promoted to a certificate without operational estimates of those constants.
+
+Fourth, training and evaluation use synthetic trajectories generated from the same normalized PDE family. Independent DOP853 checks reduce numerical-reference risk, but experimental fiber measurements, model discrepancy, stochastic noise, polarization coupling, and dimensional parameter identification are not addressed.
+
+Fifth, runtime measurements span different hardware. The accelerator batch curve establishes internal amortization, while CPU solver values provide contextual costs only. A deployment-specific benchmark on identical hardware remains necessary before operational speed ratios are quoted.
+
+Sixth, the endpoint table contains small losses relative to the anchor under compound and pulse shifts, while centered sensitivities remain markedly more accurate. Those results exclude claims of uniform accuracy superiority, universal robustness, or replacement of intrusive solvers.
+
+\subsection{Generalization beyond the selected equation}
+
+The framework suggests a broader research program when three ingredients are available: a tractable nominal flow, differentiable defect generators, and a structured coordinate system for the nominal manifold. Other integrable dispersive equations could supply different bilinear, Lax, Hamiltonian, or inverse-scattering coordinates. Extension requires a fresh equation-specific derivation, because neither the tau gauge nor the mass law transfers automatically. The foundational contribution is therefore a reusable pattern---solver anchor, tangent geometry, support-aware correction, and explicit claim boundary---rather than a claim that the present formulas solve every near-integrable PDE.

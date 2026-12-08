@@ -1,0 +1,62 @@
+{
+  "ResidualFNO_Anchor": {
+    "selected_lr": 0.0015,
+    "candidates": [
+      {
+        "lr": 0.00075,
+        "best_val": 0.0001206153183011338,
+        "best_epoch": 14
+      },
+      {
+        "lr": 0.0015,
+        "best_val": 8.559399269870482e-05,
+        "best_epoch": 14
+      }
+    ]
+  },
+  "HirotaBridge_BaseGate": {
+    "selected_lr": 0.0015,
+    "candidates": [
+      {
+        "lr": 0.00075,
+        "best_val": 7.974625419592485e-05,
+        "best_epoch": 12
+      },
+      {
+        "lr": 0.0015,
+        "best_val": 3.868771775159985e-05,
+        "best_epoch": 13
+      }
+    ]
+  },
+  "HirotaBridge_AdaptiveGate": {
+    "selected_lr": 0.0015,
+    "candidates": [
+      {
+        "lr": 0.00075,
+        "best_val": 6.818381916673388e-05,
+        "best_epoch": 12
+      },
+      {
+        "lr": 0.0015,
+        "best_val": 4.4900680222781375e-05,
+        "best_epoch": 12
+      }
+    ]
+  },
+  "HB_NoGate": {
+    "selected_lr": 0.0015,
+    "candidates": [
+      {
+        "lr": 0.00075,
+        "best_val": 6.726667867042124e-05,
+        "best_epoch": 12
+      },
+      {
+        "lr": 0.0015,
+        "best_val": 4.6352257268154066e-05,
+        "best_epoch": 12
+      }
+    ]
+  }
+}

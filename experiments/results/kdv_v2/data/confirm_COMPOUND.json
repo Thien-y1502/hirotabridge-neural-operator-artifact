@@ -1,0 +1,21 @@
+{
+  "seed": 56001,
+  "regime": "ood_parameter",
+  "families": [
+    "two_soliton",
+    "one_soliton"
+  ],
+  "n_trajectories": 150,
+  "parameter_names": [
+    "alpha",
+    "beta",
+    "damping",
+    "viscosity",
+    "fifth_order_dispersion"
+  ],
+  "defect_scales": [
+    0.08,
+    0.01,
+    0.001
+  ]
+}

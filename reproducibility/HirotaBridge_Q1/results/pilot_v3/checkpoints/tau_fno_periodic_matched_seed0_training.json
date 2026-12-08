@@ -1,0 +1,9 @@
+{
+  "model_name": "tau_fno_periodic_matched",
+  "seed": 0,
+  "parameter_count": 54050,
+  "best_validation_loss": 0.004191200248897076,
+  "best_epoch": 42,
+  "training_seconds": 43.27192230000014,
+  "checkpoint": "results\\pilot_v3\\checkpoints\\tau_fno_periodic_matched_seed0.pt"
+}

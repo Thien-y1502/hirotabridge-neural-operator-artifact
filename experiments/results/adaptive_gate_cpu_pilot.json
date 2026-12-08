@@ -1,0 +1,64 @@
+{
+  "unit_tests": {
+    "test_id_unity": true,
+    "test_defect_separated": true,
+    "test_monotone": true,
+    "test_compound_contraction": true,
+    "all_passed": true
+  },
+  "cpu_pilot_benchmark": {
+    "pilot_dataset": "pilot_v2 (N=128, z_train<=0.8, z_eval=1.2, 96 train / 32 per test)",
+    "train_epochs": 25,
+    "train_seconds_cpu": 21.040500700008124,
+    "regime_results": [
+      {
+        "regime": "ID",
+        "n_traj": 32,
+        "anchor_mean": 0.0415169369157411,
+        "ungated_mean": 0.03899507772484867,
+        "base_gate_mean": 0.038993619506527466,
+        "adaptive_gate_mean": 0.038993619506527466,
+        "gamma_base_mean": 0.9999246522784233,
+        "gamma_defect_mean": 1.0,
+        "gamma_total_mean": 0.9999246522784233,
+        "eval_ms": 126.33090000599623
+      },
+      {
+        "regime": "FAMILY",
+        "n_traj": 32,
+        "anchor_mean": 0.04078136887571304,
+        "ungated_mean": 0.05114611188352569,
+        "base_gate_mean": 0.040689413693570486,
+        "adaptive_gate_mean": 0.040689413693570486,
+        "gamma_base_mean": 0.0852925828040856,
+        "gamma_defect_mean": 1.0,
+        "gamma_total_mean": 0.0852925828040856,
+        "eval_ms": 110.91320001287386
+      },
+      {
+        "regime": "PARAMETER",
+        "n_traj": 32,
+        "anchor_mean": 0.19403830834198743,
+        "ungated_mean": 0.22433052607811987,
+        "base_gate_mean": 0.19403830834198743,
+        "adaptive_gate_mean": 0.19403830834198743,
+        "gamma_base_mean": 2.3218056315216734e-15,
+        "gamma_defect_mean": 0.9973443225026131,
+        "gamma_total_mean": 2.3218056310094597e-15,
+        "eval_ms": 111.16729996865615
+      },
+      {
+        "regime": "DEFECT",
+        "n_traj": 32,
+        "anchor_mean": 0.12653736933134496,
+        "ungated_mean": 0.14654546324163675,
+        "base_gate_mean": 0.14649457461200655,
+        "adaptive_gate_mean": 0.12640522117726505,
+        "gamma_base_mean": 0.9995600748807192,
+        "gamma_defect_mean": 0.0031153869792088784,
+        "gamma_total_mean": 0.003112395600203044,
+        "eval_ms": 60.06839999463409
+      }
+    ]
+  }
+}

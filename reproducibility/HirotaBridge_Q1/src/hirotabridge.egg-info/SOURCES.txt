@@ -1,0 +1,12 @@
+README.md
+pyproject.toml
+src/hirotabridge/__init__.py
+src/hirotabridge/equations.py
+src/hirotabridge/solver.py
+src/hirotabridge.egg-info/PKG-INFO
+src/hirotabridge.egg-info/SOURCES.txt
+src/hirotabridge.egg-info/dependency_links.txt
+src/hirotabridge.egg-info/requires.txt
+src/hirotabridge.egg-info/top_level.txt
+tests/test_bilinear_and_tau.py
+tests/test_solver.py

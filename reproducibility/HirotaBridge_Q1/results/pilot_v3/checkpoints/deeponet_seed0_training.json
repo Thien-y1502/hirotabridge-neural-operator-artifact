@@ -1,0 +1,9 @@
+{
+  "model_name": "deeponet",
+  "seed": 0,
+  "parameter_count": 38760,
+  "best_validation_loss": 0.062110873560110726,
+  "best_epoch": 40,
+  "training_seconds": 17.438835199999858,
+  "checkpoint": "results\\pilot_v3\\checkpoints\\deeponet_seed0.pt"
+}
