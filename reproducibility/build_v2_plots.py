@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 import subprocess
 
-ROOT = Path(r"<LOCAL_WORKSPACE_REDACTED>")
+ROOT = Path(r"<LOCAL_PATH_SCRUBBED>")
 STUDIO = ROOT / "figures_studio"
 PY_EXE = sys.executable
 

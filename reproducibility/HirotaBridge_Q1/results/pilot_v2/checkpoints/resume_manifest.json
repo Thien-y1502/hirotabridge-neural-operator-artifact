@@ -8,7 +8,7 @@
       "best_validation_loss": 0.007627486251294613,
       "best_epoch": 41,
       "training_seconds": 69.09752540000011,
-      "checkpoint": "C:\\Users\\Helo\\Desktop\\Paper_Project\\Conf\\HirotaBridge_Q1\\results\\pilot_v2\\checkpoints\\bridge_no_tau_seed0.pt"
+      "checkpoint": "<LOCAL_PATH_SCRUBBED>"
     },
     {
       "model_name": "hirota_bridge",
@@ -17,7 +17,7 @@
       "best_validation_loss": 0.006866501295007765,
       "best_epoch": 42,
       "training_seconds": 81.87245159999998,
-      "checkpoint": "C:\\Users\\Helo\\Desktop\\Paper_Project\\Conf\\HirotaBridge_Q1\\results\\pilot_v2\\checkpoints\\hirota_bridge_seed0.pt"
+      "checkpoint": "<LOCAL_PATH_SCRUBBED>"
     }
   ]
 }

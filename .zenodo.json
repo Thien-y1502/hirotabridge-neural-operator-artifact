@@ -6,12 +6,8 @@
   "license": "MIT",
   "version": "1.0.0",
   "keywords": [
-    "Hirota equation",
-    "Korteweg-de Vries equation",
-    "neural operator",
-    "integrable systems",
-    "support-aware learning",
-    "reproducibility"
+    "reproducibility",
+    "scientific-computing"
   ],
   "creators": [
     {

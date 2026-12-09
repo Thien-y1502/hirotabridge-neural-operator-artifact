@@ -13,6 +13,13 @@ Reproducibility code, R2-reconciled T4_v1 baselines, 5-seed N=256 GPU confirmati
 - `SHA256SUMS.txt` — Cryptographic integrity manifest for all archived files.
 - `CITATION.cff` & `.zenodo.json` — Structured citation and Zenodo archival metadata.
 
+## Oversize File Exclusions (>= 20 MiB GitHub Cap)
+
+The following raw artifact files exceed the 20 MiB per-file public repository cap and are summarized via scripts/tables above:
+
+- `experiments/results/kdv_v2/data/train.npz (29.34 MiB)`
+- `experiments/results/t4_v2/data/train.npz (78.52 MiB)`
+
 ## License & Scope
 
 Released under the [MIT License](LICENSE). This repository contains strictly the standalone academic code, benchmark data, and figure-generation pipelines required to reproduce the published manuscript results.
