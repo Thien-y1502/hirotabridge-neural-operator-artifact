@@ -2,20 +2,20 @@
   "stem": "fig5",
   "preset": "elsevier_cassc",
   "style_version": "V2_LaTeX_Serif_Ortho",
-  "generated_utc": "2026-12-08T20:05:18.637179+00:00",
+  "generated_utc": "2026-12-09T03:16:46.559265+00:00",
   "dpi_png": 600,
   "outputs": {
     "pdf": {
       "file": "fig5.pdf",
-      "sha256": "cef795e896ebd58aae120eb103fb5367f45d58e66c5cc1e925c716ef0943cc0d"
+      "sha256": "c3d3d80b0a2813e4067a7c1f3e6cee535c1346bf2ddfba8a009664766ca7fc50"
     },
     "svg": {
       "file": "fig5.svg",
-      "sha256": "e19df36f8832ebda772a462949da230981dd61b3401f9133b371d019eae8f1c6"
+      "sha256": "289b7203c4dcffc46cda046a85c9e3dbc9cc9401ca17c15f06b6bcb8989f11b3"
     },
     "png": {
       "file": "fig5.png",
-      "sha256": "7a1559d4574b98567cb0d69c2e0d533daa755bc6c884b07adcc3915db08847e4"
+      "sha256": "255065026f6f7c4b563220b631980490548a5f93af0456451efe5fd7a003b920"
     }
   },
   "source_csvs": [
@@ -24,5 +24,5 @@
       "sha256": "39d920d5e4ad0eece8bb009676ae5468da30eab262088ee274e01d4c8d8b8317"
     }
   ],
-  "notes": "Mechanism ablations and multi-diagnostic profile"
+  "notes": "Mechanism ablations and multi-diagnostic profile with external top legends."
 }

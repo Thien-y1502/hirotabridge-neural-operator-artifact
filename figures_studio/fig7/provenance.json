@@ -2,20 +2,20 @@
   "stem": "fig7",
   "preset": "elsevier_cassc",
   "style_version": "V2_LaTeX_Serif_Ortho",
-  "generated_utc": "2026-12-08T20:05:26.561444+00:00",
+  "generated_utc": "2026-12-09T03:16:49.711991+00:00",
   "dpi_png": 600,
   "outputs": {
     "pdf": {
       "file": "fig7.pdf",
-      "sha256": "7eabc7bcca9ce980b13e877531ec5c412a6ead542d1ff7c3bc4afa99fb582ff0"
+      "sha256": "33d04f8612aadfed1dae7833f98d747d6f7d3c22c276a6541510562717d3ecb7"
     },
     "svg": {
       "file": "fig7.svg",
-      "sha256": "a0d4e3fe04e7a8a0db058f5a0c3cf4b49e56138fb2b35882b6a6a79db7b7601f"
+      "sha256": "7c0b7f798462c94b690d061f68a8fd6544d0ea611fdefcecbbc1ae58df8d7eaa"
     },
     "png": {
       "file": "fig7.png",
-      "sha256": "c681a94ba90ff6c02110b6d0be03154058a7489667b10f21d0064170bf056101"
+      "sha256": "3ab8b49d58c9237d95f64dba6792f890eafba0d42c4d5f3cdf43617db2957d1f"
     }
   },
   "source_csvs": [
@@ -24,5 +24,5 @@
       "sha256": "0d6f4d2090e8369465399900be90024b79f71b4b49a9c9fd6a7545554710b031"
     }
   ],
-  "notes": "5-seed N=256 GPU confirmation on T4_v2 Hirota-NLS and KdV_v2 Perturbed KdV"
+  "notes": "5-seed N=256 GPU confirmation on T4_v2 Hirota-NLS and KdV_v2 Perturbed KdV with shared external top legend."
 }

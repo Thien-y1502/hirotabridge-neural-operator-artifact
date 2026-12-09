@@ -2,20 +2,20 @@
   "stem": "fig2",
   "preset": "elsevier_cassc",
   "style_version": "V2_LaTeX_Serif_Ortho",
-  "generated_utc": "2026-12-08T20:05:07.809087+00:00",
+  "generated_utc": "2026-12-09T03:09:48.941878+00:00",
   "dpi_png": 600,
   "outputs": {
     "pdf": {
       "file": "fig2.pdf",
-      "sha256": "f1cbe43dfac24904b7511bb0b82025d24ee76672af2d323a1c93fbc3356bb067"
+      "sha256": "0f829ee6777ffa587c6d28d5da5ac1cbb610db897f0aa18dd094543790c5b427"
     },
     "svg": {
       "file": "fig2.svg",
-      "sha256": "ebda3900f56322c9e213487fa556c8944bbff1ab25ccbacf4cf97dc2bff99be3"
+      "sha256": "f04def6f7e8e892debf6ae83aa50742da31667863765037333639b5655097b59"
     },
     "png": {
       "file": "fig2.png",
-      "sha256": "7943dd8524b4726c45b63cf5f713c3ef427da4e65d0682babc10ab3010047941"
+      "sha256": "d932074df4141a7c41758e67525e0fd081117191cedee5369b3a868d92f5e3d5"
     }
   },
   "source_csvs": [
@@ -24,5 +24,5 @@
       "sha256": "b3f8eb1e57273a16dca492b53306649629a702c0723919fdbfa98e686cf32e99"
     }
   ],
-  "notes": "Numerical foundation and defect expansion scaling"
+  "notes": "Numerical foundation and defect expansion scaling with external top legends."
 }

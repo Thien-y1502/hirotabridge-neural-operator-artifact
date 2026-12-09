@@ -7,13 +7,14 @@ import matplotlib.pyplot as plt
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "_SHARED_Q1_STUDIO_V2"))
-from q1_figure_kit import OI, apply_style, style_axes, ortho_callout, export_figure
+from q1_figure_kit import OI, add_clean_lateral_callout, apply_style, style_axes, export_figure
 
 DIR = Path(__file__).resolve().parent
 ROOT = DIR.parents[1]
 T4 = ROOT / "reproducibility" / "T4_v1_RESULTS"
 EXP = ROOT / "experiments" / "results"
 OV_PDF = ROOT / "overleaf_package" / "fig5.pdf"
+
 
 def build_data():
     ab = pd.read_csv(T4 / "figure_data" / "ablation_effects.csv")
@@ -23,10 +24,12 @@ def build_data():
     )
     return ab, sec
 
+
 def main():
-    apply_style(preset="elsevier_cassc", base_font=10.2, title_font=10.8, tick_font=9.5, legend_font=9.0)
+    apply_style(preset="elsevier_cassc", base_font=10.0, title_font=10.6, tick_font=9.3, legend_font=8.8)
     ab, sec = build_data()
-    fig, (ax, ax2) = plt.subplots(1, 2, figsize=(7.9, 4.05), gridspec_kw={"width_ratios": [1.0, 1.15]}, constrained_layout=True)
+    fig, (ax, ax2) = plt.subplots(1, 2, figsize=(9.4, 4.95), gridspec_kw={"width_ratios": [1.0, 1.15]})
+    fig.subplots_adjust(wspace=0.30, top=0.69, bottom=0.16, left=0.135, right=0.985)
 
     comps = [
         ("HB_NoGate", "No Support Gate"),
@@ -47,18 +50,20 @@ def main():
     ax.set_yticklabels([c[1] for c in comps])
     ax.set_xlim(-0.215, 0.035)
     ax.set_xlabel(r"Paired diff.: Full HB $-$ Ablated ($<0$ favors HB)")
-    ax.set_title(r"(a) Mechanism Ablations (3 Seeds)")
+    ax.set_title(r"(a) Mechanism Ablations (3 Seeds)", pad=52)
     style_axes(ax, grid="major")
-    ax.legend(loc="lower left", fontsize=9.0)
+    ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.02), ncol=3, fontsize=8.6, frameon=True)
 
-    ortho_callout(
+    add_clean_lateral_callout(
         ax,
-        r"Compound rescue:" + "\n" + r"$-0.1607\;[-0.1966,\,-0.1332]$",
         xy=(-0.1607, 2.80),
-        xytext=(-0.122, 1.85),
+        xytext=(-0.205, 1.38),
+        text=r"Compound rescue:" + "\n" + r"$-0.1607\;[-0.1966,\,-0.1332]$",
         color=OI["green"],
-        mode="vh",
-        fontsize=9.0,
+        side="right",
+        shrinkB=5.5,
+        fontsize=8.5,
+        bold=False,
     )
 
     metrics = [
@@ -69,10 +74,10 @@ def main():
         ("endpoint_relative_Linf", r"$L^\infty$"),
     ]
     m_list = [
-        ("CenteredSensitivity", "Centered sens.", OI["green"], "D"),
-        ("IntegrableAnchor", "Anchor", OI["gold"], "^"),
-        ("ResidualFNO", "Residual-FNO", OI["orange"], "s"),
-        ("HirotaBridge", "HirotaBridge", OI["blue"], "o"),
+        ("CenteredSensitivity", "Sens.", OI["green"], "D"),
+        ("IntegrableAnchor", "Anch.", OI["gold"], "^"),
+        ("ResidualFNO", "ResFNO", OI["orange"], "s"),
+        ("HirotaBridge", "HB", OI["blue"], "o"),
     ]
     x_pos = np.arange(len(metrics))
     for mkey, mlab, col, mk in m_list:
@@ -83,17 +88,18 @@ def main():
         ax2.plot(x_pos, y_def, ls="-", marker=mk, color=col, lw=1.6, ms=5.2, label=f"{mlab} (Def.)")
         ax2.plot(x_pos, y_id, ls="--", marker=mk, mfc="white", color=col, lw=1.25, ms=4.8, label=f"{mlab} (ID)")
 
-    ax2.set_ylim(0.0, 0.56)
+    ax2.set_ylim(0.0, 0.42)
     ax2.set_xticks(x_pos)
     ax2.set_xticklabels([m[1] for m in metrics], rotation=15, ha="right")
     ax2.set_ylabel(r"Mean normalized error at $z = 2$")
-    ax2.set_title("(b) Multi-Diagnostic Error (ID vs. Defect)")
+    ax2.set_title("(b) Multi-Diagnostic Error (ID vs. Defect)", pad=52)
     style_axes(ax2, grid="major")
-    ax2.legend(loc="upper left", ncol=2, fontsize=9.0, columnspacing=0.60, handletextpad=0.30)
+    ax2.legend(loc="lower center", bbox_to_anchor=(0.5, 1.02), ncol=3, fontsize=8.5, columnspacing=0.60, handletextpad=0.30, frameon=True)
 
     export_figure(fig, DIR, "fig5", overleaf_pdf=OV_PDF,
                   source_csvs=[DIR / "plot_data.csv"], preset="elsevier_cassc", dpi=600,
-                  notes="Mechanism ablations and multi-diagnostic profile")
+                  notes="Mechanism ablations and multi-diagnostic profile with external top legends.")
+
 
 if __name__ == "__main__":
     main()

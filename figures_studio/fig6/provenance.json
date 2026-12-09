@@ -2,20 +2,20 @@
   "stem": "fig6",
   "preset": "elsevier_cassc",
   "style_version": "V2_LaTeX_Serif_Ortho",
-  "generated_utc": "2026-12-08T20:05:22.951336+00:00",
+  "generated_utc": "2026-12-09T03:06:31.831176+00:00",
   "dpi_png": 600,
   "outputs": {
     "pdf": {
       "file": "fig6.pdf",
-      "sha256": "e3c8748cfdc6d68d6c38d76202aff11bb1c6faa22e30e7eb72872bc75834bd77"
+      "sha256": "3b8e57bc9c3cc32167e98222f19e4d7248ce13cd609f79d172d29c4dc7a6d109"
     },
     "svg": {
       "file": "fig6.svg",
-      "sha256": "da66446eca290aca45efd62a6b364fa9f48ac8e086aa37c4b5ee0ea654234ad6"
+      "sha256": "e324e26ccab25375188fa3668073ecc659d821431dbd989fd29e2ea87f85c148"
     },
     "png": {
       "file": "fig6.png",
-      "sha256": "8f3a3d7582c1514267235f289d04619aef1c771ac12f076c773df3e0455d41b8"
+      "sha256": "f1efb38d84ca28a78806e86e21d51f6a34b0cfc970cdf532726b444027e2be33"
     }
   },
   "source_csvs": [
@@ -24,5 +24,5 @@
       "sha256": "53eb521881c02123d7362fb65cf44ce2ed63232d7c765626c44459a05afae575"
     }
   ],
-  "notes": "Accuracy-cost Pareto and batch amortization on T4 profile"
+  "notes": "Accuracy-cost Pareto and batch amortization on T4 profile with external legend."
 }

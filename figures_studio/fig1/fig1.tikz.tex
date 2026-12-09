@@ -30,9 +30,9 @@
   line join=round,
   oarr/.style={->, line width=1.15pt, rounded corners=3pt},
   darr/.style={->, dashed, line width=1.10pt, rounded corners=3pt},
-  lblpill/.style={
+  lblplain/.style={
     font=\rmfamily\fontsize{8.8}{10.2}\selectfont\bfseries,
-    fill=white, inner sep=2.5pt, rounded corners=1.5pt, align=center
+    inner sep=1.5pt, align=center
   },
   box/.style={
     draw=#1, fill=#1Bg, line width=1.05pt, rounded corners=3.5pt,
@@ -106,7 +106,7 @@
 \draw[line width=1.15pt, oiGreen] (anchor.east) -| (sumNode);
 \draw[line width=1.15pt, oiBlue] (fno.east) -| (sumNode);
 \draw[oarr, oiOrange] (sumNode) -- (pred.west)
-  node[midway, lblpill, text=oiOrange] {$+$};
+  node[midway, above=2.5pt, lblplain, text=oiOrange] {$+$};
 
 % Layer 1 title & Layer 2 title
 \node[hdr, text=oiBlue] (L1title) at ($(inputs.north west) + (0, 0.48cm)$)
@@ -179,10 +179,10 @@
 % Orthogonal Layer 3 -> pred.south (ZERO text crossings!)
 \coordinate (gapY) at ($(L2box.south)!0.5!(L3box.north)$);
 \draw[oarr, oiGreen] (adaptgate.north) -- (adaptgate.north |- gapY) -| ($(pred.south) + (-1.45cm, 0)$)
-  node[pos=0.68, lblpill, text=oiGreen] {$\gamma \in (0,1]$};
+  node[pos=0.68, above=2.5pt, lblplain, text=oiGreen] {$\gamma \in (0,1]$};
 
 \draw[darr, oiSlate] (trainonly.north) -- (trainonly.north |- pred.south)
-  node[midway, lblpill, text=oiSlate] {offline only};
+  node[midway, right=3pt, lblplain, text=oiSlate] {offline only};
 
 \end{tikzpicture}
 \end{document}

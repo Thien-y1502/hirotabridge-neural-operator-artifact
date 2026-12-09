@@ -15,6 +15,7 @@ ROOT = DIR.parents[1]
 RAW = ROOT / "reproducibility" / "HirotaBridge_Q1" / "results" / "raw"
 OV_PDF = ROOT / "overleaf_package" / "fig2.pdf"
 
+
 def build_data():
     step = pd.read_csv(RAW / "solver_step_convergence.csv")
     grid = pd.read_csv(RAW / "solver_grid_convergence.csv")
@@ -30,46 +31,49 @@ def build_data():
     ], ignore_index=True).to_csv(DIR / "plot_data.csv", index=False)
     return step, grid, def_sum
 
+
 def format_log_ticks(ax, ticks, labels):
     ax.set_xticks(ticks)
     ax.set_xticklabels(labels)
     ax.xaxis.set_minor_formatter(mticker.NullFormatter())
 
+
 def main():
-    apply_style(preset="elsevier_cassc", base_font=10.2, title_font=10.8, tick_font=9.5, legend_font=9.0)
+    apply_style(preset="elsevier_cassc", base_font=10.0, title_font=10.6, tick_font=9.3, legend_font=8.8)
     step, grid, def_sum = build_data()
-    fig, axes = plt.subplots(2, 2, figsize=(7.6, 5.6), constrained_layout=True)
+    fig, axes = plt.subplots(2, 2, figsize=(9.0, 7.85))
+    fig.subplots_adjust(hspace=0.88, wspace=0.28, top=0.90, bottom=0.08, left=0.095, right=0.98)
 
     # (a) Step convergence
     ax = axes[0, 0]
     ax.loglog(step["dz"], step["relative_l2"], "o-", color=OI["blue"], ms=5.5, label=r"ETDRK4 ($N = 2048$)")
     ref = step["relative_l2"].iloc[0] * (step["dz"] / step["dz"].iloc[0]) ** 4
-    ax.loglog(step["dz"], ref, "--", color=OI["orange"], label=r"Fourth-order slope ($4.00$)")
+    ax.loglog(step["dz"], ref, "--", color=OI["orange"], label=r"Order-4 ref.")
     format_log_ticks(ax, [0.0025, 0.005, 0.01, 0.02, 0.04], ["0.0025", "0.005", "0.01", "0.02", "0.04"])
     ax.set_xlabel(r"Propagation step $\Delta z$")
     ax.set_ylabel(r"Relative complex-field $L^2$ error")
-    ax.set_title(r"(a) Step Convergence (slope $= 3.99$)")
+    ax.set_title(r"(a) Step Convergence (slope $= 3.99$)", pad=28)
     style_axes(ax, grid="both")
-    ax.legend(loc="upper left", fontsize=9.0)
+    ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.02), ncol=2, frameon=True, fontsize=8.8)
 
     # (b) Grid convergence
     ax = axes[0, 1]
-    ax.semilogy(grid["n"], grid["relative_l2"], "s-", color=OI["green"], ms=5.5, label=r"ETDRK4 ($\Delta z = 0.005$)")
-    ax.axvline(256, color=OI["slate"], ls=":", lw=1.4, label=r"Production grid $N = 256$")
+    ax.semilogy(grid["n"], grid["relative_l2"], "s-", color=OI["green"], ms=5.5, label=r"ETDRK4 ($\Delta z=0.005$)")
+    ax.axvline(256, color=OI["slate"], ls=":", lw=1.4, label=r"Prod. grid $N=256$")
     ax.set_xscale("log", base=2)
     format_log_ticks(ax, [128, 256, 512, 1024, 2048], ["128", "256", "512", "1024", "2048"])
     ax.set_xlabel(r"Temporal Fourier points $N$")
     ax.set_ylabel(r"Relative complex-field $L^2$ error")
-    ax.set_title(r"(b) Spectral Grid Resolution Check")
+    ax.set_title(r"(b) Spectral Grid Resolution Check", pad=28)
     style_axes(ax, grid="both")
-    ax.legend(loc="upper right", fontsize=9.0)
+    ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.02), ncol=2, frameon=True, fontsize=8.8)
 
     # (c) & (d) Defect scaling
     styles = {
-        ("smooth_periodic", "raman"): (OI["blue"], "o-", r"Raman, tapered ($1.00 / 2.00$)"),
-        ("smooth_periodic", "fourth_order_dispersion"): (OI["green"], "s-", r"$q_{tttt}$, tapered ($1.00 / 1.97$)"),
-        ("untapered_negative_control", "raman"): (OI["gold"], "^--", r"Raman, untapered ($1.00 / 2.00$)"),
-        ("untapered_negative_control", "fourth_order_dispersion"): (OI["orange"], "D:", r"$q_{tttt}$, untapered ($1.00 / 0.59$)"),
+        ("smooth_periodic", "raman"): (OI["blue"], "o-", r"Raman, tap. ($1.00/2.00$)"),
+        ("smooth_periodic", "fourth_order_dispersion"): (OI["green"], "s-", r"$q_{tttt}$, tap. ($1.00/1.97$)"),
+        ("untapered_negative_control", "raman"): (OI["gold"], "^--", r"Raman, untap. ($1.00/2.00$)"),
+        ("untapered_negative_control", "fourth_order_dispersion"): (OI["orange"], "D:", r"$q_{tttt}$, untap. ($1.00/0.59$)"),
     }
     for (bc, dfname), grp in def_sum.groupby(["boundary_condition", "defect"]):
         col, fmt, lab = styles[(bc, dfname)]
@@ -77,11 +81,11 @@ def main():
         axes[1, 1].loglog(grp["lambda"], grp["even_mean"], fmt, color=col, ms=5.0, label=lab)
 
     lam_ref = np.array([0.025, 0.40])
-    axes[1, 0].loglog(lam_ref, 0.14 * lam_ref, "--", color=OI["slate"], lw=1.2, label=r"Slope $1$ reference")
-    axes[1, 1].loglog(lam_ref, 0.06 * lam_ref ** 2, "--", color=OI["slate"], lw=1.2, label=r"Slope $2$ reference")
+    axes[1, 0].loglog(lam_ref, 0.14 * lam_ref, "--", color=OI["slate"], lw=1.2, label=r"Slope $1$ ref.")
+    axes[1, 1].loglog(lam_ref, 0.06 * lam_ref ** 2, "--", color=OI["slate"], lw=1.2, label=r"Slope $2$ ref.")
 
-    axes[1, 0].set_title(r"(c) Odd First-Order Scaling")
-    axes[1, 1].set_title(r"(d) Even Quadratic Remainder")
+    axes[1, 0].set_title(r"(c) Odd First-Order Scaling", pad=52)
+    axes[1, 1].set_title(r"(d) Even Quadratic Remainder", pad=52)
     axes[1, 0].set_ylim(5e-5, 1.5e-1)
     axes[1, 1].set_ylim(7e-8, 1.2e-1)
     for ax in (axes[1, 0], axes[1, 1]):
@@ -89,12 +93,13 @@ def main():
         ax.set_xlabel(r"Normalized defect amplitude $\lambda$")
         ax.set_ylabel(r"Relative complex-field $L^2$")
         style_axes(ax, grid="both")
-    axes[1, 0].legend(loc="lower right", fontsize=9.0)
-    axes[1, 1].legend(loc="upper left", fontsize=9.0)
+    axes[1, 0].legend(loc="lower center", bbox_to_anchor=(0.5, 1.02), ncol=2, frameon=True, columnspacing=0.6, fontsize=8.6)
+    axes[1, 1].legend(loc="lower center", bbox_to_anchor=(0.5, 1.02), ncol=2, frameon=True, columnspacing=0.6, fontsize=8.6)
 
     export_figure(fig, DIR, "fig2", overleaf_pdf=OV_PDF,
                   source_csvs=[DIR / "plot_data.csv"], preset="elsevier_cassc", dpi=600,
-                  notes="Numerical foundation and defect expansion scaling")
+                  notes="Numerical foundation and defect expansion scaling with external top legends.")
+
 
 if __name__ == "__main__":
     main()
