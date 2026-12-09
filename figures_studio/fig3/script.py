@@ -7,7 +7,7 @@ import matplotlib.pyplot as plt
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "_SHARED_Q1_STUDIO_V2"))
-from q1_figure_kit import OI, add_clean_lateral_callout, apply_style, style_axes, export_figure
+from q1_figure_kit import OI, add_clean_lateral_callout, apply_style, place_panel_top_legend, style_axes, export_figure
 
 DIR = Path(__file__).resolve().parent
 ROOT = DIR.parents[1]
@@ -38,8 +38,8 @@ def main():
         ("DeepONet", "DeepONet", OI["slate"], "X"),
     ]
 
-    fig, (ax, ax2) = plt.subplots(1, 2, figsize=(9.4, 4.95), gridspec_kw={"width_ratios": [1.0, 1.15]})
-    fig.subplots_adjust(wspace=0.33, top=0.70, bottom=0.16, left=0.075, right=0.985)
+    fig, (ax, ax2) = plt.subplots(1, 2, figsize=(8.15, 4.45), gridspec_kw={"width_ratios": [1.0, 1.15]})
+    fig.subplots_adjust(wspace=0.32, top=0.72, bottom=0.17, left=0.085, right=0.985)
 
     x_base = np.arange(len(regimes))
     offsets = np.linspace(-0.28, 0.28, len(methods))
@@ -54,9 +54,9 @@ def main():
     ax.set_xticks(x_base)
     ax.set_xticklabels(regimes, rotation=18, ha="right")
     ax.set_ylabel(r"Endpoint relative $L^2$ error ($z = 2$)")
-    ax.set_title(r"(a) Regime Endpoint Error (95% CI)", pad=52)
+    ax.set_title(r"(a) Regime Endpoint Error (95% CI)")
     style_axes(ax, grid="major")
-    ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.02), ncol=3, fontsize=8.6, columnspacing=0.65, handletextpad=0.30, frameon=True)
+    place_panel_top_legend(ax, ncol=4, fontsize=8.5, pad=6.0, columnspacing=0.48, handletextpad=0.25)
 
     comps = [
         ("CenteredSensitivity", "vs Centered sens.", OI["green"], "D"),
@@ -76,24 +76,24 @@ def main():
 
     ax2.axvline(0.0, color=OI["black"], ls="--", lw=1.15)
     ax2.set_xscale("symlog", linthresh=0.12)
-    ax2.set_xlim(-1.55, 2.80)
+    ax2.set_xlim(-1.55, 3.20)
     ax2.set_ylim(-0.60, 5.65)
     ax2.set_yticks(y_pos)
     ax2.set_yticklabels(regimes)
-    ax2.set_xlabel(r"Paired diff.: HB $-$ Comp. ($< 0$ favors HB)")
-    ax2.set_title(r"(b) Paired Bootstrap Contrasts (95% CI)", pad=52)
+    ax2.set_xlabel(r"Paired diff.: HB $-$ Comp. (<0 favors HB)")
+    ax2.set_title(r"(b) Paired Bootstrap Contrasts (95% CI)")
     style_axes(ax2, grid="major")
-    ax2.legend(loc="lower center", bbox_to_anchor=(0.5, 1.02), ncol=3, fontsize=8.6, columnspacing=0.65, handletextpad=0.30, frameon=True)
+    place_panel_top_legend(ax2, ncol=3, fontsize=8.5, pad=6.0, columnspacing=0.50, handletextpad=0.25)
 
     add_clean_lateral_callout(
         ax2,
         xy=(0.0523, 1.0),
-        xytext=(0.58, 2.35),
+        xytext=(0.24, 2.35),
         text=r"Defect OOD reversal:" + "\n" + r"$+0.0523\;[0.0108,\,0.0928]$",
         color=OI["orange"],
         side="right",
         shrinkB=5.5,
-        fontsize=8.8,
+        fontsize=8.6,
         bold=False,
     )
 

@@ -4,6 +4,7 @@ import sys
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
+import matplotlib.ticker as mticker
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "_SHARED_Q1_STUDIO_V2"))
@@ -35,7 +36,7 @@ def build_data():
 def main():
     apply_style(preset="elsevier_cassc", base_font=10.0, title_font=10.2, tick_font=9.2, legend_font=9.0)
     id_d, df_d = build_data()
-    fig, axes = plt.subplots(2, 4, figsize=(8.2, 4.35), sharex=True, sharey=True, constrained_layout=True)
+    fig, axes = plt.subplots(2, 4, figsize=(8.0, 4.25), sharex=True, sharey=True, constrained_layout=True)
     datasets = [
         (rf"ID ($\#{int(id_d['trajectory_id'])}$)", id_d),
         (rf"Defect OOD ($\#{int(df_d['trajectory_id'])}$)", df_d),
@@ -51,10 +52,20 @@ def main():
         vmax_err = max(float(err_hb.max()), float(err_rf.max()), float(err_fn.max()))
 
         im0 = axes[r_idx, 0].imshow(ref_int, extent=ext, origin="lower", aspect="auto", cmap="cividis")
-        axes[r_idx, 0].set_title(rf"{r_label}" + "\n" + r"Reference $|q|^2$")
+        if r_idx == 0:
+            axes[r_idx, 0].set_title(r"Reference $|q|^2$")
         axes[r_idx, 0].axhline(1.0, color="#FFFFFF", ls="--", lw=1.15)
+        axes[r_idx, 0].text(-9.2, 1.07, r"$z=1$", color="#FFFFFF", fontsize=8.5, fontweight="bold")
+        axes[r_idx, 0].text(
+            -0.38, 0.50, r_label,
+            transform=axes[r_idx, 0].transAxes,
+            rotation=90, va="center", ha="center",
+            fontsize=9.8, fontweight="bold", color="#111827",
+        )
         c0 = fig.colorbar(im0, ax=axes[r_idx, 0], fraction=0.055, pad=0.03)
-        c0.ax.tick_params(labelsize=9.0)
+        c0.set_label(r"$|q|^2$", fontsize=9.2)
+        c0.ax.yaxis.set_major_formatter(mticker.FormatStrFormatter("%.2f"))
+        c0.ax.tick_params(labelsize=8.8)
 
         panels = [
             (1, err_hb, "HirotaBridge", "HirotaBridge"),
@@ -65,11 +76,15 @@ def main():
             im = axes[r_idx, c_idx].imshow(mat, extent=ext, origin="lower", aspect="auto", cmap="magma", vmin=0.0, vmax=vmax_err)
             axes[r_idx, c_idx].axhline(1.0, color="#FFFFFF", ls="--", lw=1.15)
             ep_l2 = float(np.linalg.norm(d[key][-1] - d["reference"][-1]) / np.linalg.norm(d["reference"][-1]))
-            axes[r_idx, c_idx].set_title(rf"{title}" + "\n" + rf"($L^2 = {ep_l2:.3f}$)")
+            if r_idx == 0:
+                axes[r_idx, c_idx].set_title(rf"{title}" + "\n" + rf"($L^2 = {ep_l2:.3f}$)")
+            else:
+                axes[r_idx, c_idx].set_title(rf"($L^2 = {ep_l2:.3f}$)")
             if c_idx == 3:
                 c1 = fig.colorbar(im, ax=axes[r_idx, 3], fraction=0.055, pad=0.03)
-                c1.set_label(r"$|\widehat{q} - q|$", fontsize=9.5)
-                c1.ax.tick_params(labelsize=9.0)
+                c1.set_label(r"$|\widehat{q} - q|$", fontsize=9.2)
+                c1.ax.yaxis.set_major_formatter(mticker.FormatStrFormatter("%.2f"))
+                c1.ax.tick_params(labelsize=8.8)
 
     for ax in axes[:, 0]:
         ax.set_ylabel(r"Distance $z$")

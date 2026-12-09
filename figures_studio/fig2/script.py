@@ -8,7 +8,7 @@ import matplotlib.ticker as mticker
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "_SHARED_Q1_STUDIO_V2"))
-from q1_figure_kit import OI, apply_style, style_axes, export_figure
+from q1_figure_kit import OI, apply_style, place_panel_top_legend, style_axes, export_figure
 
 DIR = Path(__file__).resolve().parent
 ROOT = DIR.parents[1]
@@ -41,8 +41,8 @@ def format_log_ticks(ax, ticks, labels):
 def main():
     apply_style(preset="elsevier_cassc", base_font=10.0, title_font=10.6, tick_font=9.3, legend_font=8.8)
     step, grid, def_sum = build_data()
-    fig, axes = plt.subplots(2, 2, figsize=(9.0, 7.85))
-    fig.subplots_adjust(hspace=0.88, wspace=0.28, top=0.90, bottom=0.08, left=0.095, right=0.98)
+    fig, axes = plt.subplots(2, 2, figsize=(8.0, 6.85))
+    fig.subplots_adjust(hspace=0.78, wspace=0.28, top=0.90, bottom=0.08, left=0.10, right=0.98)
 
     # (a) Step convergence
     ax = axes[0, 0]
@@ -52,9 +52,9 @@ def main():
     format_log_ticks(ax, [0.0025, 0.005, 0.01, 0.02, 0.04], ["0.0025", "0.005", "0.01", "0.02", "0.04"])
     ax.set_xlabel(r"Propagation step $\Delta z$")
     ax.set_ylabel(r"Relative complex-field $L^2$ error")
-    ax.set_title(r"(a) Step Convergence (slope $= 3.99$)", pad=28)
+    ax.set_title(r"(a) Step Convergence ($\mathrm{slope}=3.99$)")
     style_axes(ax, grid="both")
-    ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.02), ncol=2, frameon=True, fontsize=8.8)
+    place_panel_top_legend(ax, ncol=2, fontsize=8.6, pad=5.0)
 
     # (b) Grid convergence
     ax = axes[0, 1]
@@ -64,9 +64,9 @@ def main():
     format_log_ticks(ax, [128, 256, 512, 1024, 2048], ["128", "256", "512", "1024", "2048"])
     ax.set_xlabel(r"Temporal Fourier points $N$")
     ax.set_ylabel(r"Relative complex-field $L^2$ error")
-    ax.set_title(r"(b) Spectral Grid Resolution Check", pad=28)
+    ax.set_title(r"(b) Spectral Grid Resolution Check")
     style_axes(ax, grid="both")
-    ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.02), ncol=2, frameon=True, fontsize=8.8)
+    place_panel_top_legend(ax, ncol=2, fontsize=8.6, pad=5.0)
 
     # (c) & (d) Defect scaling
     styles = {
@@ -84,17 +84,31 @@ def main():
     axes[1, 0].loglog(lam_ref, 0.14 * lam_ref, "--", color=OI["slate"], lw=1.2, label=r"Slope $1$ ref.")
     axes[1, 1].loglog(lam_ref, 0.06 * lam_ref ** 2, "--", color=OI["slate"], lw=1.2, label=r"Slope $2$ ref.")
 
-    axes[1, 0].set_title(r"(c) Odd First-Order Scaling", pad=52)
-    axes[1, 1].set_title(r"(d) Even Quadratic Remainder", pad=52)
+    axes[1, 0].set_title(r"(c) Odd First-Order Scaling")
+    axes[1, 1].set_title(r"(d) Even Quadratic Remainder")
     axes[1, 0].set_ylim(5e-5, 1.5e-1)
     axes[1, 1].set_ylim(7e-8, 1.2e-1)
     for ax in (axes[1, 0], axes[1, 1]):
         format_log_ticks(ax, [0.025, 0.05, 0.1, 0.2, 0.4], ["0.025", "0.05", "0.10", "0.20", "0.40"])
         ax.set_xlabel(r"Normalized defect amplitude $\lambda$")
-        ax.set_ylabel(r"Relative complex-field $L^2$")
+        ax.set_ylabel(r"Relative complex-field $L^2$ norm")
         style_axes(ax, grid="both")
-    axes[1, 0].legend(loc="lower center", bbox_to_anchor=(0.5, 1.02), ncol=2, frameon=True, columnspacing=0.6, fontsize=8.6)
-    axes[1, 1].legend(loc="lower center", bbox_to_anchor=(0.5, 1.02), ncol=2, frameon=True, columnspacing=0.6, fontsize=8.6)
+    # Lift the 4 shared perturbation curves into a compact 1-row shared legend between (c) and (d),
+    # keeping only slope refs locally above each panel
+    hc_all, lc_all = axes[1, 0].get_legend_handles_labels()
+    hd_all, ld_all = axes[1, 1].get_legend_handles_labels()
+    place_panel_top_legend(axes[1, 0], handles=[hc_all[-1]], labels=[lc_all[-1]], ncol=1, fontsize=8.6, pad=5.0)
+    place_panel_top_legend(axes[1, 1], handles=[hd_all[-1]], labels=[ld_all[-1]], ncol=1, fontsize=8.6, pad=5.0)
+    fig.legend(
+        hc_all[:-1], lc_all[:-1],
+        loc="lower center",
+        bbox_to_anchor=(0.54, 0.455),
+        ncol=2,
+        fontsize=8.5,
+        columnspacing=0.9,
+        handlelength=1.8,
+        frameon=True,
+    )
 
     export_figure(fig, DIR, "fig2", overleaf_pdf=OV_PDF,
                   source_csvs=[DIR / "plot_data.csv"], preset="elsevier_cassc", dpi=600,

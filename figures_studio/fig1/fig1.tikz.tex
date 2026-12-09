@@ -50,21 +50,21 @@
 % =====================================================================
 % LAYER 1 (LEFT COLUMN): PROBLEM INPUTS & NEAR-INTEGRABLE STRUCTURE
 % =====================================================================
-\node[box=oiBlue, text width=5.45cm, minimum height=2.15cm] (inputs) at (0, 0) {
+\node[box=oiBlue, text width=4.85cm, minimum height=2.10cm] (inputs) at (0, 0) {
   \btitle{Query State \& Horizon Split}\\[3pt]
   Initial state $q_0(t)$ or $u_0(x)$;\; $(\alpha,\beta)$\\
   Train horizon: $0 \le z, t \le 1.0$\\
   Confirmed eval: $1.0 < z, t \le 2.0$
 };
 
-\node[box=oiSlate, text width=5.45cm, minimum height=2.25cm, below=0.72cm of inputs] (defects) {
+\node[box=oiSlate, text width=4.85cm, minimum height=2.15cm, below=0.68cm of inputs] (defects) {
   \btitle{Normalized Defect Coordinates}\\[3pt]
   $\varepsilon_k = \delta_k / c_k$;\; Hirota-NLS: $(a,\, r,\, d_4)$\\
   Perturbed KdV: $(\varepsilon_1,\, \varepsilon_2,\, \varepsilon_3)$\\
   Flow $\mathcal{H}(q) + \sum_{k=1}^{3} \delta_k \mathcal{P}_k(q)$
 };
 
-\node[box=oiGold, text width=5.45cm, minimum height=2.45cm, below=0.72cm of defects] (tau) {
+\node[box=oiGold, text width=4.85cm, minimum height=2.35cm, below=0.68cm of defects] (tau) {
   \btitle{Periodic Bilinear Tau \& Source Jet}\\[3pt]
   Poisson lift: $\sigma_{tt} = |q|^2 - \mu$,\; $\int \sigma\,\mathrm{d}t = 0$\\
   Bounded channels: $(\tanh\mu,\,\tanh\frac{\sigma}{4},\,\tanh\frac{\sigma_t}{2})$\\
@@ -77,23 +77,23 @@
 % =====================================================================
 % LAYER 2 (TOP RIGHT): SOLVER-ANCHORED OPERATOR PIPELINE
 % =====================================================================
-\coordinate (Rleft) at ($(inputs.east) + (1.60cm, 0)$);
+\coordinate (Rleft) at ($(inputs.east) + (1.85cm, 0)$);
 
-\node[box=oiGreen, text width=5.55cm, minimum height=1.88cm, anchor=north west] (anchor)
-  at ($(Rleft |- inputs.north) + (0.25cm, -0.05cm)$) {
+\node[box=oiGreen, text width=5.00cm, minimum height=1.88cm, anchor=west] (anchor)
+  at (Rleft |- inputs.center) {
   \btitle{Audited Integrable Anchor $\Phi_z^{[m]}$}\\[3pt]
   Symmetric Strang--RK4 ($m_N \ge 64$ substeps)\\
   Per-sample step-doubling fallback (zero drift)
 };
 
-\node[box=oiBlue, text width=5.55cm, minimum height=1.98cm, below=0.62cm of anchor] (fno) {
+\node[box=oiBlue, text width=5.00cm, minimum height=1.95cm, below=0.62cm of anchor] (fno) {
   \btitle{Source-Consistent Spectral Branch}\\[3pt]
   $4$-block 1D FNO ($28$ modes, width $40$)\\
   $\widehat{\rho}_{\theta,k} = z c_k \mathcal{P}_k(q_0) + z^2 \mathcal{C}_{\theta,k}(\cdot,z)$
 };
 
-\node[box=oiOrange, text width=5.95cm, minimum height=2.25cm, anchor=west] (pred)
-  at ($(anchor.east)!0.5!(fno.east) + (1.45cm, 0)$) {
+\node[box=oiOrange, text width=5.20cm, minimum height=2.25cm, anchor=west] (pred)
+  at ($(anchor.east)!0.5!(fno.east) + (1.05cm, 0)$) {
   \btitle{Gated Operator Output}\\[4pt]
   $\widehat{q}_{\bm{\varepsilon}}(z) = \Phi_z^{[m]}(q_0) + \gamma \sum_{k=1}^{3} \varepsilon_k \widehat{\rho}_{\theta,k}$\\[4pt]
   Beats full-map FNO/DeepONet at $z=2$;\\
@@ -101,7 +101,7 @@
 };
 
 % Strictly orthogonal summation bus from anchor & fno into pred
-\coordinate (sumBusX) at ($(anchor.east) + (0.72cm, 0)$);
+\coordinate (sumBusX) at ($(anchor.east) + (0.52cm, 0)$);
 \coordinate (sumNode) at ($(sumBusX |- pred.west)$);
 \draw[line width=1.15pt, oiGreen] (anchor.east) -| (sumNode);
 \draw[line width=1.15pt, oiBlue] (fno.east) -| (sumNode);
@@ -125,7 +125,7 @@
 % =====================================================================
 \coordinate (L3topY) at ($(L2box.south) + (0, -0.82cm)$);
 
-\node[box=oiPurple, text width=3.85cm, minimum height=2.82cm, anchor=north west] (basegate)
+\node[box=oiPurple, text width=3.20cm, minimum height=2.82cm, anchor=north west] (basegate)
   at ($(anchor.west |- L3topY) + (0, -0.58cm)$) {
   \btitle{Base-State Gate $\gamma_{\mathrm{base}}(x)$}\\[4pt]
   $6$ integrable features only\\
@@ -133,8 +133,8 @@
   {\bfseries Blind to pure defect shifts}
 };
 
-\node[box=oiGreen, text width=4.00cm, minimum height=2.82cm, anchor=north west] (adaptgate)
-  at ($(basegate.north east) + (0.40cm, 0)$) {
+\node[box=oiGreen, text width=3.45cm, minimum height=2.82cm, anchor=north west] (adaptgate)
+  at ($(basegate.north east) + (0.32cm, 0)$) {
   \btitle{Adaptive Gate $\gamma_{\mathrm{adapt}}(x,\bm{\varepsilon})$}\\[4pt]
   $\gamma_{\mathrm{base}}(x)\,\gamma_{\mathrm{def}}(\bm{\varepsilon})$ ($0.5$--$99.5\%$ box)\\
   Hirota Defect: $0.562 \to 0.314$\\
@@ -142,12 +142,12 @@
 };
 
 % Flush right card aligned cleanly to pred.east and exact same 2.82cm height!
-\path let \p1=(adaptgate.east), \p2=(pred.east), \n1={\x2-\x1-0.40cm-13pt} in
+\path let \p1=(adaptgate.east), \p2=(pred.east), \n1={\x2-\x1-0.32cm-13pt} in
   node[box=oiSlate, dashed, text width=\n1, minimum height=2.82cm, anchor=north west] (trainonly)
-  at ($(adaptgate.north east) + (0.40cm, 0)$) {
+  at ($(adaptgate.north east) + (0.32cm, 0)$) {
   \btitle{Training-Only \& Validity Limit}\\[4pt]
   Tangents $\eta_k^{[h]}$ ($h=0.05$) blocked\\
-  Loss: $\mathcal{L}_q + 0.2\mathcal{L}_\eta + 0.02\mathcal{L}_M$\\
+  \mbox{Loss: $\mathcal{L}_q + 0.2\mathcal{L}_\eta + 0.02\mathcal{L}_M$}\\
   $O(\|\bm{\delta}\|_2^2)$ bound (Theorem~1)
 };
 
@@ -165,21 +165,22 @@
   \node[layerframe=oiBlue, fit=(L1title)(inputs)(defects)(tau)(L1NE)(L1SW)] (L1box) {};
 \end{scope}
 
-% Strictly orthogonal Layer 1 -> Layer 2/3 buses (ZERO diagonals, ZERO overlaps!)
-\coordinate (busInX)  at ($(L1box.east) + (0.35cm, 0)$);
-\coordinate (busDefX) at ($(L1box.east) + (0.58cm, 0)$);
-\coordinate (busTauX) at ($(L1box.east) + (0.81cm, 0)$);
-\coordinate (busBaseX) at ($(L1box.east) + (0.46cm, 0)$);
+% Strictly orthogonal Layer 1 -> Layer 2/3 buses (wide clean channel + >= 8mm lead-in stubs!)
+\coordinate (busInX)   at ($(L1box.east) + (0.30cm, 0)$);
+\coordinate (busBaseX) at ($(L1box.east) + (0.55cm, 0)$);
+\coordinate (busDefX)  at ($(L1box.east) + (0.80cm, 0)$);
+\coordinate (busTauX)  at ($(L1box.east) + (1.05cm, 0)$);
 
-\draw[oarr, oiBlue]  (inputs.east) -- (inputs.east -| busInX) |- (anchor.west);
-\draw[oarr, oiSlate] (defects.east) -- (defects.east -| busDefX) |- ($(fno.west) + (0, 0.25cm)$);
-\draw[oarr, oiGold]  ($(tau.east) + (0, 0.28cm)$) -- ($(tau.east -| busTauX) + (0, 0.28cm)$) |- ($(fno.west) + (0, -0.25cm)$);
-\draw[oarr, oiPurple] ($(tau.east) + (0, -0.30cm)$) -- ($(tau.east -| busBaseX) + (0, -0.30cm)$) |- (basegate.west);
+\draw[oarr, oiBlue]   (inputs.east) -- (anchor.west);
+\draw[oarr, oiSlate]  (defects.east) -- (defects.east -| busDefX) |- ($(fno.west) + (0, 0.35cm)$);
+\draw[oarr, oiGold]   ($(tau.east) + (0, 0.32cm)$) -- ($(tau.east -| busTauX) + (0, 0.32cm)$) |- ($(fno.west) + (0, -0.35cm)$);
+\draw[oarr, oiPurple] ($(tau.east) + (0, -0.32cm)$) -- ($(tau.east -| busBaseX) + (0, -0.32cm)$) |- (basegate.west);
 
-% Orthogonal Layer 3 -> pred.south (ZERO text crossings!)
+% Orthogonal Layer 3 -> pred.south (label strictly offset right, ZERO arrow crossing!)
 \coordinate (gapY) at ($(L2box.south)!0.5!(L3box.north)$);
-\draw[oarr, oiGreen] (adaptgate.north) -- (adaptgate.north |- gapY) -| ($(pred.south) + (-1.45cm, 0)$)
-  node[pos=0.68, above=2.5pt, lblplain, text=oiGreen] {$\gamma \in (0,1]$};
+\coordinate (gPort) at ($(pred.south) + (-1.20cm, 0)$);
+\draw[oarr, oiGreen] (adaptgate.north) -- (adaptgate.north |- gapY) -| (gPort);
+\node[lblplain, text=oiGreen, right=3pt] at ($(gPort) + (0, -0.44cm)$) {$\gamma \in (0,1]$};
 
 \draw[darr, oiSlate] (trainonly.north) -- (trainonly.north |- pred.south)
   node[midway, right=3pt, lblplain, text=oiSlate] {offline only};

@@ -1,4 +1,4 @@
-# Solver-Anchored Neural Operators for Near-Integrable Hirota and KdV Dynamics (HirotaBridge): Reproducibility Code, Benchmark Data, and Vector Figures (v1.0.0)
+# Solver-Anchored Neural Operators for Near-Integrable Hirota and KdV Dynamics (HirotaBridge)
 
 **Public Reproducibility Code, Benchmark Data, and Publication Figure Artifact (`v1.0.0`)**
 
