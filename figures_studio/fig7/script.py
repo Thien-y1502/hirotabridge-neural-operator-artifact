@@ -72,13 +72,14 @@ def main():
     add_clean_lateral_callout(
         ax1,
         xy=(-0.12, 0.1412),
-        xytext=(-0.32, 0.96),
+        xytext=(-0.38, 0.96),
         text=r"ID: ResFNO $0.141$" + "\n" + r"vs Adapt $0.180$",
         color=OI["orange"],
         side="right",
-        shrinkB=5.5,
+        shrinkB=6.5,
         fontsize=8.5,
         bold=False,
+        arrowprops=dict(arrowstyle="-|>", color=OI["orange"], lw=1.15, shrinkA=2.0, shrinkB=6.5, relpos=(0.20, 0.0)),
     )
 
     kdv_methods = [
@@ -89,14 +90,15 @@ def main():
         ("KdVBridge_NoGate", "No gate", OI["purple"], "v"),
     ]
     plot_panel(ax2, kdv, kdv_methods, regimes, r"(b) Perturbed KdV 2-Soliton ($N=256$, 5 seeds)", r"Endpoint relative $L^2$ error ($t = 2$)")
-    ax2.set_ylim(0.0, 1.62)
+    ax2.set_ylim(0.0, 1.82)
     add_clean_lateral_callout(
         ax2,
         xy=(4.0, 0.5424),
-        xytext=(3.75, 0.90),
+        xytext=(3.55, 1.54),
         text=r"Defect rescue:" + "\n" + r"$1.147 \to 0.542$ ($-0.605$)",
         color=OI["green"],
         side="left",
+        ha="center",
         shrinkB=5.5,
         fontsize=8.5,
         bold=False,
@@ -104,13 +106,15 @@ def main():
     add_clean_lateral_callout(
         ax2,
         xy=(-0.12, 0.2080),
-        xytext=(-0.32, 1.36),
+        xytext=(-0.40, 1.46),
         text=r"ResFNO wins ID ($0.208$)," + "\n" + r"Fam. ($0.282$), Def. ($0.495$)",
         color=OI["orange"],
         side="right",
-        shrinkB=5.5,
+        ha="left",
+        shrinkB=6.5,
         fontsize=8.5,
         bold=False,
+        arrowprops=dict(arrowstyle="-|>", color=OI["orange"], lw=1.15, shrinkA=2.0, shrinkB=6.5, relpos=(0.14, 0.0)),
     )
     place_top_legend(fig, handles=h1, labels=l1, ncol=5, fontsize=8.8)
 

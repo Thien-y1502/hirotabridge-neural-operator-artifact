@@ -33,13 +33,13 @@ def main():
 
     b1 = merged[merged["batch_size"] == 1].copy()
     styles = {
-        "CenteredSensitivity": ("Centered sens. (7 solves)", OI["green"], "D", (5600.0, 0.42), "left", "center"),
-        "IntegrableAnchor": ("Integrable anchor", OI["gold"], "^", (130.0, 0.14), "left", "right"),
-        "ResidualFNO": ("Residual-FNO", OI["orange"], "s", (130.0, 0.42), "left", "right"),
-        "HirotaBridge": ("HirotaBridge", OI["blue"], "o", (2900.0, 0.76), "right", "center"),
-        "FNO": ("FNO", OI["sky"], "v", (85.0, 0.65), "right", "left"),
-        "DerivativeFNO": ("Derivative-FNO", OI["purple"], "P", (95.0, 0.98), "right", "left"),
-        "DeepONet": ("DeepONet", OI["slate"], "X", (28.0, 1.24), "right", "left"),
+        "CenteredSensitivity": ("Centered sens. (7 solves)", OI["green"], "D", (9500.0, 0.36), "right", "center"),
+        "IntegrableAnchor": ("Integrable anchor", OI["gold"], "^", (130.0, 0.13), "left", "right"),
+        "ResidualFNO": ("Residual-FNO", OI["orange"], "s", (130.0, 0.40), "left", "right"),
+        "HirotaBridge": ("HirotaBridge", OI["blue"], "o", (4800.0, 1.12), "right", "center"),
+        "FNO": ("FNO", OI["sky"], "v", (78.0, 0.61), "right", "left"),
+        "DerivativeFNO": ("Derivative-FNO", OI["purple"], "P", (72.0, 0.96), "right", "left"),
+        "DeepONet": ("DeepONet", OI["slate"], "X", (22.0, 1.29), "right", "left"),
     }
     for _, row in b1.iterrows():
         m = row["method"]
@@ -61,7 +61,7 @@ def main():
         )
 
     ax.set_xscale("log")
-    ax.set_xlim(5.0, 32000.0)
+    ax.set_xlim(5.0, 75000.0)
     ax.set_ylim(0.0, 1.48)
     ax.set_xlabel(r"T4 Batch-1 time / traj. (ms, 11 saved $z$)")
     ax.set_ylabel(r"Mean OOD $L^2$ error (5 shifted regimes)")
