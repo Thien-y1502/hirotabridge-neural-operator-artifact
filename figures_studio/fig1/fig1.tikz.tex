@@ -77,7 +77,7 @@
 % =====================================================================
 % LAYER 2 (TOP RIGHT): SOLVER-ANCHORED OPERATOR PIPELINE
 % =====================================================================
-\coordinate (Rleft) at ($(inputs.east) + (1.85cm, 0)$);
+\coordinate (Rleft) at ($(inputs.east) + (3.00cm, 0)$);
 
 \node[box=oiGreen, text width=5.00cm, minimum height=1.88cm, anchor=west] (anchor)
   at (Rleft |- inputs.center) {
@@ -147,7 +147,7 @@
   at ($(adaptgate.north east) + (0.32cm, 0)$) {
   \btitle{Training-Only \& Validity Limit}\\[4pt]
   Tangents $\eta_k^{[h]}$ ($h=0.05$) blocked\\
-  \mbox{Loss: $\mathcal{L}_q + 0.2\mathcal{L}_\eta + 0.02\mathcal{L}_M$}\\
+  {\fontsize{8.6}{10.5}\selectfont\mbox{Loss: $\mathcal{L}_q\!+\!0.2\mathcal{L}_\eta\!+\!0.02\mathcal{L}_M$}}\\
   $O(\|\bm{\delta}\|_2^2)$ bound (Theorem~1)
 };
 
@@ -159,20 +159,19 @@
   \coordinate (L3NE) at ($(trainonly.north east |- L3title.north) + (0.25cm, 0.12cm)$);
   \node[layerframe=oiPurple, fit=(L3title)(basegate)(adaptgate)(trainonly)(L3SW)(L3NE)] (L3box) {};
 
-  % Make Layer 1 frame bottom 100% flush with Layer 3 frame bottom!
-  \coordinate (L1SW) at ($(tau.south west |- L3box.south) + (-0.25cm, 0)$);
+  % Make Layer 1 frame bottom 100% pixel-flush with Layer 3 frame bottom!
+  \coordinate (L1SW) at ($(tau.south west |- L3SW) + (-0.25cm, 0)$);
   \coordinate (L1NE) at ($(inputs.north east) + (0.25cm, 0.72cm)$);
   \node[layerframe=oiBlue, fit=(L1title)(inputs)(defects)(tau)(L1NE)(L1SW)] (L1box) {};
 \end{scope}
 
-% Strictly orthogonal Layer 1 -> Layer 2/3 buses (wide clean channel + >= 8mm lead-in stubs!)
-\coordinate (busInX)   at ($(L1box.east) + (0.30cm, 0)$);
-\coordinate (busBaseX) at ($(L1box.east) + (0.55cm, 0)$);
-\coordinate (busDefX)  at ($(L1box.east) + (0.80cm, 0)$);
-\coordinate (busTauX)  at ($(L1box.east) + (1.05cm, 0)$);
+% Strictly orthogonal Layer 1 -> Layer 2/3 buses strictly inside the open inter-layer corridor!
+\coordinate (busBaseX) at ($(L1box.east)!0.26!(L2box.west)$);
+\coordinate (busTauX)  at ($(L1box.east)!0.52!(L2box.west)$);
+\coordinate (busDefX)  at ($(L1box.east)!0.78!(L2box.west)$);
 
 \draw[oarr, oiBlue]   (inputs.east) -- (anchor.west);
-\draw[oarr, oiSlate]  (defects.east) -- (defects.east -| busDefX) |- ($(fno.west) + (0, 0.35cm)$);
+\draw[oarr, oiSlate]  (defects.east) -- (defects.east -| fno.west);
 \draw[oarr, oiGold]   ($(tau.east) + (0, 0.32cm)$) -- ($(tau.east -| busTauX) + (0, 0.32cm)$) |- ($(fno.west) + (0, -0.35cm)$);
 \draw[oarr, oiPurple] ($(tau.east) + (0, -0.32cm)$) -- ($(tau.east -| busBaseX) + (0, -0.32cm)$) |- (basegate.west);
 

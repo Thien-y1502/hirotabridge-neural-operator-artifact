@@ -1,22 +1,23 @@
 {
   "stem": "fig1",
-  "renderer": "LaTeX_TikZ_Standalone_Tectonic_0.17.0",
+  "preset": "elsevier_cassc",
   "style_version": "V2_LaTeX_Serif_Ortho",
-  "generated_utc": "2026-12-09T05:32:41.369250+00:00",
-  "dpi_png": 600,
-  "source_tex": "fig1.tikz.tex",
+  "generated_utc": "2026-12-13T14:24:34.888512+00:00",
+  "dpi_png": 300,
   "outputs": {
     "pdf": {
       "file": "fig1.pdf",
-      "sha256": "cfa0850bb2c149edf81bf840936269284f0389d905c1db6395a07b32f7fd20e6"
-    },
-    "png": {
-      "file": "fig1.png",
-      "sha256": "1d32ac80df6e565791fa1ba3e3cdc21a55a6081ca4ed01fcba9f5e0e2b700a2b"
+      "sha256": "45bbc6698954b3aff6fd046ec569d5f37c791f9fbe20a14ae6543f185c2ed666"
     },
     "svg": {
       "file": "fig1.svg",
-      "sha256": "be96202515b81c0d97f8229087a087d6382e95e62ae71a46573d88737fcc3765"
+      "sha256": "cb95d6b06232d738a088f8df0f4ce4b0396cb936dfc0d7873580f14bbdc80d69"
+    },
+    "png": {
+      "file": "fig1.png",
+      "sha256": "560ee3f1391e46febf5e4a289daff9a073eed57b60a685ab4a04576f80e584cf"
     }
-  }
+  },
+  "source_csvs": [],
+  "notes": "V6 Collision-free typography & routing upgrade of 11_J14 fig1 (PrMed >= 8.6 pt, Pr25 >= 8.1 pt at 469 pt Elsevier width; expanded Box 1b, wide corridor, generously padded gamma pill)."
 }

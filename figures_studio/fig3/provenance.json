@@ -2,20 +2,20 @@
   "stem": "fig3",
   "preset": "elsevier_cassc",
   "style_version": "V2_LaTeX_Serif_Ortho",
-  "generated_utc": "2026-12-09T05:36:02.678162+00:00",
+  "generated_utc": "2026-12-13T14:26:11.488735+00:00",
   "dpi_png": 600,
   "outputs": {
     "pdf": {
       "file": "fig3.pdf",
-      "sha256": "07c1e0838ab7a79b0c3705c006c317ad6f07d39593d02d4d15677711536a07ce"
+      "sha256": "623cb9bca0f5a0c129cf379df204367411e9dfe47c876a29f582f75166b8b2f8"
     },
     "svg": {
       "file": "fig3.svg",
-      "sha256": "4c2764567f1d6ac1d348879b344bbe1e1009d3c95504dd7cc9f872fe8ca0a59c"
+      "sha256": "ff02a665b11ff61956e2a1c36c81cee160ba483156865e96cf7bd145c7339506"
     },
     "png": {
       "file": "fig3.png",
-      "sha256": "ae55aa20fac578c142cef7e768d931205390283c2aa2a8ffa849783d4e0fb205"
+      "sha256": "789cc767e953a9d8d43199d1986c9c8d82f72d043a748556d357444dbc343023"
     }
   },
   "source_csvs": [
@@ -24,5 +24,5 @@
       "sha256": "bcd48628c2326c32b7da4ea6cca6e1d739891a7b00b5de0d178fe0242c838dda"
     }
   ],
-  "notes": "T4_v1 six-regime endpoint errors and paired bootstrap contrasts with external top legends."
+  "notes": "V5 Collision-free T4_v1 six-regime endpoint errors and paired bootstrap contrasts with callout cleanly inside axes (PrMed >= 8.8 pt)."
 }

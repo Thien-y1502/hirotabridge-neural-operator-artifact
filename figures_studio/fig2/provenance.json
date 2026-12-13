@@ -2,20 +2,20 @@
   "stem": "fig2",
   "preset": "elsevier_cassc",
   "style_version": "V2_LaTeX_Serif_Ortho",
-  "generated_utc": "2026-12-09T05:32:48.325753+00:00",
+  "generated_utc": "2026-12-13T14:24:38.512007+00:00",
   "dpi_png": 600,
   "outputs": {
     "pdf": {
       "file": "fig2.pdf",
-      "sha256": "2dde5e9f3950c8ef1f554a42ab1d18fc5c468bec0c58b58884018313418b822c"
+      "sha256": "577222559fa0a800b3eb30c3a018848e93563e4b31e7d29c2f40430ea4725074"
     },
     "svg": {
       "file": "fig2.svg",
-      "sha256": "4f345c23e86d554fa2d5771e536288d6174ec8104b54f3396c5593438ccfb2c5"
+      "sha256": "c7a788fafb020714d63e596dd45900a61e3f5c653ffda8f7b61d4ef8ef3601bd"
     },
     "png": {
       "file": "fig2.png",
-      "sha256": "dd487761fab511176949657855e32b9acd521ac07b886b88ee65e74a5af9e4fd"
+      "sha256": "4e03cbaad34bea1accf85f6eb9b4a2a4bb8a84368afb6d941fe58f0efc60ab31"
     }
   },
   "source_csvs": [
@@ -24,5 +24,5 @@
       "sha256": "b3f8eb1e57273a16dca492b53306649629a702c0723919fdbfa98e686cf32e99"
     }
   ],
-  "notes": "Numerical foundation and defect expansion scaling with external top legends."
+  "notes": "V5 Collision-free spacious numerical foundation & defect expansion scaling with interior slope-ref legends (PrMed >= 9.2 pt, Pr25 >= 8.0 pt)."
 }

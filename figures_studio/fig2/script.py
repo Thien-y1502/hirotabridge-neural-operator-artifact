@@ -16,10 +16,25 @@ RAW = ROOT / "reproducibility" / "HirotaBridge_Q1" / "results" / "raw"
 OV_PDF = ROOT / "overleaf_package" / "fig2.pdf"
 
 
+def _read_csv_strict(path: Path, required_cols) -> pd.DataFrame:
+    if not path.is_file():
+        raise FileNotFoundError(f"Required data file missing: {path}")
+    df = pd.read_csv(path)
+    missing = [c for c in required_cols if c not in df.columns]
+    if missing:
+        raise KeyError(f"{path.name} missing required columns: {missing}")
+    if df.empty or df[list(required_cols)].isna().any().any():
+        raise ValueError(f"{path.name} is empty or contains NaNs in required columns.")
+    return df
+
+
 def build_data():
-    step = pd.read_csv(RAW / "solver_step_convergence.csv")
-    grid = pd.read_csv(RAW / "solver_grid_convergence.csv")
-    defect = pd.read_csv(RAW / "defect_expansion.csv")
+    step = _read_csv_strict(RAW / "solver_step_convergence.csv", ["dz", "relative_l2"])
+    grid = _read_csv_strict(RAW / "solver_grid_convergence.csv", ["n", "relative_l2"])
+    defect = _read_csv_strict(
+        RAW / "defect_expansion.csv",
+        ["boundary_condition", "defect", "lambda", "odd_first_order_response", "even_second_order_response"],
+    )
     def_sum = defect.groupby(["boundary_condition", "defect", "lambda"], as_index=False).agg(
         odd_mean=("odd_first_order_response", "mean"),
         even_mean=("even_second_order_response", "mean"),
@@ -39,10 +54,11 @@ def format_log_ticks(ax, ticks, labels):
 
 
 def main():
-    apply_style(preset="elsevier_cassc", base_font=10.0, title_font=10.6, tick_font=9.3, legend_font=8.8)
+    apply_style(preset="elsevier_cassc", base_font=10.6, title_font=11.2, tick_font=10.2, legend_font=9.5)
     step, grid, def_sum = build_data()
-    fig, axes = plt.subplots(2, 2, figsize=(8.0, 6.85))
-    fig.subplots_adjust(hspace=0.78, wspace=0.28, top=0.90, bottom=0.08, left=0.10, right=0.98)
+    # Taller canvas + airy hspace so Row 1 x-labels, shared 2-row legend, and Row 2 titles have wide breathing room!
+    fig, axes = plt.subplots(2, 2, figsize=(6.85, 6.72))
+    fig.subplots_adjust(hspace=0.72, wspace=0.32, top=0.905, bottom=0.075, left=0.115, right=0.98)
 
     # (a) Step convergence
     ax = axes[0, 0]
@@ -54,7 +70,7 @@ def main():
     ax.set_ylabel(r"Relative complex-field $L^2$ error")
     ax.set_title(r"(a) Step Convergence ($\mathrm{slope}=3.99$)")
     style_axes(ax, grid="both")
-    place_panel_top_legend(ax, ncol=2, fontsize=8.6, pad=5.0)
+    place_panel_top_legend(ax, ncol=2, fontsize=9.4, pad=5.5, columnspacing=0.8, handlelength=1.6)
 
     # (b) Grid convergence
     ax = axes[0, 1]
@@ -66,7 +82,7 @@ def main():
     ax.set_ylabel(r"Relative complex-field $L^2$ error")
     ax.set_title(r"(b) Spectral Grid Resolution Check")
     style_axes(ax, grid="both")
-    place_panel_top_legend(ax, ncol=2, fontsize=8.6, pad=5.0)
+    place_panel_top_legend(ax, ncol=2, fontsize=9.4, pad=5.5, columnspacing=0.8, handlelength=1.6)
 
     # (c) & (d) Defect scaling
     styles = {
@@ -86,33 +102,56 @@ def main():
 
     axes[1, 0].set_title(r"(c) Odd First-Order Scaling")
     axes[1, 1].set_title(r"(d) Even Quadratic Remainder")
-    axes[1, 0].set_ylim(5e-5, 1.5e-1)
-    axes[1, 1].set_ylim(7e-8, 1.2e-1)
+    axes[1, 0].set_ylim(5e-5, 2.6e-1)
+    axes[1, 1].set_ylim(7e-8, 1.5e-1)
     for ax in (axes[1, 0], axes[1, 1]):
         format_log_ticks(ax, [0.025, 0.05, 0.1, 0.2, 0.4], ["0.025", "0.05", "0.10", "0.20", "0.40"])
         ax.set_xlabel(r"Normalized defect amplitude $\lambda$")
         ax.set_ylabel(r"Relative complex-field $L^2$ norm")
         style_axes(ax, grid="both")
-    # Lift the 4 shared perturbation curves into a compact 1-row shared legend between (c) and (d),
-    # keeping only slope refs locally above each panel
+
     hc_all, lc_all = axes[1, 0].get_legend_handles_labels()
     hd_all, ld_all = axes[1, 1].get_legend_handles_labels()
-    place_panel_top_legend(axes[1, 0], handles=[hc_all[-1]], labels=[lc_all[-1]], ncol=1, fontsize=8.6, pad=5.0)
-    place_panel_top_legend(axes[1, 1], handles=[hd_all[-1]], labels=[ld_all[-1]], ncol=1, fontsize=8.6, pad=5.0)
+    # Fold Slope 1 / Slope 2 refs neatly into the empty interior upper-left of (c)/(d) -> eliminates double-stacked legends!
+    axes[1, 0].legend(
+        [hc_all[-1]], [lc_all[-1]],
+        loc="upper left",
+        fontsize=9.3,
+        frameon=True,
+        facecolor="white",
+        framealpha=0.96,
+        edgecolor="#CBD5E1",
+        borderpad=0.36,
+        handlelength=1.8,
+    )
+    axes[1, 1].legend(
+        [hd_all[-1]], [ld_all[-1]],
+        loc="upper left",
+        fontsize=9.3,
+        frameon=True,
+        facecolor="white",
+        framealpha=0.96,
+        edgecolor="#CBD5E1",
+        borderpad=0.36,
+        handlelength=1.8,
+    )
     fig.legend(
         hc_all[:-1], lc_all[:-1],
-        loc="lower center",
-        bbox_to_anchor=(0.54, 0.455),
+        loc="center",
+        bbox_to_anchor=(0.545, 0.478),
         ncol=2,
-        fontsize=8.5,
-        columnspacing=0.9,
+        fontsize=9.4,
+        columnspacing=1.05,
         handlelength=1.8,
+        borderpad=0.44,
+        labelspacing=0.42,
         frameon=True,
     )
 
     export_figure(fig, DIR, "fig2", overleaf_pdf=OV_PDF,
                   source_csvs=[DIR / "plot_data.csv"], preset="elsevier_cassc", dpi=600,
-                  notes="Numerical foundation and defect expansion scaling with external top legends.")
+                  notes="V5 Collision-free spacious numerical foundation & defect expansion scaling with interior slope-ref legends (PrMed >= 9.2 pt, Pr25 >= 8.0 pt).")
+    print("Generated V5 11_J14 fig2 cleanly.")
 
 
 if __name__ == "__main__":
