@@ -1,0 +1,691 @@
+\documentclass[a4paper,fleqn]{cas-sc}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs,tabularx,threeparttable,array,multirow}
+\usepackage{graphicx}
+\usepackage{capt-of}
+\usepackage[section]{placeins}
+\usepackage{microtype}
+\usepackage{xurl}
+\urlstyle{same}
+
+\hypersetup{
+  pdftitle={Solver-Anchored Neural Operators for Near-Integrable Hirota Dynamics: Support-Aware Correction and Validity Boundaries},
+  pdfauthor={Nguyen Minh Tuan; Bui Phi Hung; K.~Kiruthika; Huynh Trong Thua},
+  pdfsubject={Near-integrable Hirota dynamics with support-aware solver-anchored neural operators},
+  pdfkeywords={Hirota equation, neural operator, integrable systems, nonlinear waves, perturbation theory, support-aware learning}
+}
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newtheorem{theorem}{Theorem}
+\DeclareMathOperator{\Mass}{Mass}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\qhat}{\widehat q}
+\newcommand{\etal}{et~al.}
+
+% CAS front-matter notes have no linked footnote marks. Use ordinary
+% footnote text locally, preserving hyperlinks throughout the manuscript.
+\makeatletter
+\let\HBprintFirstPageNotes\printFirstPageNotes
+\renewcommand{\printFirstPageNotes}{%
+  \begingroup
+  \@ifundefined{H@@footnotetext}{}{\let\@footnotetext\H@@footnotetext}
+  \HBprintFirstPageNotes
+  \endgroup
+}
+\makeatother
+
+% Use the template text email label; no thumbnail image is required.
+\ExplSyntaxOn
+\keys_set:nn { stm / mktitle } { nologo = true }
+\RenewDocumentCommand \emailauthor { m m }
+  {
+    \int_gincr:N \g_ead_int
+    \seq_gput_right:Nn \g_stm_ead_seq
+      {
+        { \ttfamily \tl_to_str:n { #1 } }
+        \parsename { #2 }
+        \space\mbox{(\eadauthor)}%
+      }
+  }
+\ExplSyntaxOff
+
+\begin{document}
+\let\WriteBookmarks\relax
+\renewcommand{\floatpagefraction}{0.85}
+\renewcommand{\textfraction}{0.08}
+\def\topfraction{0.92}
+\def\bottomfraction{0.85}
+\def\dbltopfraction{0.92}
+\def\dblfloatpagefraction{0.85}
+
+\shorttitle{Solver-Anchored Neural Operators for Hirota Dynamics}
+\shortauthors{Tuan et~al.}
+
+\title[mode=title]{Solver-Anchored Neural Operators for Near-Integrable Hirota Dynamics: Support-Aware Correction and Validity Boundaries}
+
+\author[a]{Nguyen Minh Tuan}[orcid=0000-0002-4035-1759]
+\ead{minhtuan@ptit.edu.vn}
+
+\author[a]{Bui Phi Hung}
+\ead{n23dcat028@student.ptithcm.edu.vn}
+
+\author[b]{K. Kiruthika}
+\ead{kiruthikak@ksrct.ac.in}
+
+\author[a]{Huynh Trong Thua}
+\cormark[1]
+\ead{thuaht@ptit.edu.vn}
+
+\affiliation[a]{organization={Quantum Intelligence Algorithms Laboratory, Department of Information Security, Faculty of Information Technology, Posts and Telecommunications Institute of Technology},
+    addressline={11 Nguyen Dinh Chieu, Sai Gon Ward},
+    city={Ho Chi Minh City},
+    country={Viet Nam}}
+
+\affiliation[b]{organization={Department of MCA, K. S. Rangasamy College of Technology},
+    addressline={Tiruchengode, KSR Kalvi Nagar, Thokkavadi},
+    city={Tamil Nadu 637215},
+    country={India}}
+
+\cortext[1]{Corresponding author}
+
+\begin{abstract}
+Repeated propagation queries for near-integrable nonlinear waves create an accuracy--cost tension whenever a reliable nominal integrable solver is available yet nonintegrable defects must still be represented. Replacing the complete evolution map with an unconstrained neural operator discards integrable structure and degrades under horizon extrapolation, whereas adding an unguarded residual network permits harmful displacements under distribution shift. A solver-anchored operator formulation, HirotaBridge, organizes defect-conditioned corrections around an audited integrable Hirota flow using first-order perturbation directions, periodic bilinear tau descriptors, and deterministic support-aware contraction toward the nominal flow. A finite-interval first-order defect expansion with an explicit quadratic remainder bound is proved for the Fourier spectral semidiscretization. Evaluation covers 800 training trajectories ($0 \le z \le 1$), 160 validation trajectories, and six independent 200-trajectory confirmation regimes at $z=2$. HirotaBridge attains endpoint relative complex-field errors of 0.1073 in distribution and 0.3198 under defect shift, versus 0.3677 and 0.3555 for a Fourier neural operator and 0.5272 and 0.5330 for DeepONet. Removing base-state support contraction degrades compound-shift error from 0.3431 to 0.5036 (paired difference $-0.1607$, 95\% interval $[-0.1966,-0.1332]$). However, a matched solver-plus-residual baseline achieves lower defect-shift error (0.2673 versus 0.3198) because base-state features miss pure defect excursions, and tangent supervision yields no endpoint gain. Five-seed $N=256$ GPU confirmation tests fresh Hirota-NLS seeds and Perturbed Korteweg--de Vries (KdV) two-soliton collisions. A two-factor adaptive defect gate rescues defect shift relative to base-only gating on Hirota-NLS (0.3137 versus 0.5624) and Perturbed KdV (0.5424 versus 1.1470). Meanwhile, Residual-FNO remains stronger in-distribution on Hirota-NLS (0.1412 versus 0.1799) and across ID, family, and defect regimes on Perturbed KdV. Centered numerical sensitivities remain most accurate across every Hirota regime at elevenfold higher latency. Solver anchoring and two-factor support reversion therefore define a bounded intermediate operating tier with explicit validity limits.
+\end{abstract}
+
+\begin{keywords}
+Hirota equation \sep neural operator \sep integrable systems \sep nonlinear waves \sep perturbation theory \sep support-aware learning
+\end{keywords}
+
+\ExplSyntaxOn
+\hbox_gset:Nn \g_stm_key_box
+  { \hbox_overlap_right:n { \box_use_drop:N \g_stm_key_box } }
+\ExplSyntaxOff
+\maketitle
+
+\section{Introduction}\label{sec:introduction}
+
+Near-integrable nonlinear-wave propagation arises when dominant pulse evolution follows a tractable integrable equation while physical departures are introduced by attenuation, delayed Raman response, or higher-order dispersion. In ultrashort optical-pulse propagation, dispersive and nonlinear balance is governed by the integrable Hirota equation and the nonlinear Schr\"odinger hierarchy, whereas exact integrability is broken by nonintegrable perturbations \cite{Hirota1973,Wai1986,Ohkuma1987,Dudley2006}. Evaluating parameter ensembles or inverse sweeps requires repeated propagation queries, creating substantial computational cost when complete perturbed or intrusive sensitivity solves are executed for every query.
+
+Full-map neural operators, including DeepONet \cite{Lu2021DeepONet}, the Fourier neural operator (FNO) framework \cite{Kovachki2023}, and physics-informed neural networks (PINNs) \cite{Raissi2019}, reduce online inference cost once trained. Recent optical-propagation studies have specialized Fourier operators for vector solitons, soliton features, hybrid fiber transmission, and ultrafast conditional dynamics \cite{Wan2025MFNO,Li2025OpticalFNO,Zhang2025HybridFNO,Zeng2025EFNO,Zeng2025ConditionalFNO}. Parallel PINN variants have been applied directly to Hirota and nonlinear-wave equations \cite{Zhong2023,Sun2024,Zhou2025PhysD,Chen2025PhysD,Fan2026PhysD,Xu2026PhysD}. Yet a central technical obstruction remains when an audited integrable solver is already available. Learning the complete solution map from scratch discards known integrable transport and deteriorates rapidly beyond the training horizon. Naively adding a learned residual field also lacks an explicit boundary to prevent harmful displacements when test inputs leave calibrated support.
+
+The present formulation addresses that obstruction through a dual-layer design that separates an audited integrable numerical anchor from a defect-conditioned neural correction equipped with deterministic support contraction. The upper scientific layer specifies the normalized nonintegrable perturbation directions, periodic bilinear tau coordinates derived from a zero-mean Poisson lift, a source-consistent first propagation jet, and a finite-dimensional semidiscrete perturbation theorem with quadratic remainder control. The lower computational layer couples a grid-refined Strang--RK4 integrable anchor with a four-block spectral correction network and a training-calibrated support gate. Recent prior art on derivative-informed operator learning \cite{OLearyRoseberry2024}, sensitivity-constrained Fourier operators \cite{Behroozi2025SCFNO,Behroozi2026SCNO}, and hybrid solver-corrector integrators \cite{Hu2025HMgNO,Wang2026ANI} already establishes that solver anchoring and derivative supervision are not unique in isolation. Accordingly, the present study restricts claims to integrable-solver anchoring, support-aware reversion, and controlled falsification of component necessity under matched comparators.
+
+Confirmation evidence across 800 training trajectories ($0 \le z \le 1$), 160 validation trajectories, and six independent 200-trajectory regimes evaluated at $z=2$ exposes both capabilities and sharp validity boundaries. Solver anchoring prevents the severe horizon-extrapolation breakdown seen in full-map FNO (0.3677 in-distribution, 1.1771 pulse-shift error) and DeepONet (0.5272 and 1.8518), keeping HirotaBridge at 0.1073 and 0.3286. Under compound pulse and equation shift, base-state support contraction rescues error from 0.5036 (ungated ablation) to 0.3431 (paired difference $-0.1607$, 95\% interval $[-0.1966,-0.1332]$). At the same time, two negative findings bound the primary cohort. First, a matched solver-plus-residual baseline (Residual-FNO) outperforms base-gated HirotaBridge under pure defect shift (0.2673 versus 0.3198; paired difference $+0.0523$, $[0.0108,0.0928]$) because base-state support features are blind to defect-amplitude excursions. Second, tangent supervision yields no endpoint improvement. Five-seed high-resolution ($N=256$) confirmation tests fresh Hirota-NLS seeds and a second near-integrable Perturbed Korteweg--de Vries (KdV) two-soliton collision system. Those runs confirm that a two-factor adaptive gate removes the pure defect-shift failure (0.3137 versus 0.5624 on Hirota-NLS and 0.5424 versus 1.1470 on Perturbed KdV). They also document in-distribution and KdV defect-shift regimes where linear-in-horizon Residual-FNO outperforms quadratic $z^2$ tangent extrapolation. Meanwhile, centered numerical sensitivities remain more accurate across every Hirota regime at elevenfold higher batch-1 latency.
+
+Four bounded contributions follow within this scope. Section~\ref{sec:method} formulates a solver-anchored decomposition around an audited integrable anchor flow, separating nominal transport from normalized defect-conditioned branches, periodic bilinear tau coordinates, and deterministic support-contraction factors. Section~\ref{sec:theory} proves a finite-interval first-order defect expansion with an explicit $N$-dependent quadratic remainder bound for the Fourier spectral semidiscretization. That section also verifies symbolic bilinear identities together with fourth-order ETDRK4 convergence on both Hirota-NLS (order 3.99) and Perturbed KdV (order 4.12). Section~\ref{sec:main-results} executes a six-regime primary confirmation protocol with matched residual, derivative-informed, full-map, and seven-solve sensitivity baselines, paired hierarchical bootstrap intervals, and four single-mechanism ablations. Those tests isolate support-aware reversion as the primary compound-shift safeguard while reporting adverse defect-shift and null tangent findings. Section~\ref{sec:adaptive-kdv} introduces and confirms a two-factor adaptive defect-aware gate across five seeds ($N=256$) on fresh Hirota-NLS trajectories and Perturbed KdV two-soliton overtaking collisions alongside sensitivity-constrained prior art (SC-FNO and SC-NO). Those results document both defect-shift rescue and regimes where Residual-FNO wins.
+
+\section{Related work and positioning}\label{sec:related}
+
+Operator-learning research for nonlinear partial differential equations divides broadly into full-map surrogates, structure-embedded neural solvers, hybrid solver-corrector architectures, and sensitivity-constrained training objectives. DeepONet \cite{Lu2021DeepONet} and the neural-operator framework \cite{Kovachki2023} approximate full parameter-to-solution maps across function spaces, while PINNs \cite{Raissi2019} enforce PDE residuals on coordinate collocation points. Within nonlinear optics and wave dynamics, Fourier neural operators have modeled parametric soliton--rogon transitions \cite{Zhong2023}, vector solitons \cite{Wan2025MFNO}, soliton invariants \cite{Li2025OpticalFNO}, hybrid split-step fiber transmission \cite{Zhang2025HybridFNO}, and ultrafast conditional propagation \cite{Zeng2025EFNO,Zeng2025ConditionalFNO}. Recent Hirota and nonlinear-wave PINN studies have addressed rogue-wave reconstruction, gradient-enhanced residual units, multi-stage training, ResNet forecasting, and hybrid Kolmogorov--Arnold architectures \cite{Sun2024,Zhou2025PhysD,Chen2025PhysD,Fan2026PhysD,Xu2026PhysD}, alongside Lax-pair-informed integrable solvers \cite{Pu2024}. Related bilinear neural network constructions by Tuan and collaborators apply Hirota bilinear operators directly to exact or approximate wave construction for Benney--Luke, Hirota--Satsuma--Ito, and higher-order integrable equations \cite{Tuan2024Benney,TuanMeesad2025,TuanSon2025}. Recent studies along this line also examine smoothing-aware discrete policy transitions, support-adaptive perturbed communication, and rigid wave-prior failure boundaries in retarded-dispersion operator learning \cite{Tuan2026IC2IT,Tuan2026ISMAC,Tuan2026MLCSE}. Those exact-solution constructions motivate bilinear coordinate organization but address single-equation solution synthesis rather than amortized near-integrable operator correction.
+
+Hybrid numerical--neural methods and derivative-informed training provide the closest methodological pressure and define the exact novelty boundary of the present study. Derivative-Informed Neural Operators (DINO) incorporate parametric Fr\'echet derivatives into operator training \cite{OLearyRoseberry2024}. Sensitivity-Constrained Fourier Neural Operators (SC-FNO) \cite{Behroozi2025SCFNO} and Sensitivity-Constrained Neural Operators (SC-NO, 2026 preprint) \cite{Behroozi2026SCNO} incorporate solver-derived Jacobian supervision with respect to high-dimensional PDE input fields via sampled sensitivity rows and discrete adjoints or automatic differentiation. By contrast, HirotaBridge targets directional derivatives with respect to three scalar nonintegrable defect coordinates evaluated solely at the zero-defect integrable manifold. Nevertheless, SC-FNO and SC-NO invalidate any broad claim of novelty for derivative or tangent supervision in isolation, and HirotaBridge ablations confirm that tangent supervision does not drive endpoint accuracy here. Hybrid solver-corrector methods such as HMgNO \cite{Hu2025HMgNO} and Alternating Neural Integrators (ANI) \cite{Wang2026ANI} compose reusable numerical solvers with learned residual correctors, demonstrating that solver-plus-network composition alone is established prior art. Complementing these algorithms, the NO-CRED evaluation framework \cite{Sanjalawe2026NOCRED} systematizes verification, uncertainty, distribution shift, and cost reporting across surrogate solvers.
+
+As summarized in Table~\ref{tab:closest-work}, no single prior study combines an audited integrable Hirota flow, periodic bilinear tau coordinates, source-consistent defect branches, and training-calibrated support reversion under an adversarial six-regime protocol that retains losing regimes. At the same time, component-level precedents require separating architectural motivation from empirically confirmed mechanism gains.
+
+\begin{table}[pos=ht!]
+\centering
+\caption{Closest-work positioning by primary objective, structural prior, derivative/correction mechanism, and relation to HirotaBridge.}
+\label{tab:closest-work}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{@{}P{0.17\textwidth}Y Y Y Y@{}}
+\toprule
+Work & Primary objective & Physical or mathematical prior & Correction or supervision mechanism & Boundary relative to HirotaBridge \\
+\midrule
+DeepONet \cite{Lu2021DeepONet}; FNO \cite{Kovachki2023} & Full-map nonlinear operator learning & Branch--trunk or spectral convolution layers & Direct full-state regression & Generic full-map baselines; no nominal Hirota anchor \\
+Zhong \etal\ \cite{Zhong2023}; Sun \etal\ \cite{Sun2024} & Parametric soliton transitions and Hirota rogue waves & Hirota PDE residual or spectral layers & Full-field neural approximation or PINN & Same PDE family; lacks callable nominal anchor and shift reversion \\
+Tuan \etal\ \cite{Tuan2024Benney,TuanMeesad2025,TuanSon2025} & Bilinear neural wave construction & Hirota $D$ operator and bilinear forms & Equation-specific trial-function ansatz & Direct bilinear lineage; single-equation synthesis rather than defect operator \\
+DINO \cite{OLearyRoseberry2024} & Parametric operator and derivative learning & High-dimensional Fr\'echet Jacobian targets & Output plus derivative supervision & Establishes derivative supervision; no integrable anchor or support gate \\
+SC-FNO \cite{Behroozi2025SCFNO}; SC-NO \cite{Behroozi2026SCNO} & Data-efficient forward and inverse PDE surrogates & Sampled solver Jacobians wrt PDE input fields & Amortized sensitivity-constrained training loss & Directly preempts broad derivative-loss novelty; SC-NO is a 2026 preprint \\
+HMgNO \cite{Hu2025HMgNO}; ANI \cite{Wang2026ANI} & Hybrid discretization and missing-physics correction & Low-order solver or reusable prior simulator & Learned additive or alternating corrector & Preempts generic solver-plus-corrector claims; no support-aware reversion \\
+NO-CRED \cite{Sanjalawe2026NOCRED} & Surrogate credibility and V\&V profiling & Multi-axis verification, shift, and cost ladder & Evaluation taxonomy (not a PDE architecture) & Credibility taxonomy aligned with this study's negative-result reporting \\
+Present study (HirotaBridge) & Repeated near-integrable Hirota queries & Audited integrable anchor, defect jet, periodic tau & Support-aware defect correction with validity bounds & Narrowed to integrable anchoring, support reversion, and falsification boundaries \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Near-integrable Hirota dynamics and bilinear coordinates}\label{sec:problem}
+
+\subsection{Governing evolution, defect coordinates, and formula provenance}\label{sec:governing}
+
+A complex pulse envelope $q:[0,Z]\times\mathbb{T}_L\rightarrow\C$ is propagated in distance $z$ over a periodic retarded-time window $\mathbb{T}_L=[-L/2,L/2)$ of length $L=30$. Nominal second- and third-order dispersion and cubic nonlinearities follow the integrable Hirota equation \cite{Hirota1973}, while linear attenuation, delayed Raman response, and fourth-order dispersion follow generalized ultrashort-pulse models \cite{Wai1986,Dudley2006}:
+\begin{equation}\label{eq:perturbed-hirota}
+\begin{aligned}
+q_z={}&\mathrm{i}\alpha\bigl(q_{tt}+2|q|^2q\bigr)
+-\beta\bigl(q_{ttt}+6|q|^2q_t\bigr)\\
+&-a q-rq\,\partial_t|q|^2
++\mathrm{i}d_4q_{tttt},
+\qquad q(0,t)=q_0(t).
+\end{aligned}
+\end{equation}
+The first line of Equation~\eqref{eq:perturbed-hirota} defines the zero-defect integrable Hirota vector field $\mathcal{H}(q)$, while three nonintegrable departures are collected into $\bm{\delta}=(a,r,d_4)^{\mathsf{T}}$:
+\begin{equation}\label{eq:abstract-flow}
+q_z=\mathcal{H}(q)+\sum_{k=1}^{3}\delta_k\mathcal{P}_k(q),
+\qquad \bm{\delta}=(a,r,d_4)^{\mathsf T},
+\end{equation}
+with defect generators
+\begin{equation}\label{eq:defect-generators}
+\mathcal{P}_1(q)=-q,\qquad
+\mathcal{P}_2(q)=-q\,\partial_t|q|^2,\qquad
+\mathcal{P}_3(q)=\mathrm{i}q_{tttt}.
+\end{equation}
+Together, Equations~\eqref{eq:abstract-flow}--\eqref{eq:defect-generators} separate the nominal integrable flow from the perturbation directions without adding physical terms. Dimensionless normalized defect coordinates $\eps_k=\delta_k/c_k$ are defined via fixed scaling constants
+\begin{equation}\label{eq:defect-scales}
+(c_1,c_2,c_3)=(0.05,\,0.02,\,0.002).
+\end{equation}
+Constants in Equation~\eqref{eq:defect-scales} place the three perturbation channels on comparable numerical ranges for sampling and conditioning rather than asserting physical equivalence or dimensional fiber calibration. Attenuation $\mathcal{P}_1$ acts as a zeroth-order linear sink, Raman response $\mathcal{P}_2$ couples intensity gradients to phase-sensitive propagation, and fourth-order dispersion $\mathcal{P}_3$ introduces the highest spatial-temporal derivative and strongest grid sensitivity. The source class of every principal equation is listed in Table~\ref{tab:formula-provenance}.
+
+\begin{table}[pos=ht!]
+\centering
+\caption{Provenance and role of the principal mathematical and numerical formulas.}
+\label{tab:formula-provenance}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{@{}P{0.21\textwidth}P{0.14\textwidth}Y Y@{}}
+\toprule
+Formula or object & Provenance class & Source or derivation & Role in the present study \\
+\midrule
+Hirota nominal vector field & Inherited & Hirota envelope equation \cite{Hirota1973} & Zero-defect integrable anchor flow \\
+Perturbation directions $\mathcal{P}_1,\mathcal{P}_2,\mathcal{P}_3$ & Adapted & Generalized pulse model \cite{Wai1986,Dudley2006} & Normalized nonintegrable defect coordinates \\
+Hirota $D$ operator and bilinear pair & Inherited / adapted & Direct method \cite{Hirota1973}; bilinear lineage \cite{Tuan2024Benney,TuanMeesad2025,TuanSon2025} & Algebraic basis for canonical lift \\
+Zero-mean periodic tau descriptor & Study-defined & Periodic Poisson lift in Equations~\eqref{eq:periodic-poisson}--\eqref{eq:tau-reconstruction} & Periodic curvature conditioning features \\
+Solver-anchored decomposition and support gates & Study-defined & Equations~\eqref{eq:solver-anchor}, \eqref{eq:support-distance}--\eqref{eq:adaptive-gate} & Anchored correction and shift reversion \\
+Strang--RK4 anchor and ETDRK4 reference & Inherited methods & Strang splitting \cite{Strang1968}; ETDRK4 \cite{Cox2002,Kassam2005} & Callable anchor vs high-fidelity target solver \\
+Centered tangent and cluster bootstrap & Inherited numerical / statistical & Finite differences \cite{Fornberg1988}; clustered bootstrap \cite{FieldWelsh2007} & Training targets, intrusive baseline, and paired CIs \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Bilinear representation and periodic tau coordinates}\label{sec:tau}
+
+Following Hirota's direct convention \cite{Hirota1973}, the bilinear temporal operator is defined for smooth functions $u$ and $v$ as
+\begin{equation}\label{eq:hirota-derivative}
+D_t^n(u\!\cdot\!v)=\left.(\partial_t-\partial_{t'})^n u(t)v(t')\right|_{t'=t},
+\end{equation}
+with $D_z$ defined analogously. Substituting $q=g/f$ into the zero-defect part of Equation~\eqref{eq:perturbed-hirota} using Equation~\eqref{eq:hirota-derivative} yields the bilinear pair
+\begin{subequations}
+\begin{align}
+\bigl(\mathrm{i}D_z+\alpha D_t^2+\mathrm{i}\beta D_t^3\bigr)(g\!\cdot\!f)&=0,\label{eq:bilinear-main}\\
+D_t^2(f\!\cdot\!f)&=2gg^*.\label{eq:bilinear-constraint}
+\end{align}
+\end{subequations}
+To remove affine freedom in $s_{tt}=|q|^2$ when mapping complex fields to $(f,g)$, a canonical lift is defined from a reference point $t_0$:
+\begin{equation}\label{eq:canonical-lift}
+s(z,t)=\int_{t_0}^{t}(t-\xi)|q(z,\xi)|^2\,\dd\xi,\qquad
+f(z,t)=\exp s(z,t),\qquad g(z,t)=q(z,t)f(z,t).
+\end{equation}
+Differentiating Equation~\eqref{eq:canonical-lift} yields $s_{tt}=|q|^2$ and four normalized identities:
+\begin{equation}\label{eq:bilinear-identities}
+\frac{D_z(g\!\cdot\!f)}{f^2}=q_z,\qquad
+\frac{D_t^2(g\!\cdot\!f)}{f^2}=q_{tt}+2s_{tt}q,\qquad
+\frac{D_t^3(g\!\cdot\!f)}{f^2}=q_{ttt}+6s_{tt}q_t,\qquad
+\frac{D_t^2(f\!\cdot\!f)}{2f^2}=s_{tt}.
+\end{equation}
+Symbolic differentiation confirms that Equations~\eqref{eq:bilinear-main}, \eqref{eq:bilinear-constraint}, and~\eqref{eq:bilinear-identities} recover the zero-defect Hirota equation identically (zero residual across all four identities in symbolic verification).
+
+Because any nonzero field on $\mathbb{T}_L$ has positive mean intensity $\mu$, the raw canonical potential $s(z,t)$ grows quadratically in $t$ and cannot remain periodic. Separating the mean intensity solves a zero-mean periodic Poisson problem:
+\begin{equation}\label{eq:periodic-poisson}
+\mu=\frac{1}{L}\int_{\mathbb{T}_L}|q|^2\,\dd t,
+\qquad \sigma_{tt}=|q|^2-\mu,
+\qquad \int_{\mathbb{T}_L}\sigma\,\dd t=0.
+\end{equation}
+In Fourier space, the zero mode is removed directly by
+\begin{equation}\label{eq:sigma-fourier}
+\widehat{\sigma}(0)=0,
+\qquad \widehat{\sigma}(k)=-\frac{\widehat{|q|^2}(k)}{k^2},\qquad k\neq0,
+\end{equation}
+which reconstructs $s(t)$ exactly via
+\begin{equation}\label{eq:tau-reconstruction}
+s(t)=\sigma(t)+\frac{\mu}{2}(t-t_0)^2-\sigma_t(t_0)(t-t_0)-\sigma(t_0).
+\end{equation}
+Bounded features $\tanh(\mu)$, $\tanh(\sigma/4)$, and $\tanh(\sigma_t/2)$ from Equations~\eqref{eq:periodic-poisson}, \eqref{eq:sigma-fourier}, and~\eqref{eq:tau-reconstruction} condition the spectral network. Because $(\mu,\sigma,\sigma_t)$ is a deterministic transformation of $q_0$, the descriptor supplies no external physical information beyond $q_0$, and any predictive gain must be verified empirically by ablation.
+
+\subsection{Prediction target, information boundary, and symbol map}\label{sec:target}
+
+Given deployment-time inputs $(q_0,\alpha,\beta,\bm{\delta},z)$, a predictor outputs $\qhat(z,\cdot)$ over $0\le z\le2$, while training trajectories are restricted to $0\le z\le1$. The primary endpoint metric is the relative complex-field $L^2$ error at $z=2$ in Equation~\eqref{eq:primary-metric}:
+\begin{equation}\label{eq:primary-metric}
+e_{L^2}(z)=\frac{\norm{\qhat(z,\cdot)-q(z,\cdot)}_2}{\max\{\norm{q(z,\cdot)}_2,\epsilon_{\mathrm{mach}}\}},
+\end{equation}
+which jointly weights phase and amplitude discrepancies. Principal mathematical and computational symbols are mapped in Table~\ref{tab:symbol-map}. Training trajectories supply perturbed fields, integrable flows, and centered tangents for supervision only. At confirmation and deployment, only $(q_0,\alpha,\beta,\bm{\delta},z)$, deterministic tau features, and the callable nominal anchor are available, with no tuning or bound recalibration on confirmation data.
+
+\begin{table}[pos=ht!]
+\centering
+\caption{Symbol-to-system mapping connecting mathematical roles, computational realization, and variable bounds.}
+\label{tab:symbol-map}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{@{}P{0.15\textwidth}Y Y Y@{}}
+\toprule
+Symbol & Mathematical role & Computational realization & Domain, range, or source \\
+\midrule
+$q_0(t)$ & Initial complex envelope & Two-channel real/imaginary tensor $[B,2,N]$ & Periodic $[-15,15)$, $N=256$ \\
+$(\alpha,\beta)$ & Integrable Hirota coefficients & Scalar conditioning channels and anchor parameters & Table~\ref{tab:splits-fairness} \\
+$\bm{\delta}=(a,r,d_4)$ & Physical defect amplitudes & Attenuation, Raman, and fourth-order dispersion & Equation~\eqref{eq:perturbed-hirota} \\
+$\eps_k=\delta_k/c_k$ & Normalized defect coordinates & Dimensionless branch weights & Equation~\eqref{eq:defect-scales} \\
+$\Phi_z^{[m]}(q_0)$ & Numerical nominal flow & Symmetric spectral Strang--RK4 anchor & Equation~\eqref{eq:grid-policy}, $m_0=64$ \\
+$\eta_k^{[h]}(z)$ & Centered zero-defect tangent & Training-only finite-difference supervision target & Equation~\eqref{eq:centered-tangent}, $h=0.05$ \\
+$\widehat\rho_{\theta,k}$ & Defect-conditioned response branch & Source-consistent Fourier network output & Equation~\eqref{eq:source-consistent-branch} \\
+$\gamma_{\mathrm{base}}(x)$ & Base-state support factor & Axis-aligned padded quantile box contraction & Equations~\eqref{eq:support-distance}--\eqref{eq:support-gate}, $(0,1]$ \\
+$\gamma_{\mathrm{adapt}}(x,\bm{\eps})$ & Two-factor adaptive gate & Base-state factor times defect/remainder factor & Equation~\eqref{eq:adaptive-gate}, $(0,1]$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Solver-anchored support-aware operator}\label{sec:method}
+
+\subsection{Solver-anchored decomposition and information flow}\label{sec:anchor}
+
+Let $\Phi_z(q_0;\alpha,\beta)$ denote the exact integrable flow and $\Phi_z^{[m]}$ denote an audited numerical nominal solver with $m$ substeps. As illustrated in Figure~\ref{fig:architecture}, HirotaBridge decomposes the predicted field as
+\begin{equation}\label{eq:solver-anchor}
+\qhat_{\bm\eps}(z)=\Phi_z^{[m]}(q_0)+\gamma(x)\sum_{k=1}^{3}\eps_k\widehat\rho_{\theta,k}(\bm\eps,z),
+\end{equation}
+where $x$ summarizes base-state features, $\widehat\rho_{\theta,k}$ is a learned defect-conditioned branch, and $0<\gamma\le1$ is a deterministic support factor. Separating the nominal path from the learned correction in Equation~\eqref{eq:solver-anchor} ensures that the neural branch never modifies internal anchor states and that anchor evaluation time is counted explicitly inside deployed latency.
+
+\begin{figure}[pos=ht!]
+\centering
+\includegraphics[width=\textwidth]{fig1.pdf}
+\caption{Solver-anchored operator workflow, adaptive support guard, and in-distribution endpoint contrast. Panel~(a) shows the initial and propagated soliton envelopes ($z=0$ to $z=2$), normalized nonintegrable defect coordinates $\varepsilon_k=\delta_k/c_k$ for $\bm{\delta}=(a,r,d_4)$, and the periodic zero-mean Poisson tau lift ($\sigma_{tt}=|q|^2-\mu$). Panel~(b) traces the three-step hybrid operator combining the audited Strang--RK4 integrable anchor $\Phi_z^{[m]}$, the source-consistent four-block spectral FNO branch $\widehat{\rho}_{\theta,k}$, and the two-factor adaptive contraction guard $\gamma_{\mathrm{adapt}}(x,\bm{\varepsilon})$ while isolating deploy-blocked tangent supervision targets $\eta_k^{[h]}$ offline. Panel~(c) reports $z=2$ in-distribution endpoint relative $L^2$ errors from Table~\ref{tab:endpoint-errors}, highlighting $11.1\times$ batch-1 speedup versus seven-solve centered sensitivities alongside compound-shift gate rescue.}
+\label{fig:architecture}
+\end{figure}
+
+The callable nominal anchor advances linear dispersion exactly in Fourier space over symmetric half-steps and integrates the cubic and derivative nonlinearities via fourth-order Runge--Kutta stages following Strang splitting \cite{Strang1968}. To maintain numerical stability across resolutions, the substep schedule uses
+\begin{equation}\label{eq:grid-policy}
+m_N=m_0\max\left\{1,\left\lceil\left(\frac{N}{256}\right)^2\right\rceil\right\},\qquad m_0=64,
+\end{equation}
+paired with deterministic per-sample step doubling (up to three refinements) whenever a trajectory becomes non-finite; unresolved samples fail closed rather than being silently discarded. Across all confirmation runs, 58 samples resolved at level 1 and 1 sample at level 2, with 0 unresolved failures.
+
+\subsection{Source-consistent branches, base-state gate, and adaptive defect gate}\label{sec:response}
+
+Differentiating Equation~\eqref{eq:abstract-flow} at zero defect yields the exact normalized tangent ODE
+\begin{equation}\label{eq:tangent-equation}
+\partial_z\eta_k=D\mathcal H(q_H)\eta_k+c_k\mathcal P_k(q_H),\qquad \eta_k(0)=0,
+\end{equation}
+where $q_H=\Phi_z(q_0)$. Evaluating Equation~\eqref{eq:tangent-equation} at $z=0$ fixes the initial propagation jet $\partial_z\eta_k(0)=c_k\mathcal P_k(q_0)$, motivating the source-consistent branch parameterization
+\begin{equation}\label{eq:source-consistent-branch}
+\widehat\rho_{\theta,k}(\bm\eps,z)=z\,c_k\mathcal P_k(q_0)+z^2\mathcal C_{\theta,k}(q_0,\alpha,\beta,\bm\eps,z),
+\end{equation}
+where $\mathcal C_{\theta,k}$ is produced by a four-block 1D Fourier neural network (28 retained modes, channel width 40, group normalization, and GELU activations). By Equation~\eqref{eq:source-consistent-branch}, $\widehat\rho_{\theta,k}(\bm\eps,0)=0$ and $\partial_z\widehat\rho_{\theta,k}(\bm\eps,0)=c_k\mathcal P_k(q_0)$ hold by construction for each branch. However, when $\gamma<1$ in Equation~\eqref{eq:solver-anchor}, the full predictor intentionally contracts the initial jet by $\gamma$ toward the nominal flow rather than retaining the uncontracted PDE first jet.
+
+In the principal T4 confirmation configuration, support is summarized by six training-calibrated features $x$: $\alpha$, $\beta$, $\log(1+\max_t|q_0|^2)$, $\log(1+\overline{|q_0|^2})$, $\log(1+\mathrm{bandwidth})$, and $\log(1+\mathrm{kurtosis})$. Using 0.5th and 99.5th training percentiles padded by 2\% to form $[\ell_j,u_j]$ with $s_j=u_j-\ell_j$ and $\kappa=0.10$, the outside-support squared distance and base-state support gate are
+\begin{equation}\label{eq:support-distance}
+d_{\mathrm{sup}}^2(x)=\sum_{j=1}^{6}\left[\frac{(\ell_j-x_j)_+ + (x_j-u_j)_+}{\kappa s_j}\right]^2,
+\end{equation}
+\begin{equation}\label{eq:support-gate}
+\gamma_{\mathrm{base}}(x)=\exp\{-\min(d_{\mathrm{sup}}^2(x),50)\}.
+\end{equation}
+By norm homogeneity and $0<\gamma_{\mathrm{base}}(x)\le 1$, Equations~\eqref{eq:support-distance}--\eqref{eq:support-gate} establish strict displacement contraction toward the nominal anchor:
+\begin{equation}\label{eq:gate-contraction}
+\norm{\qhat_{\bm\eps}-\Phi_z^{[m]}(q_0)}
+=\gamma_{\mathrm{base}}(x)\norm{\sum_{k=1}^{3}\eps_k\widehat\rho_{\theta,k}}
+\le\norm{\sum_{k=1}^{3}\eps_k\widehat\rho_{\theta,k}}.
+\end{equation}
+The bound in Equation~\eqref{eq:gate-contraction} limits displacement from the nominal flow rather than error relative to perturbed truth. Moreover, because Equations~\eqref{eq:support-distance}--\eqref{eq:support-gate} exclude $\bm\eps$, $\gamma_{\mathrm{base}}(x)$ remains near unity under pure defect shifts where $(q_0,\alpha,\beta)$ remain in-distribution.
+
+To address that blind spot without altering in-distribution or compound-shift behavior, a two-factor adaptive defect-conditioned gate separates integrable base-state support from defect-norm scaling:
+\begin{equation}\label{eq:adaptive-gate}
+\gamma_{\mathrm{adapt}}(x,\bm\eps)=\gamma_{\mathrm{base}}(x)\,\gamma_{\mathrm{def}}(\bm\eps),
+\qquad
+\gamma_{\mathrm{def}}(\bm\eps)=\frac{\exp\{-\min(d_{\mathrm{def}}^2(\bm\eps),50)\}}{1+\bigl[(\norm{\bm\eps}_2-r_{\mathrm{cal}})_+/\tau_{\mathrm{rem}}\bigr]^2},
+\end{equation}
+where $d_{\mathrm{def}}^2(\bm\eps)$ measures axis-aligned exceedance outside the training-calibrated 0.5th--99.5th defect box $[\ell_{\mathrm{def},k},u_{\mathrm{def},k}]$ with softness $\kappa_{\mathrm{def}}=0.25$. Here $r_{\mathrm{cal}}$ is the 99.5th training percentile of $\norm{\bm\eps}_2$, and $\tau_{\mathrm{rem}}=0.60$ damps corrections where $O(\norm{\bm\eps}_2^2)$ quadratic remainders grow. Inside calibrated training bounds, $\gamma_{\mathrm{def}}(\bm\eps)=1$ holds by construction, recovering Equation~\eqref{eq:support-gate} on ID and Compound OOD while contracting unsupported defect excursions smoothly toward the nominal anchor.
+
+\subsection{Training objective and mass balance}\label{sec:objective}
+
+Models are trained using a weighted objective combining field accuracy, zero-defect tangent alignment, and scalar mass balance:
+\begin{equation}\label{eq:train-objective}
+\mathcal L_{\mathrm{train}}=\mathcal L_q+0.2\mathcal L_\eta+0.02\mathcal L_M,
+\end{equation}
+where
+\begin{subequations}
+\begin{align}
+\mathcal L_q&=\frac{1}{B}\sum_{i=1}^{B}\frac{\norm{\widehat q_i-q_i}_2^2}{\max\{\norm{q_i}_2^2,10^{-12}\}},\label{eq:field-loss}\\
+\mathcal L_\eta&=\frac{1}{B}\sum_{i=1}^{B}\sum_{k=1}^{3}\frac{\norm{\widehat\rho_{\theta,k}(\bm\eps_i,z_i)-\eta_{i,k}^{[h]}}_2^2}{\max\{\norm{q_{H,i}}_2^2,10^{-12}\}}.\label{eq:tangent-loss}
+\end{align}
+\end{subequations}
+Under periodic boundaries on $\mathbb{T}_L$, multiplying Equation~\eqref{eq:perturbed-hirota} by $q^*$ and integrating over $t$ cancels dispersive and Raman contributions, leaving the exact attenuation identity in Equation~\eqref{eq:mass-law}:
+\begin{equation}\label{eq:mass-law}
+\Mass(z)=\int_{\mathbb{T}_L}|q(z,t)|^2\,\dd t=\Mass(0)e^{-2az},
+\end{equation}
+which defines the third penalty term in Equation~\eqref{eq:train-objective}:
+\begin{equation}\label{eq:mass-loss}
+\mathcal L_M=\mathbb E\left[\left(\frac{\Mass(\widehat q(z))-\Mass(q_0)e^{-2az}}{\max\{\Mass(q_0)e^{-2az},10^{-8}\}}\right)^2\right].
+\end{equation}
+Because the nominal anchor has zero trainable parameters, gradients flow exclusively through the learned correction branches in Equations~\eqref{eq:field-loss}--\eqref{eq:tangent-loss} and \eqref{eq:mass-loss}.
+
+\section{Semidiscrete perturbation analysis}\label{sec:theory}
+
+Analysis is formulated at the fixed-$N$ Fourier spectral semidiscrete level $X_N\cong\R^{2N}$ with discrete $L^2$ inner-product norm $\|u\|:=\bigl(\frac{L_{\mathrm{dom}}}{N}\sum_{j=0}^{N-1}|u_j|^2\bigr)^{1/2}$. Here $L_{\mathrm{dom}}$ denotes the periodic domain length ($30$ for Equation~\eqref{eq:perturbed-hirota} and $40$ for Perturbed KdV). Spectral differentiation matrices therefore remain bounded finite-dimensional operators (with norm constants $L_N,M_{2,N},M_{P,N}$ growing polynomially up to $O(N^4)$), avoiding unverified continuum Sobolev regularity assumptions for fourth-order dispersion. Along a convex bounded tube $U_N\subset X_N$ containing $q_{\bm\delta}^N(z)$ and $q_H^N(z)$ for $0\le z\le Z$, impose the local derivative bounds
+\begin{equation}\label{eq:theory-assumptions}
+\norm{D\mathcal H_N} \le L_N,\qquad
+\norm{D^2\mathcal H_N} \le M_{2,N},\qquad
+\left(\sum_{k=1}^{3}\norm{\mathcal P_{k,N}}^2\right)^{1/2} \le P_{0,N},\qquad
+\left(\sum_{k=1}^{3}\norm{D\mathcal P_{k,N}}^2\right)^{1/2} \le M_{P,N},
+\end{equation}
+understood in the real-valued Fr\'echet sense over real and imaginary channels.
+
+\begin{theorem}[Finite-interval first-order defect expansion]\label{thm:defect-expansion}
+Suppose $q_{\bm\delta}^{N}$ and $q_H^N$ remain in $U_N$ for $0\le z\le Z$, Equation~\eqref{eq:theory-assumptions} holds on $U_N$, and $\norm{\bm\delta}_2\le d_0$. Let $\xi_{k,N}$ solve
+\begin{equation}\label{eq:tangent-theory}
+\xi'_{k,N}=D\mathcal H_N(q_H^N)\xi_{k,N}+\mathcal P_{k,N}(q_H^N),\qquad \xi_{k,N}(0)=0.
+\end{equation}
+Then the semidiscrete perturbed field admits the expansion
+\begin{equation}\label{eq:defect-expansion}
+q_{\bm\delta}^{N}(z)=q_H^N(z)+\sum_{k=1}^{3}\delta_k\xi_{k,N}(z)+R_{\bm\delta,N}(z),
+\end{equation}
+with uniform remainder bound
+\begin{equation}\label{eq:defect-remainder}
+\sup_{0\le z\le Z}\norm{R_{\bm\delta,N}(z)}\le C_{Z,N}\norm{\bm\delta}_2^2,
+\end{equation}
+where one admissible constant is
+\begin{equation}\label{eq:defect-constant}
+C_{Z,N}=e^{L_N Z}Z\left(\frac{M_{2,N}}{2}A_{Z,N}^2+M_{P,N}A_{Z,N}\right),
+\qquad
+A_{Z,N}=P_{0,N}Z\exp\{(L_N+d_0M_{P,N})Z\}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Set $w=q_{\bm\delta}^{N}-q_H^N$ and $d=\norm{\bm\delta}_2$. Applying the mean-value theorem to $\mathcal H_N$ and Cauchy--Schwarz across the defect generators under Equation~\eqref{eq:theory-assumptions} gives Equation~\eqref{eq:w-bound}:
+\begin{equation}\label{eq:w-bound}
+\norm{w'}\le(L_N+dM_{P,N})\norm{w}+dP_{0,N},\qquad w(0)=0,
+\end{equation}
+so Gronwall's inequality applied to Equation~\eqref{eq:w-bound} yields
+\begin{equation}\label{eq:w-gronwall}
+\sup_{0\le z\le Z}\norm{w(z)}\le dA_{Z,N}.
+\end{equation}
+Define $\xi_{\bm\delta}=\sum_{k=1}^{3}\delta_k\xi_{k,N}$ and $R=w-\xi_{\bm\delta}$. Second-order Taylor expansion of $\mathcal H_N$ around $q_H^N$ gives
+\begin{equation}\label{eq:H-remainder}
+\mathcal H_N(q_H^N+w)-\mathcal H_N(q_H^N)-D\mathcal H_N(q_H^N)w=\mathcal R_H,\qquad
+\norm{\mathcal R_H}\le\frac{M_{2,N}}{2}\norm{w}^2,
+\end{equation}
+while the mean-value theorem applied to the defect terms gives
+\begin{equation}\label{eq:P-remainder}
+\norm{\sum_{k=1}^{3}\delta_k\bigl[\mathcal P_{k,N}(q_H^N+w)-\mathcal P_{k,N}(q_H^N)\bigr]}\le dM_{P,N}\norm{w}.
+\end{equation}
+Subtracting Equation~\eqref{eq:tangent-theory} and combining Equations~\eqref{eq:w-gronwall}, \eqref{eq:H-remainder}, and~\eqref{eq:P-remainder} yields
+\begin{equation}\label{eq:R-bound}
+\norm{R'}\le L_N\norm{R}+d^2\left(\frac{M_{2,N}}{2}A_{Z,N}^2+M_{P,N}A_{Z,N}\right),\qquad R(0)=0.
+\end{equation}
+Applying Gronwall's inequality to Equation~\eqref{eq:R-bound} establishes Equations~\eqref{eq:defect-remainder}--\eqref{eq:defect-constant}, and substituting $R=w-\xi_{\bm\delta}$ yields Equation~\eqref{eq:defect-expansion}.
+\end{proof}
+
+Because normalized tangents satisfy $\eta_{k,N}=c_k\xi_{k,N}$, if the nominal anchor and learned branches satisfy
+\begin{equation}\label{eq:error-assumptions}
+\norm{\Phi_z^{N,[m]}(q_0)-\Phi_z^N(q_0)}\le\epsilon_A,
+\qquad \norm{\widehat\rho_{\theta,k}-\eta_{k,N}}\le\epsilon_{R,k},
+\end{equation}
+then the triangle inequality applied to Theorem~\ref{thm:defect-expansion} and Equation~\eqref{eq:error-assumptions} implies that the ungated predictor obeys
+\begin{equation}\label{eq:anchor-error-bound}
+\norm{\widehat q_{\bm\eps}-q_{\bm\eps}^{N}}
+\le \epsilon_A+\sum_{k=1}^{3}|\eps_k|\epsilon_{R,k}+C'_{Z,N}\norm{\bm\eps}_2^2,
+\end{equation}
+where $C'_{Z,N}:=c_1^2 C_{Z,N}$ absorbs the leading scale normalization ($c_1=\max_k c_k$) from Equation~\eqref{eq:defect-scales}. The error decomposition in Equation~\eqref{eq:anchor-error-bound} separates numerical-anchor error $\epsilon_A$, learned response error $\epsilon_{R,k}$, and quadratic truncation $C'_{Z,N}\norm{\bm\eps}_2^2$. Constants in Equation~\eqref{eq:defect-constant} grow with $Z$ and resolution $N$, so Theorem~\ref{thm:defect-expansion} provides a finite-horizon, finite-resolution consistency result rather than a continuum stability theorem.
+
+Independent numerical checks in Figure~\ref{fig:numerical-foundation} confirm both the reference solver and Theorem~\ref{thm:defect-expansion}. Against an exact one-soliton solution at $N=2048$, ETDRK4 exhibits propagation-step convergence order 3.99 (relative $L^2$ error $2.81\times 10^{-11}$ at $\Delta z=0.0025$, mass drift $3.33\times 10^{-15}$, and attenuation-balance error $1.49\times 10^{-14}$). Under smooth periodic tapering, centered odd differences scale linearly (slope 1.000) and even remainders scale quadratically (slopes 2.000 for Raman and 1.972 for fourth-order dispersion). By contrast, the untapered fourth-order negative control degrades to even slope 0.587 due to periodic boundary mismatch.
+
+\begin{figure}[pos=ht!]
+\centering
+\includegraphics[width=\textwidth]{fig2.pdf}
+\caption{Numerical solver convergence and semidiscrete defect-expansion scaling. Panel (a) confirms fourth-order propagation-step convergence (slope 3.99) for ETDRK4 at $N=2048$. Panel (b) evaluates Fourier grid resolution relative to the $N=256$ production grid. Panels (c) and (d) confirm first-order odd-response scaling (slope 1.00) and quadratic even-remainder scaling (slopes 2.00 for Raman and 1.97 for fourth-order dispersion) under smooth periodic tapering, contrasted against quadratic-remainder breakdown (slope 0.59) on the untapered fourth-order negative control.}
+\label{fig:numerical-foundation}
+\end{figure}
+
+\section{Experimental design and confirmation results}\label{sec:results}
+
+\subsection{Data protocol, matched comparators, and statistical design}\label{sec:design}
+
+Trajectories are generated on $t\in[-15,15)$ with $N=256$ Fourier points over $z\in[0,2]$ using pseudospectral ETDRK4 ($\Delta z=0.005$, 11 saved distances) \cite{Cox2002,Kassam2005}. On representative step-halving checks, maximum endpoint discrepancy is $5.19\times 10^{-4}$ (tolerance $10^{-3}$), zero-defect mass drift is $5.47\times 10^{-5}$, and the float64 periodic tau-Poisson residual is $2.57\times 10^{-16}$. All splits are assigned at the whole-trajectory level with distinct generator seeds (11001 train, 12001 validation, and 21001--26001 across six confirmation regimes), preventing temporal leakage across saved distances.
+
+Seven principal comparators and four single-mechanism ablations are evaluated under the information constraints in Table~\ref{tab:splits-fairness}. Centered numerical sensitivity uses second-order finite differences \cite{Fornberg1988} around the zero-defect anchor:
+\begin{equation}\label{eq:centered-tangent}
+\eta_k^{[h]}(z)=\frac{q_{h\mathbf e_k}(z)-q_{-h\mathbf e_k}(z)}{2h},\qquad h=0.05,
+\end{equation}
+requiring seven complete PDE solves per query trajectory online. All FNO-family learned methods share four spectral blocks, 28 modes, width 40, batch size 64, AdamW optimization, and weight decay $10^{-5}$. Training applies a 60-epoch cap (early stopping patience 10 after 25 epochs) and an identical two-candidate validation-only learning-rate search ($7.5\times 10^{-4}$, $1.5\times 10^{-3}$). Principal learned models use five matched seeds ($0,\dots,4$), and ablations (HB-NoGate, HB-NoSourceJet, HB-NoTau, HB-NoTangent) use seeds $0,1,2$. Uncertainty is quantified via 10,000-draw paired hierarchical bootstrap intervals resampling training seed first and independent trajectory second \cite{FieldWelsh2007}. Deterministic comparators are paired across each candidate seed without inflating trajectory sample size.
+
+\begin{table}[pos=ht!]
+\centering
+\caption{Trajectory-level data regimes (top) and comparator fairness boundaries (bottom).}
+\label{tab:splits-fairness}
+\footnotesize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabularx}{\textwidth}{@{}P{0.17\textwidth}P{0.08\textwidth}Y Y Y@{}}
+\toprule
+Split / Method & Count / Seeds & Pulse or model family & Equation parameters $(\alpha,\beta)$ & Normalized defects / info access \\
+\midrule
+Training / Validation & 800 / 160 & sech, Gaussian; amp $[0.65,1.35]$, width $[0.8,1.5]$, $|\mathrm{chirp}|\le 0.55$ & $\alpha\in[0.40,0.60]$, $\beta\in[0.03,0.07]$ & $|\eps_k|\le 0.85$, $a\ge 0$; $0\le z\le 1$ \\
+ID / Family OOD & 200 / 200 & ID: same; Family: super-Gaussian, double pulse & Training range & Training defect range; $z=2$ eval \\
+Pulse / Equation OOD & 200 / 200 & Pulse: amp $[1.45,1.80]$, width $[0.5,0.7]\cup[1.6,1.9]$, $|\mathrm{chirp}|\in[0.8,1.2]$ & Equation: $\alpha\in[0.30,0.37]\cup[0.63,0.70]$, $\beta\in[0.012,0.022]\cup[0.082,0.10]$ & Training defect range; $z=2$ eval \\
+Defect / Compound OOD & 200 / 200 & Defect: training; Compound: Pulse OOD & Defect: training; Compound: Equation OOD & Defect: $|\eps_k|\in[1.05,1.55]$; Compound: train defects \\
+\midrule
+Integrable anchor & 1 (determ.) & Audited Strang--RK4 flow $\Phi_z^{[m]}$ & Full $(\alpha,\beta)$ & Zero-defect only; no learned weights \\
+Centered sensitivity & 1 (determ.) & Intrusive Equation~\eqref{eq:centered-tangent} reference & Full $(\alpha,\beta,\bm\delta)$ & Seven online PDE solves per query \\
+FNO / DeepONet & 5 seeds & Full-map spectral or branch--trunk & Raw query $(q_0,\alpha,\beta,\bm\delta,z)$ & No nominal anchor, tau, or tangents \\
+Residual-FNO & 5 seeds & Same nominal anchor plus residual FNO & Raw query plus $\Phi_z^{[m]}(q_0)$ & No defect split, tau, source jet, or gate \\
+Derivative-FNO & 5 seeds & Full-map FNO with tangent loss & Raw query plus training $\eta_k^{[h]}$ & Same tangent-target budget as HirotaBridge \\
+HirotaBridge & 5 seeds & Anchored defect-branch FNO + tau + gate & Raw query, $\Phi_z^{[m]}(q_0)$, tau, train $\eta_k^{[h]}$ & Confirmation data excluded from tuning/bounds \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Six-regime primary confirmation, ablations, and runtime cost}\label{sec:main-results}
+
+Primary endpoint errors at $z=2$ across all 46,800 paired confirmation records are reported in Table~\ref{tab:endpoint-errors} and visualized with paired contrasts in Figure~\ref{fig:paired-effects}. Full-map predictors deteriorate substantially beyond $z=1$: FNO reaches 0.3677 in ID and 1.1771 in Pulse OOD, Derivative-FNO reaches 0.3693 and 1.2456, and DeepONet reaches 0.5272 and 1.8518. HirotaBridge lowers error to 0.1073 in ID (paired difference versus FNO $-0.2605$, $[-0.2935,-0.2263]$) and 0.3286 in Pulse OOD ($-0.8483$, $[-0.9041,-0.7920]$). However, comparison against the nominal integrable anchor shows near-parity in Family (0.1350 vs 0.1350), Equation (0.1148 vs 0.1148), and Compound OOD (0.3431 vs 0.3431). In addition, paired intervals cross zero in ID ($+0.0031$, $[-0.0049,0.0122]$) and Defect OOD ($+0.0042$, $[-0.0266,0.0352]$).
+
+\begin{table}[pos=ht!]
+\centering
+\caption{Endpoint relative complex-field $L^2$ error at $z=2$ (regime mean and 95\% hierarchical bootstrap interval; lower is better).}
+\label{tab:endpoint-errors}
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Method & ID & Family & Pulse & Equation & Defect & Compound \\
+\midrule
+Centered sensitivity & \begin{tabular}{@{}c@{}}$0.0158$\\$[0.0124,0.0200]$\end{tabular} & \begin{tabular}{@{}c@{}}$0.0491$\\$[0.0408,0.0579]$\end{tabular} & \begin{tabular}{@{}c@{}}$0.1677$\\$[0.1352,0.2036]$\end{tabular} & \begin{tabular}{@{}c@{}}$0.0208$\\$[0.0162,0.0264]$\end{tabular} & \begin{tabular}{@{}c@{}}$0.1082$\\$[0.0926,0.1245]$\end{tabular} & \begin{tabular}{@{}c@{}}$0.2056$\\$[0.1577,0.2621]$\end{tabular} \\
+Integrable anchor & \begin{tabular}{@{}c@{}}$0.1042$\\$[0.0929,0.1167]$\end{tabular} & \begin{tabular}{@{}c@{}}$0.1350$\\$[0.1201,0.1504]$\end{tabular} & \begin{tabular}{@{}c@{}}$0.3287$\\$[0.2810,0.3802]$\end{tabular} & \begin{tabular}{@{}c@{}}$0.1148$\\$[0.1005,0.1308]$\end{tabular} & \begin{tabular}{@{}c@{}}$0.3156$\\$[0.2922,0.3394]$\end{tabular} & \begin{tabular}{@{}c@{}}$0.3431$\\$[0.2920,0.3985]$\end{tabular} \\
+Residual-FNO & \begin{tabular}{@{}c@{}}$0.1254$\\$[0.1005,0.1536]$\end{tabular} & \begin{tabular}{@{}c@{}}$0.1657$\\$[0.1451,0.1879]$\end{tabular} & \begin{tabular}{@{}c@{}}$0.4078$\\$[0.3670,0.4511]$\end{tabular} & \begin{tabular}{@{}c@{}}$0.1432$\\$[0.1246,0.1631]$\end{tabular} & \begin{tabular}{@{}c@{}}$0.2673$\\$[0.2411,0.2944]$\end{tabular} & \begin{tabular}{@{}c@{}}$0.4096$\\$[0.3745,0.4465]$\end{tabular} \\
+HirotaBridge & \begin{tabular}{@{}c@{}}$0.1073$\\$[0.0964,0.1192]$\end{tabular} & \begin{tabular}{@{}c@{}}$0.1350$\\$[0.1285,0.1419]$\end{tabular} & \begin{tabular}{@{}c@{}}$0.3286$\\$[0.3067,0.3513]$\end{tabular} & \begin{tabular}{@{}c@{}}$0.1148$\\$[0.1082,0.1215]$\end{tabular} & \begin{tabular}{@{}c@{}}$0.3198$\\$[0.2862,0.3551]$\end{tabular} & \begin{tabular}{@{}c@{}}$0.3431$\\$[0.3195,0.3670]$\end{tabular} \\
+FNO & \begin{tabular}{@{}c@{}}$0.3677$\\$[0.3300,0.4030]$\end{tabular} & \begin{tabular}{@{}c@{}}$0.6428$\\$[0.6087,0.6782]$\end{tabular} & \begin{tabular}{@{}c@{}}$1.1771$\\$[1.1152,1.2388]$\end{tabular} & \begin{tabular}{@{}c@{}}$0.5307$\\$[0.4882,0.5732]$\end{tabular} & \begin{tabular}{@{}c@{}}$0.3555$\\$[0.3216,0.3887]$\end{tabular} & \begin{tabular}{@{}c@{}}$1.1478$\\$[1.0906,1.2073]$\end{tabular} \\
+Derivative-informed FNO & \begin{tabular}{@{}c@{}}$0.3693$\\$[0.3231,0.4284]$\end{tabular} & \begin{tabular}{@{}c@{}}$0.6573$\\$[0.6018,0.7247]$\end{tabular} & \begin{tabular}{@{}c@{}}$1.2456$\\$[1.1703,1.3226]$\end{tabular} & \begin{tabular}{@{}c@{}}$0.5326$\\$[0.4707,0.6093]$\end{tabular} & \begin{tabular}{@{}c@{}}$0.3568$\\$[0.3142,0.4070]$\end{tabular} & \begin{tabular}{@{}c@{}}$1.2122$\\$[1.1302,1.2956]$\end{tabular} \\
+DeepONet & \begin{tabular}{@{}c@{}}$0.5272$\\$[0.4923,0.5632]$\end{tabular} & \begin{tabular}{@{}c@{}}$0.8515$\\$[0.8177,0.8868]$\end{tabular} & \begin{tabular}{@{}c@{}}$1.8518$\\$[1.7856,1.9177]$\end{tabular} & \begin{tabular}{@{}c@{}}$0.7677$\\$[0.7160,0.8202]$\end{tabular} & \begin{tabular}{@{}c@{}}$0.5330$\\$[0.5019,0.5642]$\end{tabular} & \begin{tabular}{@{}c@{}}$1.8742$\\$[1.8028,1.9449]$\end{tabular} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[pos=ht!]
+\centering
+\includegraphics[width=\textwidth]{fig3.pdf}
+\caption{Six-regime confirmation endpoint errors at $z=2$ and paired hierarchical bootstrap contrasts. Panel (a) displays regime means and 95\% hierarchical bootstrap intervals across all seven methods on a logarithmic scale. Panel (b) plots paired endpoint differences (HirotaBridge minus comparator; negative values favor HirotaBridge), highlighting lowest error for centered sensitivities in all six regimes and the Defect OOD reversal favoring Residual-FNO ($+0.0523$, $[0.0108,0.0928]$).}
+\label{fig:paired-effects}
+\end{figure}
+
+Against the matched Residual-FNO control sharing the same nominal anchor, HirotaBridge achieves lower error under Family ($-0.0308$, $[-0.0515,-0.0116]$), Pulse ($-0.0793$, $[-0.1156,-0.0456]$), Equation ($-0.0285$, $[-0.0468,-0.0115]$), and Compound OOD ($-0.0666$, $[-0.0937,-0.0414]$). In distribution, the contrast remains statistically unresolved ($-0.0182$, $[-0.0456,0.0064]$). Under Defect OOD, however, Residual-FNO attains 0.2673 compared with 0.3198 for HirotaBridge (paired difference $+0.0523$, $[0.0108,0.0928]$), falsifying uniform dominance for explicit perturbative decomposition. Field intensity and absolute error maps for the predeclared median-reference-peak trajectories are shown in Figure~\ref{fig:field-maps}. On ID trajectory 80, HirotaBridge retains lower error (0.100 vs 0.148 for Residual-FNO and 0.190 for FNO). On Defect OOD trajectory 107, single-trajectory variance (0.280 vs 0.434 vs 0.072) contrasts with the 200-trajectory regime means (0.3198 vs 0.2673 vs 0.3555), showing why single-trajectory plots cannot replace paired regime inference.
+
+\begin{figure}[pos=ht!]
+\centering
+\includegraphics[width=\textwidth]{fig4.pdf}
+\caption{Space--propagation wave intensity and absolute complex-field error maps for predeclared median-reference-peak trajectories in ID (trajectory 80, top) and Defect OOD (trajectory 107, bottom). Dashed horizontal lines mark the end of the training horizon ($z=1.0$). Error panels within each row share a common color scale.}
+\label{fig:field-maps}
+\end{figure}
+
+Mechanism attributions across the four single-component ablations and secondary diagnostics are shown in Figure~\ref{fig:ablations}. Removing the base-state support gate increases Compound OOD error from 0.3431 to 0.5036 (paired difference $-0.1607$, $[-0.1966,-0.1332]$). In contrast, ID ($-0.000005$) and Defect OOD ($-0.000086$) intervals straddle zero because base-state features remain inside training bounds under pure defect shifts. Removing the analytic source jet degrades ID accuracy from 0.1073 to 0.1367 ($-0.0296$, $[-0.0359,-0.0232]$). Removing periodic tau yields intervals crossing zero in ID ($-0.0185$, $[-0.0316,0.0011]$) and Defect OOD ($-0.0394$, $[-0.0724,0.0067]$). Removing tangent supervision slightly improves ID error (0.1012 vs 0.1073; paired $+0.0059$, $[0.0003,0.0134]$), confirming that tangent loss is not an empirical accuracy driver. Secondary diagnostics (intensity, spectrum, mass-balance, and $L^\infty$ errors) track the complex-$L^2$ ordering consistently.
+
+\begin{figure}[pos=ht!]
+\centering
+\includegraphics[width=\textwidth]{fig5.pdf}
+\caption{Mechanism ablation contrasts and multi-diagnostic error decomposition at $z=2$. Panel (a) shows three-seed paired ablation differences (full HirotaBridge minus ablated model) with 95\% hierarchical bootstrap intervals, isolating Compound OOD support-gate rescue ($-0.1607$) and ID source-jet benefit ($-0.0296$) alongside null tau and tangent contrasts. Panel (b) compares five normalized diagnostics across ID and Defect OOD.}
+\label{fig:ablations}
+\end{figure}
+
+Measured T4 execution latencies and batch amortization curves are shown in Figure~\ref{fig:accuracy-cost}. At batch size 1 across all 11 saved distances, centered sensitivity requires 6042.78 ms per trajectory (lowest error across all six regimes). By comparison, the integrable anchor requires 477.55 ms, Residual-FNO requires 492.27 ms, and HirotaBridge requires 544.87 ms (+14.10\% overhead over the anchor). Unanchored operators run faster (30.17 ms FNO, 35.38 ms Derivative-FNO, 8.95 ms DeepONet) at the cost of severe horizon-extrapolation failure. Under batched inference, HirotaBridge latency drops to 32.67 ms at batch 16 and 8.37 ms at batch 64, whereas seven-solve centered sensitivities do not amortize across parameter queries. Mean T4 training time per seed is 19.88 s (91.59 MB peak GPU memory, 192,622 parameter elements) for HirotaBridge versus 16.89 s for Residual-FNO and 16.83 s for FNO.
+
+\begin{figure}[pos=ht!]
+\centering
+\includegraphics[width=\textwidth]{fig6.pdf}
+\caption{Repeated-query accuracy--cost operating points and batch amortization on the T4 GPU profile. Panel (a) plots batch-1 time per trajectory across 11 saved distances against five-regime mean OOD error, distinguishing intrusive seven-solve sensitivities (6042.78 ms) from solver-anchored models (492.27--544.87 ms) and unanchored operators (8.95--35.38 ms). Panel (b) reports batch amortization at batch sizes 1, 16, and 64.}
+\label{fig:accuracy-cost}
+\end{figure}
+
+\subsection{Five-seed adaptive-gate confirmation and Perturbed KdV generalization}\label{sec:adaptive-kdv}
+
+To evaluate Equation~\eqref{eq:adaptive-gate} at full $N=256$ resolution without reusing primary confirmation seeds, an independent five-seed cohort was trained on Hirota-NLS (seeds $0,\dots,4$). The split uses 800 training trajectories over $0\le z\le 1$, 160 validation trajectories, and six fresh 200-trajectory confirmation regimes with generator seeds 31001--36001 evaluated at $z=2$. Validation selects learning rate $1.5\times 10^{-3}$ across all four learned models. To test generality beyond one-soliton complex-envelope dynamics, a second near-integrable PDE system---the Perturbed Korteweg--de Vries (KdV) equation with two-soliton overtaking collisions---was evaluated over $x\in[-20,20)$, $N=256$, and $t\in[0,2]$:
+\begin{equation}\label{eq:perturbed-kdv}
+u_t+\alpha u u_x+\beta u_{xxx}=-\varepsilon_1 u+\varepsilon_2 u_{xx}-\varepsilon_3 u_{xxxxx},
+\end{equation}
+where in Equation~\eqref{eq:perturbed-kdv}, $\varepsilon_1\ge 0$ governs linear damping, $\varepsilon_2\ge 0$ governs Burgers viscosity, and $\varepsilon_3\in\R$ governs fifth-order Kawahara dispersion. These defects are scaled by $(0.08,0.01,0.001)$ with 2/3-dealiased ETDRK4 reference integration ($\Delta t=0.002$; measured convergence order 4.12 against exact solitons, $L^2$ error $2.30\times 10^{-9}$ at $\Delta t=0.002$, and two-soliton decay ratio 0.8078). Adapting the periodic bilinear curvature lift to KdV replaces $|q|^2-\mu$ by $u-\bar{u}$ ($\sigma_{xx}=u-\bar{u}$, $\int\sigma\,\dd x=0$) and pairs a 128-step Strang--RK4 integrable anchor with exact $t=0$ defect tangent sources $(-s_0 u_0,\,s_1 u_{0,xx},\,-s_2 u_{0,xxxxx})$. Five seeds are trained across 600 training ($0\le t\le 1$), 120 validation, and six 150-trajectory confirmation regimes (seeds 51001--56001, where Family OOD evaluates three-soliton and wave-packet profiles). All numerical models share four Fourier blocks, width 40, 28 modes, 186,683--188,202 parameters, and matched two-learning-rate validation tuning (selecting $1.5\times 10^{-3}$ across every model). Mean training wall time per seed is 65.6--84.7 s on Hirota-NLS and 39.1--52.1 s on Perturbed KdV at 123.5--127.5 MB peak GPU memory.
+
+Both confirmation cohorts are summarized numerically in Table~\ref{tab:adaptive-kdv} and compared graphically in Figure~\ref{fig:adaptive-kdv}. On Hirota-NLS, the two-factor adaptive gate eliminates the pure defect-shift blind spot of base-only gating, reducing Defect OOD error from 0.5624 to 0.3137 (paired difference $-0.2486$, 95\% interval $[-0.3103,-0.1861]$). Mean defect gate activation drops from 1.0000 to 0.0060 while in-distribution gate activation remains 0.9999. Adaptive-gated HirotaBridge edges Residual-FNO numerically on Defect OOD (0.3137 versus 0.3435; paired difference $-0.0297$, $[-0.0821,0.0174]$). Adaptive gating also outperforms Residual-FNO across Family ($0.1098$ vs $0.1713$, $-0.0616$), Pulse ($0.3603$ vs $0.4347$, $-0.0744$), Equation ($0.1086$ vs $0.1733$, $-0.0647$), and Compound OOD ($0.3320$ vs $0.4157$, $-0.0837$). In distribution, however, Residual-FNO achieves lower error than adaptive-gated HirotaBridge (0.1412 versus 0.1799; paired difference $+0.0386$, $[-0.0081,0.0852]$). That gap arises because the $z^2\mathcal{C}_{\theta,k}$ tangent parameterization in Equation~\eqref{eq:source-consistent-branch} amplifies residual-learning errors quadratically under $z=2$ extrapolation relative to the linear $z$ scaling used by Residual-FNO.
+
+On Perturbed KdV, the two-factor adaptive gate likewise prevents catastrophic base-gate defect overshoot, lowering Defect OOD error from 1.1470 to 0.5424 (paired difference $-0.6047$, $[-0.6894,-0.5251]$). Mean defect gate factor drops to 0.0009, versus 0.9964 for base gating. Adaptive gating also outperforms Residual-FNO on Pulse (0.3667 versus 0.5178, $-0.1511$), Equation (0.1701 versus 0.2125, $-0.0425$), and Compound OOD (0.3012 versus 0.4051, $-0.1039$). At the same time, Perturbed KdV reveals clear regime boundaries. Residual-FNO outperforms adaptive-gated KdVBridge in-distribution (0.2080 versus 0.3215; paired difference $+0.1135$, $[0.0738,0.1506]$). Residual-FNO also leads on Family OOD (0.2822 versus 0.4058; paired $+0.1236$, $[0.1021,0.1459]$) and Defect OOD (0.4949 versus 0.5424; paired $+0.0474$, $[0.0167,0.0721]$). In Perturbed KdV Defect OOD, adaptive gating contracts cleanly back to the nominal integrable anchor (0.5424 versus 0.5425). In contrast, the unconstrained linear-horizon residual correction in Residual-FNO still captures genuine dissipative attenuation below the undamped anchor error. These cross-PDE results show that two-factor support gating reliably suppresses catastrophic OOD drift toward the nominal solver. Support gating does not uniformly surpass direct residual anchoring when nonintegrable defects remain learnable or when quadratic $z^2$ tangent terms amplify extrapolation variance.
+
+\begin{table}[pos=ht!]
+\centering
+\caption{Five-seed $N=256$ fresh-seed confirmation on Hirota-NLS (top) and Perturbed KdV two-soliton collisions (bottom); endpoint relative $L^2$ error (regime mean and 95\% hierarchical bootstrap interval; lower is better).}
+\label{tab:adaptive-kdv}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+System / Method & ID & Family & Pulse & Equation & Defect & Compound \\
+\midrule
+Hirota-NLS: Integrable anchor & \begin{tabular}{@{}c@{}}$0.0836$\\$[0.0721,0.0962]$\end{tabular} & \begin{tabular}{@{}c@{}}$0.1064$\\$[0.0928,0.1208]$\end{tabular} & \begin{tabular}{@{}c@{}}$0.3603$\\$[0.3077,0.4161]$\end{tabular} & \begin{tabular}{@{}c@{}}$0.1086$\\$[0.0951,0.1228]$\end{tabular} & \begin{tabular}{@{}c@{}}$0.3150$\\$[0.2900,0.3411]$\end{tabular} & \begin{tabular}{@{}c@{}}$0.3320$\\$[0.2810,0.3866]$\end{tabular} \\
+Hirota-NLS: Residual-FNO & \begin{tabular}{@{}c@{}}$0.1412$\\$[0.1073,0.1688]$\end{tabular} & \begin{tabular}{@{}c@{}}$0.1713$\\$[0.1445,0.1940]$\end{tabular} & \begin{tabular}{@{}c@{}}$0.4347$\\$[0.4024,0.4653]$\end{tabular} & \begin{tabular}{@{}c@{}}$0.1733$\\$[0.1417,0.1984]$\end{tabular} & \begin{tabular}{@{}c@{}}$0.3435$\\$[0.2965,0.3954]$\end{tabular} & \begin{tabular}{@{}c@{}}$0.4157$\\$[0.3872,0.4433]$\end{tabular} \\
+Hirota-NLS: HB-NoGate & \begin{tabular}{@{}c@{}}$0.1819$\\$[0.1534,0.2126]$\end{tabular} & \begin{tabular}{@{}c@{}}$0.2847$\\$[0.2492,0.3211]$\end{tabular} & \begin{tabular}{@{}c@{}}$0.9377$\\$[0.8514,1.0230]$\end{tabular} & \begin{tabular}{@{}c@{}}$0.2898$\\$[0.2486,0.3354]$\end{tabular} & \begin{tabular}{@{}c@{}}$0.5995$\\$[0.4897,0.7100]$\end{tabular} & \begin{tabular}{@{}c@{}}$0.8719$\\$[0.8014,0.9432]$\end{tabular} \\
+Hirota-NLS: BaseGate & \begin{tabular}{@{}c@{}}$0.1713$\\$[0.1510,0.1921]$\end{tabular} & \begin{tabular}{@{}c@{}}$0.1096$\\$[0.1030,0.1162]$\end{tabular} & \begin{tabular}{@{}c@{}}$0.3603$\\$[0.3360,0.3855]$\end{tabular} & \begin{tabular}{@{}c@{}}$0.1086$\\$[0.1025,0.1150]$\end{tabular} & \begin{tabular}{@{}c@{}}$0.5624$\\$[0.4961,0.6286]$\end{tabular} & \begin{tabular}{@{}c@{}}$0.3320$\\$[0.3088,0.3557]$\end{tabular} \\
+Hirota-NLS: AdaptiveGate & \begin{tabular}{@{}c@{}}$0.1799$\\$[0.1530,0.2097]$\end{tabular} & \begin{tabular}{@{}c@{}}$0.1098$\\$[0.1033,0.1168]$\end{tabular} & \begin{tabular}{@{}c@{}}$0.3603$\\$[0.3361,0.3856]$\end{tabular} & \begin{tabular}{@{}c@{}}$0.1086$\\$[0.1024,0.1150]$\end{tabular} & \begin{tabular}{@{}c@{}}$0.3137$\\$[0.3022,0.3255]$\end{tabular} & \begin{tabular}{@{}c@{}}$0.3320$\\$[0.3088,0.3562]$\end{tabular} \\
+\midrule
+KdV: Integrable anchor & \begin{tabular}{@{}c@{}}$0.1468$\\$[0.1270,0.1670]$\end{tabular} & \begin{tabular}{@{}c@{}}$0.1822$\\$[0.1555,0.2104]$\end{tabular} & \begin{tabular}{@{}c@{}}$0.3235$\\$[0.2948,0.3531]$\end{tabular} & \begin{tabular}{@{}c@{}}$0.1701$\\$[0.1497,0.1913]$\end{tabular} & \begin{tabular}{@{}c@{}}$0.5425$\\$[0.5194,0.5648]$\end{tabular} & \begin{tabular}{@{}c@{}}$0.3012$\\$[0.2645,0.3392]$\end{tabular} \\
+KdV: Residual-FNO & \begin{tabular}{@{}c@{}}$0.2080$\\$[0.1818,0.2382]$\end{tabular} & \begin{tabular}{@{}c@{}}$0.2822$\\$[0.2534,0.3120]$\end{tabular} & \begin{tabular}{@{}c@{}}$0.5178$\\$[0.4740,0.5643]$\end{tabular} & \begin{tabular}{@{}c@{}}$0.2125$\\$[0.1921,0.2356]$\end{tabular} & \begin{tabular}{@{}c@{}}$0.4949$\\$[0.4660,0.5293]$\end{tabular} & \begin{tabular}{@{}c@{}}$0.4051$\\$[0.3660,0.4411]$\end{tabular} \\
+KdV: KdVBridge-NoGate & \begin{tabular}{@{}c@{}}$0.3206$\\$[0.2784,0.3662]$\end{tabular} & \begin{tabular}{@{}c@{}}$0.4585$\\$[0.4120,0.5077]$\end{tabular} & \begin{tabular}{@{}c@{}}$0.8145$\\$[0.7437,0.8905]$\end{tabular} & \begin{tabular}{@{}c@{}}$0.4047$\\$[0.3470,0.4751]$\end{tabular} & \begin{tabular}{@{}c@{}}$1.1508$\\$[1.0354,1.2734]$\end{tabular} & \begin{tabular}{@{}c@{}}$0.6655$\\$[0.5842,0.7581]$\end{tabular} \\
+KdV: KdVBridge-BaseGate & \begin{tabular}{@{}c@{}}$0.3200$\\$[0.2846,0.3576]$\end{tabular} & \begin{tabular}{@{}c@{}}$0.4039$\\$[0.3648,0.4448]$\end{tabular} & \begin{tabular}{@{}c@{}}$0.3666$\\$[0.3483,0.3856]$\end{tabular} & \begin{tabular}{@{}c@{}}$0.1701$\\$[0.1610,0.1794]$\end{tabular} & \begin{tabular}{@{}c@{}}$1.1470$\\$[1.0640,1.2364]$\end{tabular} & \begin{tabular}{@{}c@{}}$0.3012$\\$[0.2846,0.3179]$\end{tabular} \\
+KdV: KdVBridge-AdaptiveGate & \begin{tabular}{@{}c@{}}$0.3215$\\$[0.2890,0.3552]$\end{tabular} & \begin{tabular}{@{}c@{}}$0.4058$\\$[0.3675,0.4462]$\end{tabular} & \begin{tabular}{@{}c@{}}$0.3667$\\$[0.3487,0.3854]$\end{tabular} & \begin{tabular}{@{}c@{}}$0.1701$\\$[0.1610,0.1792]$\end{tabular} & \begin{tabular}{@{}c@{}}$0.5424$\\$[0.5322,0.5524]$\end{tabular} & \begin{tabular}{@{}c@{}}$0.3012$\\$[0.2849,0.3176]$\end{tabular} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[pos=ht!]
+\centering
+\includegraphics[width=\textwidth]{fig7.pdf}
+\caption{Five-seed $N=256$ fresh-seed confirmation on Hirota-NLS (Panel (a), seeds 31001--36001) and Perturbed KdV two-soliton overtaking collisions (Panel (b), seeds 51001--56001). Two-factor adaptive gating eliminates base-gate defect overshoot on both PDEs ($0.5624 \to 0.3137$ and $1.1470 \to 0.5424$), whereas matched Residual-FNO outperforms adaptive gating in-distribution on Hirota-NLS (0.1412 vs 0.1799) and across ID, Family, and Defect regimes on Perturbed KdV.}
+\label{fig:adaptive-kdv}
+\end{figure}
+
+\section{Scope, assumptions, and validity boundaries}\label{sec:boundaries}
+
+Five methodological, theoretical, and operational boundaries govern all conclusions in this study and are summarized in Table~\ref{tab:validity-boundaries}. First, Equation~\eqref{eq:perturbed-hirota} uses controlled dimensionless parameters without stochastic amplifier noise, polarization coupling, experimental noise, or calibration to physical fiber units. Second, Theorem~\ref{thm:defect-expansion} holds on a bounded tube $U_N$ over finite $Z$ at fixed Fourier resolution $N$. Because constants in Equation~\eqref{eq:defect-constant} depend on $N$ and $Z$, no uniform-in-resolution or continuum Sobolev stability bound is proved. Third, support contraction in Equations~\eqref{eq:support-gate} and \eqref{eq:gate-contraction} contracts displacement toward $\Phi_z^{[m]}(q_0)$ rather than toward the unknown perturbed truth $q_{\bm\eps}$. That contraction supplies no probabilistic coverage or no-harm guarantee, and base-state features alone cannot detect pure defect shifts. Fourth, tangent supervision ($\mathcal{L}_\eta$) and periodic tau descriptors retain mathematical coherence but show null or slightly adverse endpoint contrasts in primary ablations. Moreover, quadratic $z^2$ tangent scaling amplifies in-distribution extrapolation error relative to Residual-FNO on both PDEs, and SC-FNO and SC-NO establish prior art for sensitivity supervision. Fifth, T4 latencies apply strictly to the measured GPU implementation and exclude offline data generation and training cost. Likewise, five-seed $N=256$ adaptive-gate confirmation on fresh Hirota-NLS and Perturbed KdV seeds covers controlled synthetic PDEs without stochastic experimental noise.
+
+\begin{table}[pos=ht!]
+\centering
+\caption{Validity boundaries, operational assumptions, and supported operating scope.}
+\label{tab:validity-boundaries}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{@{}P{0.20\textwidth}Y Y Y@{}}
+\toprule
+Boundary axis & Governing assumption & Supported conclusion & Prohibited extrapolation \\
+\midrule
+Physical model & Dimensionless perturbed Hirota and KdV PDEs with smooth periodic data & Mechanism falsification within controlled synthetic regimes & Real optical-fiber deployment, noise, or polarization \\
+Perturbation theory & Fixed-$N$ semidiscrete tube $U_N$, finite $Z$, small $\norm{\bm\delta}_2$ & Quadratic remainder bound $C_{Z,N}\norm{\bm\delta}_2^2$ (Theorem~\ref{thm:defect-expansion}) & Continuum PDE regularity or uniform-in-$N$ stability \\
+Support contraction & Six base-state features calibrated on training percentiles & Compound OOD rescue (0.5036 to 0.3431) via anchor reversion & Formal no-harm guarantee or defect-shift detection by $\gamma_{\mathrm{base}}$ \\
+Defect and tangent mechanisms & Zero-defect centered tangents; $z^2$ branch correction & ID benefit from source jet ($-0.0296$); Residual-FNO wins ID and KdV Defect & Uniform dominance of tangent loss, $z^2$ branches, or tau features on all shifts \\
+Adaptive gate and cross-PDE scope & Two-factor gate in Equation~\eqref{eq:adaptive-gate}; 5-seed $N=256$ Hirota-NLS and KdV & Defect rescue on Hirota (0.5624 to 0.3137) and KdV (1.1470 to 0.5424) & Uniform advantage over Residual-FNO on ID, Family, or KdV Defect shifts \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Conclusion}\label{sec:conclusion}
+
+HirotaBridge formulates near-integrable wave propagation around an audited Strang--RK4 integrable anchor, combining normalized defect-conditioned Fourier branches, periodic bilinear curvature descriptors, source-consistent initial jets, and deterministic support contraction. A finite-interval first-order defect expansion with explicit $N$-dependent quadratic remainder is proved for the Fourier semidiscretization and verified against symbolic bilinear identities and fourth-order ETDRK4 convergence diagnostics. Across six independent confirmation regimes evaluated beyond the training horizon, solver anchoring eliminates the large extrapolation errors of full-map FNO and DeepONet, and base-state reversion rescues compound shifts from 0.5036 to 0.3431. Five-seed $N=256$ confirmation tests both Hirota-NLS and Perturbed KdV two-soliton collisions. Those runs show that a two-factor adaptive defect gate removes the pure defect-shift blind spot (0.5624 to 0.3137 on Hirota-NLS; 1.1470 to 0.5424 on Perturbed KdV). Conversely, matched Residual-FNO achieves lower error in-distribution on Hirota-NLS (0.1412 versus 0.1799) and on ID, Family, and Defect regimes on Perturbed KdV (0.2080, 0.2822, and 0.4949 versus 0.3215, 0.4058, and 0.5424). Tangent supervision and tau descriptors provide no confirmed endpoint benefit, and seven-solve centered sensitivities remain most accurate across every Hirota regime. Within these verified boundaries, solver-anchored two-factor gated operators provide an interpretable, batch-amortizable intermediate tier between full-map neural surrogates and intrusive numerical sensitivities.
+
+\section*{Data and code availability}
+Supporting data and code for this study are publicly available at \url{https://github.com/Thien-y1502/hirotabridge-neural-operator-artifact}.
+
+\section*{Declaration of competing interest}
+The authors confirm no competing interests.
+
+\FloatBarrier
+\begin{thebibliography}{99}
+
+\bibitem{Hirota1973} Hirota, R. (1973). Exact envelope-soliton solutions of a nonlinear wave equation. Journal of Mathematical Physics, 14(7), 805--809. https://doi.org/10.1063/1.1666399
+
+\bibitem{Wai1986} Wai, P. K. A., Menyuk, C. R., Lee, Y. C., \& Chen, H. H. (1986). Nonlinear pulse propagation in the neighborhood of the zero-dispersion wavelength of monomode optical fibers. Optics Letters, 11(7), 464--466. https://doi.org/10.1364/OL.11.000464
+
+\bibitem{Ohkuma1987} Ohkuma, K., Ichikawa, Y. H., \& Abe, Y. (1987). Soliton propagation along optical fibers. Optics Letters, 12(7), 516--518. https://doi.org/10.1364/OL.12.000516
+
+\bibitem{Dudley2006} Dudley, J. M., Genty, G., \& Coen, S. (2006). Supercontinuum generation in photonic crystal fiber. Reviews of Modern Physics, 78(4), 1135--1184. https://doi.org/10.1103/RevModPhys.78.1135
+
+\bibitem{Lu2021DeepONet} Lu, L., Jin, P., Pang, G., Zhang, Z., \& Karniadakis, G. E. (2021). Learning nonlinear operators via DeepONet based on the universal approximation theorem of operators. Nature Machine Intelligence, 3(3), 218--229. https://doi.org/10.1038/s42256-021-00302-5
+
+\bibitem{Kovachki2023} Kovachki, N., Li, Z., Liu, B., Azizzadenesheli, K., Bhattacharya, K., Stuart, A., \& Anandkumar, A. (2023). Neural operator: Learning maps between function spaces with applications to PDEs. Journal of Machine Learning Research, 24(89), 1--97.
+
+\bibitem{Raissi2019} Raissi, M., Perdikaris, P., \& Karniadakis, G. E. (2019). Physics-informed neural networks: A deep learning framework for solving forward and inverse problems involving nonlinear partial differential equations. Journal of Computational Physics, 378, 686--707. https://doi.org/10.1016/j.jcp.2018.10.045
+
+\bibitem{Wan2025MFNO} Wan, Z., Qi, M., Yan, Y., Lv, C., \& Lu, B. (2025). Utilizing the modified Fourier neural operator to predict the dynamics of vector optical solitons. Optics Express, 33(4), 7345. https://doi.org/10.1364/OE.550845
+
+\bibitem{Li2025OpticalFNO} Li, Q., Shi, K., Yu, S., Sui, H., Luo, B., \& Zhu, H. (2025). Predicting some optical-soliton dynamic features in a fiber via the Fourier neural operator. Optics \& Laser Technology, 186, 112769. https://doi.org/10.1016/j.optlastec.2025.112769
+
+\bibitem{Zhang2025HybridFNO} Zhang, T., Pan, Y., Zheng, J., Cai, X., Wang, D., Zhou, X., \& Zhang, F. (2025). Fourier Neural Operator accelerated fast and accurate optical fiber transmission modeling. Journal of Lightwave Technology, 43(8), 3592--3604. https://doi.org/10.1109/JLT.2025.3529043
+
+\bibitem{Zeng2025EFNO} Zeng, Y., He, Z., Ma, X., Zhu, G., \& Zhu, X. (2025). Predicting ultrafast nonlinear dynamics in fiber optics with the enhanced Fourier neural operator. Optics \& Laser Technology, 194, 114503. https://doi.org/10.1016/j.optlastec.2025.114503
+
+\bibitem{Zeng2025ConditionalFNO} Zeng, Y., Ma, X., Cui, Q., Zhu, G., \& Zhu, X. (2025). Conditional Fourier neural operator for prediction of ultrafast nonlinear dynamics in optical fibers. Journal of Lightwave Technology, 44(2), 665--672. https://doi.org/10.1109/JLT.2025.3633748
+
+\bibitem{Zhong2023} Zhong, M., Yan, Z., \& Tian, S.-F. (2023). Data-driven parametric soliton-rogon state transitions for nonlinear wave equations using deep learning with Fourier neural operator. Communications in Theoretical Physics, 75(2), 025001. https://doi.org/10.1088/1572-9494/acab55
+
+\bibitem{Sun2024} Sun, S., Tian, S., \& Li, B. (2024). The data-driven rogue waves of the Hirota equation by using Mix-training PINNs approach. Physica D: Nonlinear Phenomena, 465, 134202. https://doi.org/10.1016/j.physd.2024.134202
+
+\bibitem{Zhou2025PhysD} Zhou, H., \& Chen, Y. (2025). Gradient-enhanced PINN with residual unit for studying forward-inverse problems of variable coefficient equations. Physica D: Nonlinear Phenomena, 481, 134764. https://doi.org/10.1016/j.physd.2025.134764
+
+\bibitem{Chen2025PhysD} Chen, J., Song, J., Zhong, M., \& Yan, Z. (2025). Modified physics-informed neural networks: Data-driven rogue-wave dynamics and parameter identifications for the Newell-type long-short wave system. Physica D: Nonlinear Phenomena, 484, 135008. https://doi.org/10.1016/j.physd.2025.135008
+
+\bibitem{Fan2026PhysD} Fan, M., Zhao, J., Ding, L., \& Ma, X. (2025). Forecasting of spatiotemporal nonlinear dynamic systems by physics-informed neural networks with ResNet blocks. Physica D: Nonlinear Phenomena, 485, 135040. https://doi.org/10.1016/j.physd.2025.135040
+
+\bibitem{Xu2026PhysD} Xu, Z., Lv, B., Wang, J., Wang, J., Zhu, Y., Pan, Y., Wang, Z., Wang, Z., Yu, M., Wang, J., Wang, J., Wu, Z., \& Dai, Y. (2026). Enhancing physics-informed neural networks with a hybrid parallel Kolmogorov-Arnold and MLP architecture. Physica D: Nonlinear Phenomena, 489, 135156. https://doi.org/10.1016/j.physd.2026.135156
+
+\bibitem{OLearyRoseberry2024} O'Leary-Roseberry, T., Chen, P., Villa, U., \& Ghattas, O. (2024). Derivative-Informed Neural Operator: An efficient framework for high-dimensional parametric derivative learning. Journal of Computational Physics, 496, 112555. https://doi.org/10.1016/j.jcp.2023.112555
+
+\bibitem{Behroozi2025SCFNO} Behroozi, A., Shen, C., \& Kifer, D. (2025). Sensitivity-constrained Fourier neural operators for forward and inverse problems in parametric differential equations. In International Conference on Learning Representations (ICLR 2025).
+
+\bibitem{Behroozi2026SCNO} Behroozi, A., Shen, C., Kifer, D., \& Lawson, K. (2026). Sensitivity-constrained neural operators for data-efficient forward and inverse modeling of partial differential equation systems (Preprint arXiv:2608.29888). https://doi.org/10.48550/arXiv.2608.29888
+
+\bibitem{Hu2025HMgNO} Hu, Y., Zhang, W., Yin, F., \& Wu, J. (2025). HMgNO: Hybrid multigrid neural operator with low-order numerical solver for partial differential equations. Neural Networks, 190, 107649. https://doi.org/10.1016/j.neunet.2025.107649
+
+\bibitem{Wang2026ANI} Wang, H., Wang, Q., Yuan, C., \& Wu, K. (2026). Learning missing physics from legacy simulators with alternating neural integrators. Nature Communications, 17(1). https://doi.org/10.1038/s41467-026-74002-2
+
+\bibitem{Pu2024} Pu, J., \& Chen, Y. (2024). Lax pairs informed neural networks solving integrable systems. Journal of Computational Physics, 510, 113090. https://doi.org/10.1016/j.jcp.2024.113090
+
+\bibitem{Tuan2024Benney} Tuan, N. M., Koonprasert, S., Sirisubtawee, S., \& Meesad, P. (2024). The bilinear neural network method for solving Benney--Luke equation. Partial Differential Equations in Applied Mathematics, 10, 100682. https://doi.org/10.1016/j.padiff.2024.100682
+
+\bibitem{TuanMeesad2025} Tuan, N. M., \& Meesad, P. (2025). New solutions of sixth-order Benney--Luke equation using bilinear neural network method. Zeitschrift f\"ur angewandte Mathematik und Physik, 76(4), 133. https://doi.org/10.1007/s00033-025-02516-8
+
+\bibitem{TuanSon2025} Tuan, N. M., \& Son, N. H. (2025). Hirota bilinear performance on Hirota--Satsuma--Ito equation using Bilinear Neural Network method. International Journal of Applied and Computational Mathematics, 11(4), 121. https://doi.org/10.1007/s40819-025-01933-7
+
+\bibitem{Tuan2026IC2IT} Tuan, N. M., Meesad, P., Hung, B. P., \& Maliyaem, M. (2026). SLOT-GUARD-LRU: A smoothing-aware page replacement policy for heterogeneous slot-based caches. In Proceedings of the 22nd International Conference on Computing and Information Technology (IC2IT 2026), Lecture Notes in Networks and Systems (pp. 88--98). Springer. \url{https://doi.org/10.1007/978-3-032-28048-0_9}
+
+\bibitem{Tuan2026ISMAC} Tuan, N. M., \& Hung, B. P. (2026). FedPUC: Support-adaptive perturbed summary communication for model-heterogeneous federated learning. In 2026 10th International Conference on I-SMAC (IoT in Social, Mobile, Analytics and Cloud) (I-SMAC) (pp. 798--803). IEEE. \url{https://doi.org/10.1109/i-smac70384.2026.11747489}
+
+\bibitem{Tuan2026MLCSE} Tuan, N. M., \& Hung, B. P. (2026). Failure boundaries of a rigid wave prior in operator learning: A controlled study of retarded--dispersion attention. Machine Learning for Computational Science and Engineering, 2(2), 65. \url{https://doi.org/10.1007/s44379-026-00111-w}
+
+\bibitem{Sanjalawe2026NOCRED} Sanjalawe, Y., Al-E'mari, S., Fraihat, S., \& Makhadmeh, S. (2026). From fast surrogates to credible solvers: Verification, validation, and reliability of neural operators in computational mechanics. Computation, 14(11), 267. https://doi.org/10.3390/computation14110267
+
+\bibitem{Strang1968} Strang, G. (1968). On the construction and comparison of difference schemes. SIAM Journal on Numerical Analysis, 5(3), 506--517. https://doi.org/10.1137/0705041
+
+\bibitem{Cox2002} Cox, S. M., \& Matthews, P. C. (2002). Exponential time differencing for stiff systems. Journal of Computational Physics, 176(2), 430--455. https://doi.org/10.1006/jcph.2002.6995
+
+\bibitem{Kassam2005} Kassam, A.-K., \& Trefethen, L. N. (2005). Fourth-order time-stepping for stiff PDEs. SIAM Journal on Scientific Computing, 26(4), 1214--1233. https://doi.org/10.1137/S1064827502410633
+
+\bibitem{Fornberg1988} Fornberg, B. (1988). Generation of finite difference formulas on arbitrarily spaced grids. Mathematics of Computation, 51(184), 699--706. https://doi.org/10.1090/S0025-5718-1988-0935077-0
+
+\bibitem{FieldWelsh2007} Field, C. A., \& Welsh, A. H. (2007). Bootstrapping clustered data. Journal of the Royal Statistical Society Series B: Statistical Methodology, 69(3), 369--390. https://doi.org/10.1111/j.1467-9868.2007.00593.x
+
+\end{thebibliography}
+\end{document}

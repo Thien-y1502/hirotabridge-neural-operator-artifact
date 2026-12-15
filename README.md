@@ -20,6 +20,17 @@ The following raw artifact files exceed the 20 MiB per-file public repository ca
 - `experiments/results/kdv_v2/data/train.npz (29.34 MiB)`
 - `experiments/results/t4_v2/data/train.npz (78.52 MiB)`
 
+## Quick CPU Start (scikit-learn / NumPy / SciPy — No PyTorch Required)
+
+All original PyTorch FNO, DeepONet, and HirotaBridge GPU scripts (`experiments/`, `reproducibility/HirotaBridge_Q1/`) remain intact for provenance. For fast zero-PyTorch CPU reproduction, run the companion `scikit-learn` (`Ridge` and `MLPRegressor` spectral-mode bilinear-gated operators wrapped around the pure-NumPy Strang--RK4 integrable soliton anchor and two-factor adaptive OOD contraction gate) directly on the archived $N=256$ Hirota trajectories and GPU result tables:
+
+```bash
+pip install -r requirements_cpu.txt
+py -3.12 run_sklearn_repro.py
+```
+
+Verified ID vs. OOD diagnostics and summary plots are written to `outputs_cpu/` in under 10 seconds.
+
 ## License & Scope
 
 Released under the [MIT License](LICENSE). This repository contains strictly the standalone academic code, benchmark data, and figure-generation pipelines required to reproduce the published manuscript results.

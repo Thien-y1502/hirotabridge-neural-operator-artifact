@@ -1,0 +1,119 @@
+{
+  "paper": "21_HirotaBridge",
+  "status": "PASS",
+  "runtime_seconds": 1.929,
+  "live_strang_rk4_anchor_audit": {
+    "n_samples": 12,
+    "mean_rel_l2_vs_etdrk4": 0.0019292872548794294,
+    "max_mass_conservation_drift": 3.335412710404266e-05,
+    "max_periodic_tau_poisson_residual": 3.048910727998995e-16
+  },
+  "cpu_sklearn_spectral_operator_eval_z2": {
+    "ID": {
+      "fullmap_mlp": 0.8689293258451181,
+      "anchor": 0.08431299108586701,
+      "ridge_nogate": 0.06791477856291589,
+      "ridge_basegate": 0.06791477856291589,
+      "ridge_adaptgate": 0.06793276039807869,
+      "mlp_nogate": 0.06181064165027354,
+      "mlp_adaptgate": 0.06180921147604055,
+      "adaptive_disp_contraction_ratio": 0.999288419087903
+    },
+    "FAMILY": {
+      "fullmap_mlp": 0.9693186056151484,
+      "anchor": 0.1087832073914094,
+      "ridge_nogate": 0.0971821591313716,
+      "ridge_basegate": 0.10812846053780113,
+      "ridge_adaptgate": 0.10812849357425684,
+      "mlp_nogate": 0.09269193635151414,
+      "mlp_adaptgate": 0.10777007423888584,
+      "adaptive_disp_contraction_ratio": 0.0425905632682576
+    },
+    "PULSE": {
+      "fullmap_mlp": 1.09274504313026,
+      "anchor": 0.27304750007273926,
+      "ridge_nogate": 0.25721741992244396,
+      "ridge_basegate": 0.2730464006983895,
+      "ridge_adaptgate": 0.2730464006983895,
+      "mlp_nogate": 0.25157963342928924,
+      "mlp_adaptgate": 0.2730460085940211,
+      "adaptive_disp_contraction_ratio": 2.9746002249371526e-05
+    },
+    "EQUATION": {
+      "fullmap_mlp": 0.8974744123709684,
+      "anchor": 0.11086197373456151,
+      "ridge_nogate": 0.09242366280800994,
+      "ridge_basegate": 0.11086137690102987,
+      "ridge_adaptgate": 0.11086137729831823,
+      "mlp_nogate": 0.0843664233865897,
+      "mlp_adaptgate": 0.1108608249101319,
+      "adaptive_disp_contraction_ratio": 3.3634667426639824e-05
+    },
+    "DEFECT": {
+      "fullmap_mlp": 0.9588989866302026,
+      "anchor": 0.3167102938446515,
+      "ridge_nogate": 0.24686735565893086,
+      "ridge_basegate": 0.246867357494948,
+      "ridge_adaptgate": 0.3164668896957602,
+      "mlp_nogate": 0.23850781845297078,
+      "mlp_adaptgate": 0.316346644537529,
+      "adaptive_disp_contraction_ratio": 0.0029501954031570057
+    },
+    "COMPOUND": {
+      "fullmap_mlp": 1.0672257075229166,
+      "anchor": 0.2524650657568511,
+      "ridge_nogate": 0.23929825569336033,
+      "ridge_basegate": 0.25246506574873745,
+      "ridge_adaptgate": 0.25246506574873745,
+      "mlp_nogate": 0.23303518585944005,
+      "mlp_adaptgate": 0.2524650657360048,
+      "adaptive_disp_contraction_ratio": 3.558462931610676e-10
+    }
+  },
+  "two_factor_gate_diagnostics": {
+    "ID": {
+      "gamma_base": 1.0,
+      "gamma_def": 0.9994947407275555,
+      "gamma_adapt": 0.9994947407275555
+    },
+    "FAMILY": {
+      "gamma_base": 0.03923197452687172,
+      "gamma_def": 0.9999969895808575,
+      "gamma_adapt": 0.039229854999190565
+    },
+    "PULSE": {
+      "gamma_base": 4.265472269020527e-05,
+      "gamma_def": 0.9992881513085655,
+      "gamma_adapt": 4.265472269020398e-05
+    },
+    "EQUATION": {
+      "gamma_base": 3.964254332833147e-05,
+      "gamma_def": 0.9994602461300309,
+      "gamma_adapt": 3.963696113422661e-05
+    },
+    "DEFECT": {
+      "gamma_base": 0.999999923113288,
+      "gamma_def": 0.003989028128352747,
+      "gamma_adapt": 0.00398902716269043
+    },
+    "COMPOUND": {
+      "gamma_base": 6.169190145865449e-10,
+      "gamma_def": 0.999579004069177,
+      "gamma_adapt": 6.169190143848773e-10
+    }
+  },
+  "archived_gpu_key_checks": {
+    "primary_HirotaBridge_ID": 0.1073147250902839,
+    "primary_FNO_ID": 0.36770486980676653,
+    "primary_DeepONet_ID": 0.5271958749741316,
+    "t4v2_BaseGate_DEFECT": 0.5623558551818132,
+    "t4v2_AdaptiveGate_DEFECT": 0.3137260209321976,
+    "kdv_BaseGate_DEFECT": 1.147015373190244,
+    "kdv_AdaptiveGate_DEFECT": 0.5423529207309087
+  },
+  "generated_files": [
+    "sklearn_hirotabridge_id_vs_ood.png",
+    "archived_hirota_kdv_verification.png",
+    "cpu_repro_summary.json"
+  ]
+}
