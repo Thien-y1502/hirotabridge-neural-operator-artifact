@@ -28,8 +28,8 @@ def build_data():
 def main():
     apply_style(preset="elsevier_cassc", base_font=10.0, title_font=10.6, tick_font=9.3, legend_font=8.8)
     ab, sec = build_data()
-    fig, (ax, ax2) = plt.subplots(1, 2, figsize=(8.15, 4.45), gridspec_kw={"width_ratios": [1.0, 1.15]})
-    fig.subplots_adjust(wspace=0.30, top=0.73, bottom=0.17, left=0.15, right=0.985)
+    fig, (ax, ax2) = plt.subplots(1, 2, figsize=(6.38, 4.10), gridspec_kw={"width_ratios": [1.0, 1.15]})
+    fig.subplots_adjust(wspace=0.39, top=0.70, bottom=0.21, left=0.195, right=0.985)
 
     comps = [
         ("HB_NoGate", "No Support Gate"),
@@ -49,10 +49,10 @@ def main():
     ax.set_yticks(y_base)
     ax.set_yticklabels([c[1] for c in comps])
     ax.set_xlim(-0.215, 0.035)
-    ax.set_xlabel(r"Paired diff.: Full HB $-$ Ablated (<0 favors HB)")
+    ax.set_xlabel("Paired diff.: Full HB $-$ Ablated\n(<0 favors HB)")
     ax.set_title(r"(a) Mechanism Ablations (3 Seeds)")
     style_axes(ax, grid="major")
-    place_panel_top_legend(ax, ncol=3, fontsize=8.5, pad=6.0)
+    place_panel_top_legend(ax, ncol=3, fontsize=8.0, pad=5.0, columnspacing=0.4, handletextpad=0.25)
 
     add_clean_lateral_callout(
         ax,
@@ -62,7 +62,7 @@ def main():
         color=OI["green"],
         side="right",
         shrinkB=5.5,
-        fontsize=8.5,
+        fontsize=7.6,
         bold=False,
     )
 
@@ -95,7 +95,7 @@ def main():
     ax2.set_ylabel(r"Mean normalized error at $z = 2$")
     ax2.set_title("(b) Multi-Diagnostic Error (ID vs. Defect)")
     style_axes(ax2, grid="major")
-    place_panel_top_legend(ax2, ncol=4, fontsize=8.5, pad=6.0, columnspacing=0.40, handlelength=1.45, handletextpad=0.22)
+    place_panel_top_legend(ax2, ncol=2, fontsize=7.8, pad=5.0, columnspacing=0.45, handlelength=1.35, handletextpad=0.22)
 
     export_figure(fig, DIR, "fig5", overleaf_pdf=OV_PDF,
                   source_csvs=[DIR / "plot_data.csv"], preset="elsevier_cassc", dpi=600,

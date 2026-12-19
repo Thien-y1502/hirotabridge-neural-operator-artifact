@@ -1,4 +1,4 @@
-"""Slot 2 GPU Experiment Runner for 11_J14_HirotaBridge.
+"""Slot 2 GPU Experiment Runner for HirotaBridge.
 
 Executes on local RTX A2000 8GB CUDA GPU:
   Part A (T4_v2): 5-seed N=256 confirmation on Near-Integrable Hirota-NLS with
@@ -9,7 +9,7 @@ Executes on local RTX A2000 8GB CUDA GPU:
     (Perturbed KdV with two-soliton overtaking collisions and damping/viscosity/5th-order
     dispersion defects) across all 6 ID and OOD regimes.
 
-Preserves R2-reconciled T4_v1 files (r2_reconciliation_report.json, reconciled_*.csv) untouched.
+Preserves reconciled T4_v1 files (r2_reconciliation_report.json, reconciled_*.csv) untouched.
 """
 from __future__ import annotations
 

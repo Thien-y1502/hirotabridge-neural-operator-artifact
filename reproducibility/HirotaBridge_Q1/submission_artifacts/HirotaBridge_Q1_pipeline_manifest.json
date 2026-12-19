@@ -1,5 +1,5 @@
 {
-  "project": "<LOCAL_PATH_SCRUBBED>",
+  "project": ".",
   "archives": {
     "code": {
       "file": "HirotaBridge_Q1_pipeline_code.zip",

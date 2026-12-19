@@ -1,4 +1,4 @@
-"""Build V2 publication figures fig2..fig7 for 11_J14_HirotaBridge using q1_figure_kit.py."""
+"""Build V2 publication figures fig2..fig7 for HirotaBridge using q1_figure_kit.py."""
 
 from __future__ import annotations
 
@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 import subprocess
 
-ROOT = Path(r"<LOCAL_PATH_SCRUBBED>")
+ROOT = Path(__file__).resolve().parents[1]
 STUDIO = ROOT / "figures_studio"
 PY_EXE = sys.executable
 
@@ -19,7 +19,7 @@ import matplotlib.pyplot as plt
 import matplotlib.ticker as mticker
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "_SHARED_Q1_STUDIO_V2"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "figures_studio"))
 from q1_figure_kit import OI, apply_style, style_axes, export_figure
 
 DIR = Path(__file__).resolve().parent
@@ -120,7 +120,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "_SHARED_Q1_STUDIO_V2"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "figures_studio"))
 from q1_figure_kit import OI, apply_style, style_axes, ortho_callout, export_figure
 
 DIR = Path(__file__).resolve().parent
@@ -222,7 +222,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "_SHARED_Q1_STUDIO_V2"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "figures_studio"))
 from q1_figure_kit import apply_style, export_figure
 
 DIR = Path(__file__).resolve().parent
@@ -309,7 +309,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "_SHARED_Q1_STUDIO_V2"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "figures_studio"))
 from q1_figure_kit import OI, apply_style, style_axes, ortho_callout, export_figure
 
 DIR = Path(__file__).resolve().parent
@@ -410,7 +410,7 @@ import matplotlib.pyplot as plt
 import matplotlib.ticker as mticker
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "_SHARED_Q1_STUDIO_V2"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "figures_studio"))
 from q1_figure_kit import OI, apply_style, style_axes, ortho_callout, export_figure
 
 DIR = Path(__file__).resolve().parent
@@ -507,7 +507,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "_SHARED_Q1_STUDIO_V2"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "figures_studio"))
 from q1_figure_kit import OI, apply_style, style_axes, ortho_callout, export_figure
 
 DIR = Path(__file__).resolve().parent

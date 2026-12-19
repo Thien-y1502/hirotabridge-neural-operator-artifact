@@ -57,7 +57,7 @@ def main():
     apply_style(preset="elsevier_cassc", base_font=10.6, title_font=11.2, tick_font=10.2, legend_font=9.5)
     step, grid, def_sum = build_data()
     # Taller canvas + airy hspace so Row 1 x-labels, shared 2-row legend, and Row 2 titles have wide breathing room!
-    fig, axes = plt.subplots(2, 2, figsize=(6.85, 6.72))
+    fig, axes = plt.subplots(2, 2, figsize=(6.22, 6.15))
     fig.subplots_adjust(hspace=0.72, wspace=0.32, top=0.905, bottom=0.075, left=0.115, right=0.98)
 
     # (a) Step convergence

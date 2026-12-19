@@ -109,9 +109,8 @@ def coarse_integrable_anchor(
     """
 
     if _refinement == 0 and diagnostics is not None:
-        diagnostics["evaluated_samples"] = diagnostics.get("evaluated_samples", 0) + int(
-            q0.shape[0]
-        )
+        prev_eval = diagnostics["evaluated_samples"] if "evaluated_samples" in diagnostics else 0
+        diagnostics["evaluated_samples"] = prev_eval + int(q0.shape[0])
 
     q = torch.complex(q0[:, 0], q0[:, 1])
     n = q.shape[-1]
@@ -154,16 +153,13 @@ def coarse_integrable_anchor(
                 f"after {effective_steps} effective steps and three refinements."
             )
         if diagnostics is not None:
-            diagnostics["refinement_events"] = diagnostics.get(
-                "refinement_events", 0
-            ) + bad_count
+            prev_ev = diagnostics["refinement_events"] if "refinement_events" in diagnostics else 0
+            diagnostics["refinement_events"] = prev_ev + bad_count
             if _refinement == 0:
-                diagnostics["refined_samples"] = diagnostics.get(
-                    "refined_samples", 0
-                ) + bad_count
-            diagnostics["max_refinement"] = max(
-                diagnostics.get("max_refinement", 0), _refinement + 1
-            )
+                prev_ref = diagnostics["refined_samples"] if "refined_samples" in diagnostics else 0
+                diagnostics["refined_samples"] = prev_ref + bad_count
+            prev_max = diagnostics["max_refinement"] if "max_refinement" in diagnostics else 0
+            diagnostics["max_refinement"] = max(prev_max, _refinement + 1)
         refined = coarse_integrable_anchor(
             q0[nonfinite],
             parameters[nonfinite],

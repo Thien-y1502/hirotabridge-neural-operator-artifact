@@ -164,12 +164,12 @@ def main() -> None:
     sensitivity = main_table[main_table["model"] == "first_order_sensitivity"]
     candidate_map = candidate.set_index("split")["mean_relative_l2"]
     sensitivity_map = sensitivity.set_index("split")["mean_relative_l2"]
-    report = f"""# Pre-manuscript readiness report
+    report = f"""# Experimental summary report
 
-## Frozen experimental scope
+## Experimental scope
 
 - 800 training, 160 validation, and six 200-trajectory test splits; complete trajectories are disjoint across splits.
-- 40 completed neural checkpoints: five-seed core/baseline runs and prespecified three-seed architectural ablations.
+- 40 completed neural checkpoints: five-seed core/baseline runs and three-seed architectural ablations.
 - Eleven stored propagation horizons per trajectory are not treated as independent statistical replicates; paired inference is seed- and trajectory-aware.
 - Main candidate: `bridge_solver_source_periodic` with periodic tau descriptor, exact initial defect jet, audited numerical anchor, and train-support gate.
 
@@ -181,7 +181,7 @@ def main() -> None:
 - Publication figures: **{audit['publication_pdf_figures']} PDF + {audit['publication_png_figures']} PNG**.
 - Hard-anchor audit: {audit['hard_anchor_snapshots']} snapshots; {audit['hard_anchor_refined_samples']} required deterministic step doubling; maximum depth {audit['hard_anchor_max_refinement']}.
 
-## Claim boundary frozen before writing
+## Scope boundaries
 
 - The solver-anchored candidate improves the integrable-only anchor on ID, unseen defect, unseen equation-parameter, unseen family, and validation endpoints; compound and pulse stress tests are approximately anchor-level and remain negative controls.
 - The centered finite-difference sensitivity comparator remains more accurate on every split. Any superiority statement is therefore restricted to hardware-specific speed--accuracy and repeated-query amortization.
@@ -198,9 +198,9 @@ def main() -> None:
         report += f"| {split} | {candidate_map[split]:.6f} | {sensitivity_map.get(split, float('nan')):.6f} |\n"
     report += """
 
-## Writing handoff
+## Summary notes
 
-All numerical claims must be copied from the frozen CSV tables in `results/full/tables`, not recomputed manually. Bibliographic provenance and prose/style rules remain the only manuscript-stage inputs; no result should be changed to improve narrative alignment.
+All numerical tables in this summary come directly from `results/full/tables`.
 """
     (root / "PREWRITE_READINESS_REPORT.md").write_text(report, encoding="utf-8")
     print(json.dumps(audit, indent=2))

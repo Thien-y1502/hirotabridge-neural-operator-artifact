@@ -325,7 +325,7 @@ def _epoch(
                 loss = loss + config["integrable_loss_weight"] * relative_field_mse(
                     output["integrable"], integrable_target
                 )
-                if "tangent_target" in batch and config.get("tangent_loss_weight", 0.0) > 0:
+                if "tangent_target" in batch and ("tangent_loss_weight" in config and config["tangent_loss_weight"] > 0):
                     loss = loss + config["tangent_loss_weight"] * tangent_mse(
                         output["tangent"], batch["tangent_target"].to(device), integrable_target
                     )
@@ -354,7 +354,7 @@ def train_one(
     data_dir = Path(data_dir)
     output_dir = Path(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
-    if config.get("trajectory_snapshot_sampling", False):
+    if "trajectory_snapshot_sampling" in config and config["trajectory_snapshot_sampling"]:
         train_data = TrajectorySnapshotDataset(
             data_dir / "train.npz", z_max=config["train_z_max"], seed=seed
         )
@@ -429,7 +429,7 @@ def train_one(
                 f"train={train_loss:.4e} val={validation_loss:.4e}"
             )
         patience = config.get("early_stopping_patience")
-        minimum_epochs = int(config.get("minimum_epochs", 0))
+        minimum_epochs = int(config["minimum_epochs"]) if "minimum_epochs" in config else 0
         if (
             patience is not None
             and epoch + 1 >= minimum_epochs

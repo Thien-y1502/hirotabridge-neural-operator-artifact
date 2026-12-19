@@ -8,7 +8,7 @@
       "best_validation_loss": 0.007627486251294613,
       "best_epoch": 41,
       "training_seconds": 69.09752540000011,
-      "checkpoint": "<LOCAL_PATH_SCRUBBED>"
+      "checkpoint": "."
     },
     {
       "model_name": "hirota_bridge",
@@ -17,7 +17,7 @@
       "best_validation_loss": 0.006866501295007765,
       "best_epoch": 42,
       "training_seconds": 81.87245159999998,
-      "checkpoint": "<LOCAL_PATH_SCRUBBED>"
+      "checkpoint": "."
     }
   ]
 }

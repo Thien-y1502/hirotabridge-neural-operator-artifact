@@ -28,18 +28,18 @@ def build_data():
 def main():
     apply_style(preset="elsevier_cassc", base_font=10.0, title_font=10.6, tick_font=9.3, legend_font=8.8)
     rt, merged = build_data()
-    fig, (ax, ax2) = plt.subplots(1, 2, figsize=(8.15, 4.55))
-    fig.subplots_adjust(wspace=0.29, top=0.72, bottom=0.15, left=0.085, right=0.985)
+    fig, (ax, ax2) = plt.subplots(1, 2, figsize=(6.38, 4.15))
+    fig.subplots_adjust(wspace=0.31, top=0.71, bottom=0.17, left=0.105, right=0.985)
 
     b1 = merged[merged["batch_size"] == 1].copy()
     styles = {
-        "CenteredSensitivity": ("Centered sens. (7 solves)", OI["green"], "D", (9500.0, 0.36), "right", "center"),
-        "IntegrableAnchor": ("Integrable anchor", OI["gold"], "^", (130.0, 0.13), "left", "right"),
-        "ResidualFNO": ("Residual-FNO", OI["orange"], "s", (130.0, 0.40), "left", "right"),
-        "HirotaBridge": ("HirotaBridge", OI["blue"], "o", (4800.0, 1.12), "right", "center"),
-        "FNO": ("FNO", OI["sky"], "v", (78.0, 0.61), "right", "left"),
-        "DerivativeFNO": ("Derivative-FNO", OI["purple"], "P", (72.0, 0.96), "right", "left"),
-        "DeepONet": ("DeepONet", OI["slate"], "X", (22.0, 1.29), "right", "left"),
+        "CenteredSensitivity": ("Sens.", OI["green"], "D", (120000.0, 0.36), "right", "right"),
+        "IntegrableAnchor": ("Anchor", OI["gold"], "^", (220.0, 0.13), "left", "right"),
+        "ResidualFNO": ("Res-FNO", OI["orange"], "s", (220.0, 0.43), "left", "right"),
+        "HirotaBridge": ("HirotaBridge", OI["blue"], "o", (120000.0, 1.24), "right", "right"),
+        "FNO": ("FNO", OI["sky"], "v", (120000.0, 0.78), "right", "right"),
+        "DerivativeFNO": ("Deriv.-FNO", OI["purple"], "P", (75.0, 0.98), "right", "left"),
+        "DeepONet": ("DeepONet", OI["slate"], "X", (26.0, 1.34), "right", "left"),
     }
     for _, row in b1.iterrows():
         m = row["method"]
@@ -56,13 +56,13 @@ def main():
             side=side,
             ha=ha,
             shrinkB=5.5,
-            fontsize=8.5,
+            fontsize=6.9,
             bold=(m in {"CenteredSensitivity", "HirotaBridge", "ResidualFNO"}),
         )
 
     ax.set_xscale("log")
-    ax.set_xlim(5.0, 75000.0)
-    ax.set_ylim(0.0, 1.48)
+    ax.set_xlim(5.0, 160000.0)
+    ax.set_ylim(0.0, 1.54)
     ax.set_xlabel(r"T4 Batch-1 time / traj. (ms, 11 saved $z$)")
     ax.set_ylabel(r"Mean OOD $L^2$ error (5 shifted regimes)")
     ax.set_title("(a) Batch-1 Accuracy\u2013Cost Pareto")
@@ -90,7 +90,7 @@ def main():
     ax2.set_ylabel(r"Measured T4 time / traj. (ms)")
     ax2.set_title(r"(b) Batch Amortization Scaling (T4)")
     style_axes(ax2, grid="both")
-    place_panel_top_legend(ax2, ncol=3, fontsize=8.5, pad=6.0, columnspacing=0.45, handlelength=1.45, handletextpad=0.22)
+    place_panel_top_legend(ax2, ncol=2, fontsize=8.0, pad=5.0, columnspacing=0.45, handlelength=1.35, handletextpad=0.22)
 
     export_figure(fig, DIR, "fig6", overleaf_pdf=OV_PDF,
                   source_csvs=[DIR / "plot_data.csv"], preset="elsevier_cassc", dpi=600,

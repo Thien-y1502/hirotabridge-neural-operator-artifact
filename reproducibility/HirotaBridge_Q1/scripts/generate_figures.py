@@ -201,7 +201,9 @@ def horizon_curves(raw: pd.DataFrame, output: Path) -> None:
                 continue
             summary = curve.groupby("z")["relative_l2"].agg(["mean", "sem", "count"]).reset_index()
             critical = summary["count"].map(lambda n: stats.t.ppf(0.975, n - 1) if n > 1 else 0.0)
-            radius = critical * summary["sem"].fillna(0.0)
+            if (summary["count"] > 1).any() and summary.loc[summary["count"] > 1, "sem"].isna().any():
+                raise ValueError(f"Unexpected NaN SEM for multi-seed curve of {model}")
+            radius = np.where(summary["count"] > 1, critical * summary["sem"], 0.0)
             ax.plot(summary["z"], summary["mean"], color=colors[model], label=MODEL_LABELS.get(model, model))
             ax.fill_between(
                 summary["z"].to_numpy(),

@@ -54,8 +54,8 @@ def main():
     ]
 
     # Sized close to Elsevier 6.51 in width with callout tucked cleanly inside ax2 -> PrMed >= 8.8 pt
-    fig, (ax, ax2) = plt.subplots(1, 2, figsize=(7.15, 4.65), gridspec_kw={"width_ratios": [1.0, 1.15]})
-    fig.subplots_adjust(wspace=0.40, top=0.71, bottom=0.18, left=0.095, right=0.985)
+    fig, (ax, ax2) = plt.subplots(1, 2, figsize=(6.38, 4.25), gridspec_kw={"width_ratios": [1.0, 1.15]})
+    fig.subplots_adjust(wspace=0.36, top=0.71, bottom=0.19, left=0.105, right=0.985)
 
     x_base = np.arange(len(regimes))
     offsets = np.linspace(-0.28, 0.28, len(methods))

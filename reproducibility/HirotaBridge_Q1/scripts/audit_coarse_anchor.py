@@ -82,9 +82,9 @@ def main() -> None:
                 "seconds_per_snapshot": elapsed / len(values),
                 "samples": len(q0_all),
                 "snapshots": len(values),
-                "refined_samples": diagnostics.get("refined_samples", 0),
-                "refinement_events": diagnostics.get("refinement_events", 0),
-                "max_refinement": diagnostics.get("max_refinement", 0),
+                "refined_samples": diagnostics["refined_samples"] if "refined_samples" in diagnostics else 0,
+                "refinement_events": diagnostics["refinement_events"] if "refinement_events" in diagnostics else 0,
+                "max_refinement": diagnostics["max_refinement"] if "max_refinement" in diagnostics else 0,
             }
         )
 

@@ -46,8 +46,8 @@ def main():
     apply_style(preset="elsevier_cassc", base_font=10.0, title_font=10.6, tick_font=9.3, legend_font=8.9)
     nls, kdv = build_data()
     regimes = ["ID", "FAMILY", "PULSE", "EQUATION", "DEFECT", "COMPOUND"]
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(8.15, 4.15))
-    fig.subplots_adjust(wspace=0.25, top=0.80, bottom=0.17, left=0.085, right=0.985)
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(6.38, 3.95))
+    fig.subplots_adjust(wspace=0.27, top=0.79, bottom=0.19, left=0.105, right=0.985)
 
     nls_methods = [
         ("IntegrableAnchor", "Anchor", OI["gold"], "^"),
@@ -66,7 +66,7 @@ def main():
         color=OI["green"],
         side="left",
         shrinkB=5.5,
-        fontsize=8.5,
+        fontsize=7.6,
         bold=False,
     )
     add_clean_lateral_callout(
@@ -90,33 +90,33 @@ def main():
         ("KdVBridge_NoGate", "No gate", OI["purple"], "v"),
     ]
     plot_panel(ax2, kdv, kdv_methods, regimes, r"(b) Perturbed KdV 2-Soliton ($N=256$, 5 seeds)", r"Endpoint relative $L^2$ error ($t = 2$)")
-    ax2.set_ylim(0.0, 1.82)
+    ax2.set_ylim(0.0, 1.92)
     add_clean_lateral_callout(
         ax2,
         xy=(4.0, 0.5424),
-        xytext=(3.55, 1.54),
+        xytext=(3.85, 1.62),
         text=r"Defect rescue:" + "\n" + r"$1.147 \to 0.542$ ($-0.605$)",
         color=OI["green"],
         side="left",
         ha="center",
         shrinkB=5.5,
-        fontsize=8.5,
+        fontsize=7.6,
         bold=False,
     )
     add_clean_lateral_callout(
         ax2,
         xy=(-0.12, 0.2080),
-        xytext=(-0.40, 1.46),
+        xytext=(-0.45, 1.24),
         text=r"ResFNO wins ID ($0.208$)," + "\n" + r"Fam. ($0.282$), Def. ($0.495$)",
         color=OI["orange"],
         side="right",
         ha="left",
         shrinkB=6.5,
-        fontsize=8.5,
+        fontsize=7.6,
         bold=False,
         arrowprops=dict(arrowstyle="-|>", color=OI["orange"], lw=1.15, shrinkA=2.0, shrinkB=6.5, relpos=(0.14, 0.0)),
     )
-    place_top_legend(fig, handles=h1, labels=l1, ncol=5, fontsize=8.8)
+    place_top_legend(fig, handles=h1, labels=l1, ncol=5, fontsize=8.2, columnspacing=0.6, handletextpad=0.3)
 
     export_figure(fig, DIR, "fig7", overleaf_pdf=OV_PDF,
                   source_csvs=[DIR / "plot_data.csv"], preset="elsevier_cassc", dpi=600,
